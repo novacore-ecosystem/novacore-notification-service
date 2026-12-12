@@ -13,15 +13,10 @@ public sealed class ApplyTenantVersionHandler(
     {
         await tenantContext.RefreshAsync(request.TenantId, ct);
 
-        var payload = new
-        {
-            request.TenantId,
-            request.Version,
-        };
         await realtimeNotifier.ToTenantAsync(
             request.TenantId,
-            "TenantVersionChanged",
-            payload,
+            "BootstrapVersionChanged",
+            request.Version,
             ct);
     }
 }

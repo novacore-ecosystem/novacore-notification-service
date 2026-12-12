@@ -36,7 +36,7 @@ public sealed class NotificationDispatcherTests
     public async Task DispatchAsync_OverTheLimit_JournalsAsRejected()
     {
         _store.TryAddAsync(Arg.Any<NotificationDispatch>(), Arg.Any<CancellationToken>()).Returns(true);
-        _store.CountRecentAsync(default!, default, default, default).ReturnsForAnyArgs(10);
+        _store.CountRecentAsync(default, default!, default, default, default).ReturnsForAnyArgs(10);
 
         await Sut().DispatchAsync(Request());
 

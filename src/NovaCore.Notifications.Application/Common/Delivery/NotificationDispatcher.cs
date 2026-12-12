@@ -70,6 +70,7 @@ public sealed class NotificationDispatcher(
         if (!request.IsRateLimited || settings.MaxPerRecipient <= 0) return false;
 
         var count = await dispatchStore.CountRecentAsync(
+            tenantContext.TenantId,
             request.Recipient,
             request.Channel,
             now - settings.RateLimitWindow,

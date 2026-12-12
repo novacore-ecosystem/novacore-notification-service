@@ -56,11 +56,13 @@ public interface IDispatchStore
     /// <summary>
     /// Counts entries accepted for a recipient.
     /// </summary>
+    /// <param name="tenantId">Tenant, or null for the host</param>
     /// <param name="recipient">Recipient</param>
     /// <param name="channel">Channel</param>
     /// <param name="since">Window start</param>
     /// <returns>The count</returns>
     Task<long> CountRecentAsync(
+        Guid? tenantId,
         string recipient,
         ChannelType channel,
         DateTime since,

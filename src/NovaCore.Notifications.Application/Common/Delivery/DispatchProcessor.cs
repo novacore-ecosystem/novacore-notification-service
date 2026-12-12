@@ -23,9 +23,23 @@ public sealed class DispatchProcessor(
     {
         var settings = options.Value;
 
+        var sender = senders.FirstOrDefault(x => x.Channel == dispatch.Channel);
+        if (sender is null)
+        {
+            dispatch.Reject(
+                $"Channel {dispatch.Channel} is not supported.",
+                timeProvider.GetUtcNow().UtcDateTime,
+                settings.DeadRetention);
+            await dispatchStore.UpdateAsync(dispatch, ct);
+            return;
+        }
+
         try
         {
-            await SendAsync(dispatch, ct);
+            await SendAsync(
+                sender,
+                dispatch,
+                ct);
 
             dispatch.MarkSent(timeProvider.GetUtcNow().UtcDateTime, settings.SentRetention);
         }
@@ -48,16 +62,15 @@ public sealed class DispatchProcessor(
     }
 
     /// <summary>
-    /// Sends through the sender of the channel with the tenant's settings.
+    /// Sends with the tenant's channel settings, unless the channel is switched off.
     /// </summary>
+    /// <param name="sender">Sender of the channel</param>
     /// <param name="dispatch">Entry</param>
     private async Task SendAsync(
+        IChannelSender sender,
         NotificationDispatch dispatch,
         CancellationToken ct)
     {
-        var sender = senders.FirstOrDefault(x => x.Channel == dispatch.Channel)
-            ?? throw new InvalidOperationException($"No sender is registered for {dispatch.Channel}.");
-
         var channel = await channelReadService.FindAsync(dispatch.Channel, ct);
         if (channel is { IsEnabled: false })
             throw new InvalidOperationException($"Channel {dispatch.Channel} is disabled.");

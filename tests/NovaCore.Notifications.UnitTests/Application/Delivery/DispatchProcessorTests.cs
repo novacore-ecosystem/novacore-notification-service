@@ -59,6 +59,17 @@ public sealed class DispatchProcessorTests
         await _sender.DidNotReceiveWithAnyArgs().SendAsync(default!, default!, default);
     }
 
+    [Fact]
+    public async Task ProcessAsync_UnsupportedChannel_Rejects()
+    {
+        _sender.Channel.Returns(ChannelType.Telegram);
+        var dispatch = Dispatch();
+
+        await Sut().ProcessAsync(dispatch);
+
+        dispatch.Status.ShouldBe(DispatchStatus.Rejected);
+    }
+
     private DispatchProcessor Sut()
         => new(
             [_sender],

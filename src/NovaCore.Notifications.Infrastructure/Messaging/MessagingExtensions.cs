@@ -7,10 +7,12 @@ using NovaCore.BuildingBlock.Messaging.Kafka;
 using NovaCore.BuildingBlock.Messaging.Kafka.Configuration;
 using NovaCore.BuildingBlock.Messaging.Mongo;
 using NovaCore.BuildingBlock.Messaging.Mongo.Configuration;
+using NovaCore.BuildingBlock.Messaging.Outbox;
+using NovaCore.BuildingBlock.Messaging.Outbox.Configuration;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging;
 
-internal static class MessagingExtensions
+public static class MessagingExtensions
 {
     private const string _defaultDatabase = "nova_core";
 
@@ -24,24 +26,56 @@ internal static class MessagingExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var kafka = configuration.GetSection("Kafka").Get<KafkaOptions>() ?? new();
-        var mongoConnectionString = configuration["Mongo:ConnectionString"]
-            ?? throw new InvalidOperationException("Mongo:ConnectionString is not configured.");
-        var mongoDatabase = configuration["Mongo:Database"] ?? _defaultDatabase;
-
         services.Configure<MessagingSourceSettings>(configuration.GetSection(MessagingSourceSettings.Section));
         services.AddSingleton<IIntegrationEventConsumer, AccountEventConsumer>();
         services.AddSingleton<IIntegrationEventConsumer, OrderEventConsumer>();
         services.AddSingleton<IIntegrationEventConsumer, TenancyEventConsumer>();
 
-        services.AddKafkaMessaging(ServiceNames.Self, kafka);
+        services.AddEventOutbox(configuration);
         services.AddMongoInbox(new MongoInboxOptions
         {
-            Database = new MongoClient(mongoConnectionString).GetDatabase(mongoDatabase),
+            Database = GetDatabase(configuration),
         });
         services.AddInbox(ToInboxOptions(configuration));
 
         return services;
+    }
+
+    /// <summary>
+    /// Registers Kafka and the Mongo-backed outbox that feeds it.
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The same collection</returns>
+    public static IServiceCollection AddEventOutbox(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var kafka = configuration.GetSection("Kafka").Get<KafkaOptions>() ?? new();
+        var outbox = configuration.GetSection("Outbox").Get<OutboxOptions>() ?? new();
+        outbox.TopicPrefix = ServiceNames.Self;
+
+        services.AddKafkaMessaging(ServiceNames.Self, kafka);
+        services.AddMongoOutbox(new MongoOutboxOptions
+        {
+            Database = GetDatabase(configuration),
+        });
+        services.AddOutbox(outbox);
+
+        return services;
+    }
+
+    /// <summary>
+    /// Opens the Mongo database of the message stores.
+    /// </summary>
+    /// <param name="configuration">Configuration</param>
+    /// <returns>The database</returns>
+    private static IMongoDatabase GetDatabase(IConfiguration configuration)
+    {
+        var connectionString = configuration["Mongo:ConnectionString"]
+            ?? throw new InvalidOperationException("Mongo:ConnectionString is not configured.");
+
+        return new MongoClient(connectionString).GetDatabase(configuration["Mongo:Database"] ?? _defaultDatabase);
     }
 
     /// <summary>

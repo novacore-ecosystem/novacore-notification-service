@@ -7,6 +7,8 @@ public static class SystemTemplates
 {
     /// <summary>Code sent to confirm an email address.</summary>
     public const string EmailVerificationCode = "email-verification-code";
+    /// <summary>Link sent to confirm an email address.</summary>
+    public const string EmailVerificationLink = "email-verification-link";
     /// <summary>Link sent to choose a new password.</summary>
     public const string PasswordReset = "password-reset";
     /// <summary>Greeting of a new user.</summary>
@@ -26,6 +28,15 @@ public static class SystemTemplates
             ["vi"] = new(
                 "Mã xác thực của bạn",
                 "<h2>Xác thực địa chỉ email</h2><p>Mã của bạn là <strong>{{code}}</strong>.</p><p>Mã hết hạn sau {{expiresInMinutes}} phút. Hãy bỏ qua email này nếu bạn không yêu cầu.</p>"),
+        },
+        [EmailVerificationLink] = new()
+        {
+            ["en"] = new(
+                "Verify your email address",
+                "<h2>Verify your email address</h2><p><a href=\"{{verificationLink}}\">Verify email</a></p><p>Ignore this email if you did not create an account.</p>"),
+            ["vi"] = new(
+                "Xác thực địa chỉ email",
+                "<h2>Xác thực địa chỉ email</h2><p><a href=\"{{verificationLink}}\">Xác thực email</a></p><p>Hãy bỏ qua email này nếu bạn không tạo tài khoản.</p>"),
         },
         [PasswordReset] = new()
         {

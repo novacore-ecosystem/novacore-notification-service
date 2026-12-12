@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nova-prod
+
+resources:
+  - ../../../base/api
+  - ingress.yaml
+
+components:
+  - ../vault
+
+# One replica until SignalR has a backplane: a push only reaches the instance holding the connection
+replicas:
+  - name: notification-service
+    count: 1
+
+images:
+  - name: notification-service
+    newName: ghcr.io/novacore-ecosystem/notification-service
+    # Set to the released version; never deploy a moving tag
+    newTag: 0.1.0

@@ -9,6 +9,7 @@
     <ProjectReference Include="..\..\src\NovaCore.Notifications.Domain\NovaCore.Notifications.Domain.csproj" />
     <ProjectReference Include="..\..\src\NovaCore.Notifications.DbMigrator\NovaCore.Notifications.DbMigrator.csproj" />
     <ProjectReference Include="..\..\src\NovaCore.Notifications.Infrastructure\NovaCore.Notifications.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Notifications.Persistence\NovaCore.Notifications.Persistence.csproj" />
   </ItemGroup>
 
   <ItemGroup>

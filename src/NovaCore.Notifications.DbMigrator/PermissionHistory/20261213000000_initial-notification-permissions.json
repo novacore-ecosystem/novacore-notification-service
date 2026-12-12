@@ -1,0 +1,19 @@
+{
+  "added": [
+    { "key": "notification-template:view", "group": "notification-template", "providers": ["Role", "User"] },
+    { "key": "notification-template:manage", "group": "notification-template", "providers": ["Role", "User"] },
+    { "key": "notification-channel:view", "group": "notification-channel", "providers": ["Role", "User"] },
+    { "key": "notification-channel:manage", "group": "notification-channel", "providers": ["Role", "User"] },
+    { "key": "notification-group:view", "group": "notification-group", "providers": ["Role", "User"] },
+    { "key": "notification-group:manage", "group": "notification-group", "providers": ["Role", "User"] },
+    { "key": "notification-rule:view", "group": "notification-rule", "providers": ["Role", "User"] },
+    { "key": "notification-rule:manage", "group": "notification-rule", "providers": ["Role", "User"] },
+    { "key": "notification-campaign:view", "group": "notification-campaign", "providers": ["Role", "User"] },
+    { "key": "notification-campaign:manage", "group": "notification-campaign", "providers": ["Role", "User"] },
+    { "key": "notification-dispatch:view", "group": "notification-dispatch", "providers": ["Role", "User"] },
+    { "key": "notification-dispatch:retry", "group": "notification-dispatch", "providers": ["Role", "User"] },
+    { "key": "user-notification:view", "group": "user-notification", "providers": ["Role", "User"] },
+    { "key": "user-notification:manage", "group": "user-notification", "providers": ["Role", "User"] }
+  ],
+  "removed": []
+}

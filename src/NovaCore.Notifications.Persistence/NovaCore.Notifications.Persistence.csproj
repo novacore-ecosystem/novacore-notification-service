@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Notifications.Domain\NovaCore.Notifications.Domain.csproj" />
+    <ProjectReference Include="..\NovaCore.Notifications.Application\NovaCore.Notifications.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Persistence" />
+    <PackageReference Include="NovaCore.BuildingBlock.Persistence.Ef" />
+    <PackageReference Include="NovaCore.BuildingBlock.Persistence.Ef.PostgreSql" />
+    <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Ef" />
+    <PackageReference Include="Npgsql.OpenTelemetry" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+    <PackageReference Include="MongoDB.Driver" />
+  </ItemGroup>
+
+</Project>

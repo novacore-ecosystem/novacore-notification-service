@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NovaCore.Notifications.API/NovaCore.Notifications.API.csproj" />
+    <Project Path="src/NovaCore.Notifications.Application/NovaCore.Notifications.Application.csproj" />
+    <Project Path="src/NovaCore.Notifications.DbMigrator/NovaCore.Notifications.DbMigrator.csproj" />
+    <Project Path="src/NovaCore.Notifications.Domain/NovaCore.Notifications.Domain.csproj" />
+    <Project Path="src/NovaCore.Notifications.Infrastructure/NovaCore.Notifications.Infrastructure.csproj" />
+    <Project Path="src/NovaCore.Notifications.Persistence/NovaCore.Notifications.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NovaCore.Notifications.UnitTests/NovaCore.Notifications.UnitTests.csproj" />
+  </Folder>
+</Solution>

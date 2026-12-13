@@ -9,6 +9,7 @@ using NovaCore.BuildingBlock.Messaging.Mongo;
 using NovaCore.BuildingBlock.Messaging.Mongo.Configuration;
 using NovaCore.BuildingBlock.Messaging.Outbox;
 using NovaCore.BuildingBlock.Messaging.Outbox.Configuration;
+using NovaCore.BuildingBlock.Persistence.Ef.AuditOutbox;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 
@@ -34,6 +35,7 @@ public static class MessagingExtensions
         services.AddSingleton<IIntegrationEventConsumer, TenancyEventConsumer>();
 
         services.AddEventOutbox(configuration);
+        services.AddAuditOutbox();
         services.AddMongoInbox(new MongoInboxOptions
         {
             Database = GetDatabase(configuration),

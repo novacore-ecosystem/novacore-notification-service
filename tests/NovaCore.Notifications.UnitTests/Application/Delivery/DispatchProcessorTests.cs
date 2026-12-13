@@ -61,6 +61,27 @@ public sealed class DispatchProcessorTests
     }
 
     [Fact]
+    public async Task ProcessAsync_MessageOfAnApp_SendsWithThatAppsSettings()
+    {
+        var appId = Guid.CreateVersion7();
+        var settings = new Dictionary<string, string> { ["senderEmail"] = "shop@acme.test" };
+        var channel = NotificationChannel.Create(
+            ChannelType.Email,
+            appId,
+            "Shop",
+            settings);
+        _channels.FindForSendingAsync(ChannelType.Email, appId, Arg.Any<CancellationToken>()).Returns(channel);
+        var dispatch = Dispatch(appId);
+
+        await Sut().ProcessAsync(dispatch);
+
+        await _sender.Received(1).SendAsync(
+            dispatch,
+            Arg.Is<IReadOnlyDictionary<string, string>>(x => x!["senderEmail"] == "shop@acme.test"),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task ProcessAsync_UnsupportedChannel_Rejects()
     {
         _sender.Channel.Returns(ChannelType.Telegram);
@@ -80,10 +101,11 @@ public sealed class DispatchProcessorTests
             TimeProvider.System,
             Substitute.For<IAppLogger<DispatchProcessor>>());
 
-    private static NotificationDispatch Dispatch()
+    private static NotificationDispatch Dispatch(Guid? appId = null)
     {
         var message = new DispatchMessage
         {
+            AppId = appId,
             Channel = ChannelType.Email,
             Recipient = "a@b.c",
             Subject = "s",

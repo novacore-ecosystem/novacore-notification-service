@@ -47,7 +47,7 @@ public sealed class MongoDispatchStoreTests
         await Sut().PauseAsync(filter, "flood");
 
         var sent = RenderedFilter();
-        sent.ShouldContain("\"Channel\" : \"Email\"");
+        sent.ShouldContain("\"channel\" : \"Email\"");
         sent.ShouldContain("\"Pending\", \"Failed\"");
         sent.ShouldNotContain("Processing");
     }
@@ -57,7 +57,7 @@ public sealed class MongoDispatchStoreTests
     {
         await Sut().ResumeAsync(new DispatchFilter());
 
-        RenderedFilter().ShouldContain("\"Status\" : \"Paused\"");
+        RenderedFilter().ShouldContain("\"status\" : \"Paused\"");
     }
 
     private MongoDispatchStore Sut()

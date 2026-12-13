@@ -1,13 +1,12 @@
-using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
-using MongoDB.Bson.Serialization.Serializers;
 
+using NovaCore.BuildingBlock.Mongo;
 using NovaCore.Notifications.Domain.Dispatches;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Dispatches;
 
 /// <summary>
-/// Teaches the driver the shape of a journal entry, keeping the domain free of attributes.
+/// Teaches the driver what the shared document rules do not cover, keeping the domain free of driver attributes.
 /// </summary>
 public static class DispatchMapping
 {
@@ -16,38 +15,15 @@ public static class DispatchMapping
     /// </summary>
     public static void Register()
     {
+        MongoDocumentConventions.Register();
+
         BsonClassMap.TryRegisterClassMap<NotificationDispatch>(map =>
         {
             map.AutoMap();
-            map.SetIgnoreExtraElements(true);
 
-            map.MapIdMember(x => x.Id)
-                .SetSerializer(new GuidSerializer(GuidRepresentation.Standard));
-            map.MapMember(x => x.TenantId)
-                .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
-            map.MapMember(x => x.AppId)
-                .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
-            map.MapMember(x => x.Channel)
-                .SetSerializer(new EnumSerializer<ChannelType>(BsonType.String));
-            map.MapMember(x => x.Status)
-                .SetSerializer(new EnumSerializer<DispatchStatus>(BsonType.String));
+            // The unique index counts an explicit null as a key.
             map.MapMember(x => x.DedupKey)
                 .SetIgnoreIfNull(true);
-        });
-
-        BsonClassMap.TryRegisterClassMap<DispatchHold>(map =>
-        {
-            map.AutoMap();
-            map.SetIgnoreExtraElements(true);
-
-            map.MapIdMember(x => x.Id)
-                .SetSerializer(new GuidSerializer(GuidRepresentation.Standard));
-            map.MapMember(x => x.TenantId)
-                .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
-            map.MapMember(x => x.AppId)
-                .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
-            map.MapMember(x => x.Channel)
-                .SetSerializer(new NullableSerializer<ChannelType>(new EnumSerializer<ChannelType>(BsonType.String)));
         });
     }
 }

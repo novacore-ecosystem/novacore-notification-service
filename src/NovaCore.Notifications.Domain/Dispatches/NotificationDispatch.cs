@@ -1,9 +1,11 @@
+using NovaCore.BuildingBlock.SharedKernel.Documents;
+
 namespace NovaCore.Notifications.Domain.Dispatches;
 
 /// <summary>
 /// Journal entry of one message to deliver, kept until it is safely sent.
 /// </summary>
-public sealed class NotificationDispatch
+public sealed class NotificationDispatch : Document
 {
     /// <summary>Entry id.</summary>
     public Guid Id { get; private set; }

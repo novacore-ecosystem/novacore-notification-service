@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.SharedKernel.Documents;
+
 namespace NovaCore.Notifications.Domain.Dispatches;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace NovaCore.Notifications.Domain.Dispatches;
 /// <remarks>
 /// An empty criterion matches everything, so a hold without criteria stops all sending.
 /// </remarks>
-public sealed class DispatchHold
+public sealed class DispatchHold : Document
 {
     /// <summary>Longest accepted reason.</summary>
     public const int MaxReasonLength = 500;

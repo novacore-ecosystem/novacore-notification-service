@@ -6,6 +6,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Mongo" />
     <PackageReference Include="NovaCore.BuildingBlock.Persistence" />
     <PackageReference Include="NovaCore.BuildingBlock.Persistence.Ef" />
     <PackageReference Include="NovaCore.BuildingBlock.Persistence.Ef.PostgreSql" />

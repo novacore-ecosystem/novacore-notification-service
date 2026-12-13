@@ -30,8 +30,8 @@ public sealed class DispatchMappingTests
         var document = dispatch.ToBsonDocument();
         var restored = BsonSerializer.Deserialize<NotificationDispatch>(document);
 
-        document["Status"].AsString.ShouldBe("Processing");
-        document.Contains("DedupKey").ShouldBeFalse();
+        document["status"].AsString.ShouldBe("Processing");
+        document.Contains("dedup_key").ShouldBeFalse();
         restored.Id.ShouldBe(dispatch.Id);
         restored.TenantId.ShouldBe(dispatch.TenantId);
         restored.LockedUntil.ShouldBe(dispatch.LockedUntil);

@@ -1,3 +1,4 @@
+using NovaCore.Notifications.Infrastructure;
 using System.Text;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -52,7 +53,7 @@ public static class DependencyInjection
             .AddBuildingBlockAuthorization()
             .AddTenantResolution()
             .AddSwaggerDocumentation(SwaggerOptions)
-            .AddHttpAuditMetadataProvider("Notification")
+            .AddHttpAuditMetadataProvider(ServiceNames.Self)
             .AddCors(configuration)
             .AddCarter(new DependencyContextAssemblyCatalog(typeof(DependencyInjection).Assembly))
             .AddHealthCheckServices()

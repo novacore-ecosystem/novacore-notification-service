@@ -56,7 +56,7 @@ public sealed class DispatchProcessorTests
 
         await Sut().ProcessAsync(dispatch);
 
-        dispatch.Status.ShouldBe(DispatchStatus.Failed);
+        dispatch.Status.ShouldBe(DispatchStatus.Rejected);
         await _sender.DidNotReceiveWithAnyArgs().SendAsync(default!, default!, default);
     }
 

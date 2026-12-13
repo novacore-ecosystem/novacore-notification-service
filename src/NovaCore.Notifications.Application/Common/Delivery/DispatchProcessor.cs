@@ -36,12 +36,25 @@ public sealed class DispatchProcessor(
 
         try
         {
-            await SendAsync(
-                sender,
-                dispatch,
+            var channel = await channelReadService.FindForSendingAsync(
+                dispatch.Channel,
+                dispatch.AppId,
                 ct);
-
-            dispatch.MarkSent(timeProvider.GetUtcNow().UtcDateTime, settings.SentRetention);
+            if (channel is { IsEnabled: false })
+            {
+                dispatch.Reject(
+                    $"Channel {dispatch.Channel} is disabled.",
+                    timeProvider.GetUtcNow().UtcDateTime,
+                    settings.DeadRetention);
+            }
+            else
+            {
+                await sender.SendAsync(
+                    dispatch,
+                    channel?.Settings ?? [],
+                    ct);
+                dispatch.MarkSent(timeProvider.GetUtcNow().UtcDateTime, settings.SentRetention);
+            }
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
@@ -59,29 +72,5 @@ public sealed class DispatchProcessor(
         }
 
         await dispatchStore.UpdateAsync(dispatch, ct);
-    }
-
-    /// <summary>
-    /// Sends with the tenant's channel settings, unless the channel is switched off.
-    /// </summary>
-    /// <param name="sender">Sender of the channel</param>
-    /// <param name="dispatch">Entry</param>
-    private async Task SendAsync(
-        IChannelSender sender,
-        NotificationDispatch dispatch,
-        CancellationToken ct)
-    {
-        var channel = await channelReadService.FindForSendingAsync(
-            dispatch.Channel,
-            dispatch.AppId,
-            ct);
-        if (channel is { IsEnabled: false })
-            throw new InvalidOperationException($"Channel {dispatch.Channel} is disabled.");
-
-        var channelSettings = channel?.Settings ?? [];
-        await sender.SendAsync(
-            dispatch,
-            channelSettings,
-            ct);
     }
 }

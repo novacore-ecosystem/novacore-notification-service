@@ -2,6 +2,8 @@ using NovaCore.Notifications.Application.Abstractions.Persistence.Channels;
 using NovaCore.Notifications.Application.Features.Channels.DTOs;
 using NovaCore.Notifications.Domain.Channels;
 
+using ValidationException = NovaCore.BuildingBlock.Application.Exceptions.ValidationException;
+
 namespace NovaCore.Notifications.Application.Features.Channels.Commands.SaveChannel;
 
 public sealed class SaveChannelHandler(
@@ -18,6 +20,9 @@ public sealed class SaveChannelHandler(
             ct);
         if (existing is null)
         {
+            if (request.Settings.ContainsValue(ChannelDto.Mask))
+                throw new ValidationException(nameof(request.Settings), "Send the real secrets when a channel is first saved.");
+
             var channel = NotificationChannel.Create(
                 request.ChannelType,
                 request.AppId,

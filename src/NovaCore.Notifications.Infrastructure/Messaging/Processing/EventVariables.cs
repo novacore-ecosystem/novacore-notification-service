@@ -1,11 +1,10 @@
 using System.Text.Json;
+using NovaCore.Notifications.Application.Common.Events;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging.Processing;
 
 internal static class EventVariables
 {
-    private static readonly string[] _secretMarkers = ["password", "token", "secret", "code", "link"];
-
     /// <summary>
     /// Flattens the simple values of an event for templates and rules, leaving secrets out.
     /// </summary>
@@ -17,7 +16,7 @@ internal static class EventVariables
 
         var properties = document.RootElement
             .EnumerateObject()
-            .Where(x => IsSimple(x.Value) && !IsSecret(x.Name));
+            .Where(x => IsSimple(x.Value) && !RuleEvents.IsSecret(x.Name));
 
         Dictionary<string, string> variables = new(StringComparer.OrdinalIgnoreCase);
         foreach (var property in properties)
@@ -36,12 +35,4 @@ internal static class EventVariables
     /// <returns>True for text, numbers and booleans</returns>
     private static bool IsSimple(JsonElement value)
         => value.ValueKind is JsonValueKind.String or JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False;
-
-    /// <summary>
-    /// Whether a property may carry a secret.
-    /// </summary>
-    /// <param name="name">Property name</param>
-    /// <returns>True when it may</returns>
-    private static bool IsSecret(string name)
-        => _secretMarkers.Any(x => name.Contains(x, StringComparison.OrdinalIgnoreCase));
 }

@@ -1,3 +1,4 @@
+using NovaCore.BuildingBlock.Domain.Attributes;
 using NovaCore.Notifications.Domain.UserNotifications.Definitions;
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
 
@@ -19,8 +20,10 @@ public sealed class UserNotification : AggregateRoot<Guid>, IAuditable
     /// <summary>Title.</summary>
     public string Title { get; private set; } = string.Empty;
     /// <summary>Body.</summary>
+    [AuditIgnore]
     public string Body { get; private set; } = string.Empty;
     /// <summary>Extra data for the client, as JSON.</summary>
+    [AuditIgnore]
     public string? Metadata { get; private set; }
     /// <summary>Importance.</summary>
     public NotificationPriority Priority { get; private set; }

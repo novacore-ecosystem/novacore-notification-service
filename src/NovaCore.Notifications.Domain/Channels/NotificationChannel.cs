@@ -1,3 +1,5 @@
+using NovaCore.BuildingBlock.Domain.Attributes;
+
 namespace NovaCore.Notifications.Domain.Channels;
 
 public sealed class NotificationChannel : AggregateRoot<Guid>, IAuditable
@@ -14,6 +16,7 @@ public sealed class NotificationChannel : AggregateRoot<Guid>, IAuditable
     /// <summary>Whether messages may be sent through the channel.</summary>
     public bool IsEnabled { get; private set; }
     /// <summary>Provider settings by key.</summary>
+    [AuditIgnore]
     public Dictionary<string, string> Settings { get; private set; } = [];
 
     private NotificationChannel()

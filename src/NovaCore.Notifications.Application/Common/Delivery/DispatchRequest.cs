@@ -4,6 +4,8 @@ public sealed record DispatchRequest
 {
     /// <summary>Channel to send through.</summary>
     public required ChannelType Channel { get; init; }
+    /// <summary>App the message belongs to.</summary>
+    public Guid? AppId { get; init; }
     /// <summary>Address or user id to reach.</summary>
     public required string Recipient { get; init; }
     /// <summary>Subject or title.</summary>

@@ -12,11 +12,15 @@ public sealed class SaveChannelHandler(
         SaveChannelCommand request,
         CancellationToken ct = default)
     {
-        var existing = await channelReadService.FindAsync(request.ChannelType, ct);
+        var existing = await channelReadService.FindAsync(
+            request.ChannelType,
+            request.AppId,
+            ct);
         if (existing is null)
         {
             var channel = NotificationChannel.Create(
                 request.ChannelType,
+                request.AppId,
                 request.DisplayName,
                 request.Settings);
             await channelWriteService.AddAsync(channel, ct);

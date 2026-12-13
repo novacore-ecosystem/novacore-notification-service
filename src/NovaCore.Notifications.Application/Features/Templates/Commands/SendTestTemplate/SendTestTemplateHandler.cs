@@ -26,6 +26,7 @@ public sealed class SendTestTemplateHandler(
         var dispatch = new DispatchRequest
         {
             Channel = template.Channel,
+            AppId = template.AppId,
             Recipient = request.Recipient,
             Subject = text.Subject,
             Body = text.Body,

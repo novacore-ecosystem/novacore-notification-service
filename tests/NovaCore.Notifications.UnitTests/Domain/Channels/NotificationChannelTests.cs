@@ -13,6 +13,7 @@ public sealed class NotificationChannelTests
 
         Should.Throw<InvalidStateException>(() => NotificationChannel.Create(
             ChannelType.InApp,
+            null,
             "Center",
             settings));
     }

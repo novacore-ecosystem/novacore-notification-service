@@ -71,7 +71,10 @@ public sealed class DispatchProcessor(
         NotificationDispatch dispatch,
         CancellationToken ct)
     {
-        var channel = await channelReadService.FindAsync(dispatch.Channel, ct);
+        var channel = await channelReadService.FindForSendingAsync(
+            dispatch.Channel,
+            dispatch.AppId,
+            ct);
         if (channel is { IsEnabled: false })
             throw new InvalidOperationException($"Channel {dispatch.Channel} is disabled.");
 

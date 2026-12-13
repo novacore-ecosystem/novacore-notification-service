@@ -10,10 +10,11 @@ public sealed class EnableChannelEndpoint : ICarterModule
     {
         app.MapPost("/channels/{channelType}/enable", async (
             [FromRoute] ChannelType channelType,
+            [FromQuery] Guid? appId,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var command = new EnableChannelCommand(channelType);
+            var command = new EnableChannelCommand(channelType, appId);
             await sender.Send(command, ct);
             return ApiResponse<ChannelType>.Ok(channelType);
         })

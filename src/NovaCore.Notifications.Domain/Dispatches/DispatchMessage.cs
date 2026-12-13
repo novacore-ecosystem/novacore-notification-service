@@ -4,6 +4,8 @@ public sealed record DispatchMessage
 {
     /// <summary>Tenant whose channel settings apply.</summary>
     public Guid? TenantId { get; init; }
+    /// <summary>App whose channel settings apply.</summary>
+    public Guid? AppId { get; init; }
     /// <summary>Channel to send through.</summary>
     public required ChannelType Channel { get; init; }
     /// <summary>Address or user id to reach.</summary>

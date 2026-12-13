@@ -9,6 +9,8 @@ public sealed class NotificationDispatch
     public Guid Id { get; private set; }
     /// <summary>Tenant whose channel settings apply.</summary>
     public Guid? TenantId { get; private set; }
+    /// <summary>App whose channel settings apply.</summary>
+    public Guid? AppId { get; private set; }
     /// <summary>Channel to send through.</summary>
     public ChannelType Channel { get; private set; }
     /// <summary>Address or user id to reach.</summary>
@@ -75,6 +77,7 @@ public sealed class NotificationDispatch
         {
             Id = Guid.CreateVersion7(),
             TenantId = message.TenantId,
+            AppId = message.AppId,
             Channel = message.Channel,
             Recipient = message.Recipient.Trim(),
             Subject = message.Subject,

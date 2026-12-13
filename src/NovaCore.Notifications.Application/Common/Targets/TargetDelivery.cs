@@ -90,6 +90,7 @@ public sealed class TargetDelivery(
         var request = new DispatchRequest
         {
             Channel = target.Channel,
+            AppId = template.AppId,
             Recipient = recipient,
             Subject = text.Subject,
             Body = text.Body,

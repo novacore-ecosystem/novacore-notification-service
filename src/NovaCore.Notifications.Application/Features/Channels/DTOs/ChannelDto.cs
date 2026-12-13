@@ -4,6 +4,7 @@ namespace NovaCore.Notifications.Application.Features.Channels.DTOs;
 
 public sealed record ChannelDto(
     ChannelType ChannelType,
+    Guid? AppId,
     string DisplayName,
     bool IsEnabled,
     Dictionary<string, string> Settings)
@@ -19,6 +20,7 @@ public sealed record ChannelDto(
     public static ChannelDto From(NotificationChannel channel)
         => new(
             channel.ChannelType,
+            channel.AppId,
             channel.DisplayName,
             channel.IsEnabled,
             channel.Settings.ToDictionary(x => x.Key, x => IsSecret(x.Key) ? Mask : x.Value));

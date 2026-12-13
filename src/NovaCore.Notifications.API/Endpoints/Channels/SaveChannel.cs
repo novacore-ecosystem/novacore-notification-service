@@ -14,12 +14,14 @@ public sealed class SaveChannelEndpoint : ICarterModule
     {
         app.MapPut("/channels/{channelType}", async (
             [FromRoute] ChannelType channelType,
+            [FromQuery] Guid? appId,
             [FromBody] SaveChannelRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
             var command = new SaveChannelCommand(
                 channelType,
+                appId,
                 request.DisplayName,
                 request.Settings);
             await sender.Send(command, ct);

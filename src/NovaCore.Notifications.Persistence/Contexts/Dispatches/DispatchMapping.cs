@@ -25,6 +25,8 @@ public static class DispatchMapping
                 .SetSerializer(new GuidSerializer(GuidRepresentation.Standard));
             map.MapMember(x => x.TenantId)
                 .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
+            map.MapMember(x => x.AppId)
+                .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
             map.MapMember(x => x.Channel)
                 .SetSerializer(new EnumSerializer<ChannelType>(BsonType.String));
             map.MapMember(x => x.Status)

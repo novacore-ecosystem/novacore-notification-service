@@ -88,6 +88,7 @@ public sealed class NotificationDispatcher(
         => new()
         {
             TenantId = tenantContext.TenantId,
+            AppId = request.AppId,
             Channel = request.Channel,
             Recipient = request.Recipient,
             Subject = request.Subject,

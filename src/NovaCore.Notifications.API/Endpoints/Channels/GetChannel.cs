@@ -11,10 +11,11 @@ public sealed class GetChannelEndpoint : ICarterModule
     {
         app.MapGet("/channels/{channelType}", async (
             [FromRoute] ChannelType channelType,
+            [FromQuery] Guid? appId,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var query = new GetChannelQuery(channelType);
+            var query = new GetChannelQuery(channelType, appId);
             var response = await sender.Send(query, ct);
             return ApiResponse<ChannelDto>.Ok(response);
         })

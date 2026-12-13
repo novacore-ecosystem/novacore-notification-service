@@ -27,8 +27,9 @@ public sealed class NotificationChannelConfig : IEntityTypeConfiguration<Notific
             .HasJsonbConversion()
             .IsRequired();
 
-        builder.HasIndex(x => x.ChannelType)
-            .IsUnique();
+        builder.HasIndex(x => new { x.ChannelType, x.AppId })
+            .IsUnique()
+            .AreNullsDistinct(false);
 
         builder.ConfigureCommonFields();
     }

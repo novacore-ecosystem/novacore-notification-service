@@ -47,10 +47,11 @@ public sealed class DispatchProcessorTests
     {
         var channel = NotificationChannel.Create(
             ChannelType.Email,
+            null,
             "Email",
             new Dictionary<string, string>());
         channel.Disable();
-        _channels.FindAsync(ChannelType.Email, Arg.Any<CancellationToken>()).Returns(channel);
+        _channels.FindForSendingAsync(ChannelType.Email, null, Arg.Any<CancellationToken>()).Returns(channel);
         var dispatch = Dispatch();
 
         await Sut().ProcessAsync(dispatch);

@@ -11,7 +11,10 @@ public sealed class EnableChannelHandler(
         EnableChannelCommand request,
         CancellationToken ct = default)
     {
-        var channel = await channelReadService.FindAsync(request.ChannelType, ct)
+        var channel = await channelReadService.FindAsync(
+                request.ChannelType,
+                request.AppId,
+                ct)
             ?? throw new NotFoundException(nameof(NotificationChannel), request.ChannelType);
 
         await channelWriteService.EnableAsync(channel.Id, ct);

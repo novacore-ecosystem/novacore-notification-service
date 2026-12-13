@@ -1,4 +1,5 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Recipients;
+using NovaCore.Notifications.Application.Features.Recipients.DTOs;
 using NovaCore.Notifications.Domain.Groups.Enums;
 using NovaCore.Notifications.Persistence.Engine;
 
@@ -29,6 +30,60 @@ public sealed class RecipientReadService(NotificationDbContext context)
             .OrderBy(x => x.Id)
             .Take(batchSize)
             .ToListAsync(ct);
+    }
+
+    public async Task<PaginatedResult<RecipientDto>> ListAsync(
+        string? search,
+        string? role,
+        int page,
+        int pageSize,
+        CancellationToken ct = default)
+    {
+        var matching = Matching(
+            context.Recipients.AsNoTracking(),
+            search,
+            role);
+
+        var recipients = await matching
+            .OrderBy(x => x.Email)
+            .ThenBy(x => x.Id)
+            .ToPageAsync(
+                page,
+                pageSize,
+                ct);
+        var items = recipients.Items
+            .Select(RecipientDto.From)
+            .ToList();
+
+        return PaginatedResult<RecipientDto>.Create(
+            items,
+            recipients.PageNumber,
+            recipients.PageSize,
+            recipients.TotalCount);
+    }
+
+    /// <summary>
+    /// Narrows recipients to a search text and a role; a blank one is ignored.
+    /// </summary>
+    /// <param name="query">Recipients</param>
+    /// <param name="search">Part of the email or the name</param>
+    /// <param name="role">Role they hold</param>
+    /// <returns>The narrowed query</returns>
+    public static IQueryable<Recipient> Matching(
+        IQueryable<Recipient> query,
+        string? search,
+        string? role)
+    {
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim().ToLower();
+            query = query.Where(x => x.Email.ToLower().Contains(term) || x.DisplayName.ToLower().Contains(term));
+        }
+
+        if (!string.IsNullOrWhiteSpace(role))
+            query = query.Where(x => x.Roles.Contains(role));
+
+        return query;
     }
 
     /// <summary>

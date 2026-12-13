@@ -1,3 +1,4 @@
+using NovaCore.Notifications.Application.Features.Recipients.DTOs;
 using NovaCore.Notifications.Domain.Groups;
 using NovaCore.Notifications.Domain.Recipients;
 
@@ -25,5 +26,20 @@ public interface IRecipientReadService
         NotificationGroup group,
         Guid? afterId,
         int batchSize,
+        CancellationToken ct = default);
+
+    /// <summary>
+    /// Searches recipients, ordered by email.
+    /// </summary>
+    /// <param name="search">Part of the email or the name</param>
+    /// <param name="role">Role they hold</param>
+    /// <param name="page">Page</param>
+    /// <param name="pageSize">Page size</param>
+    /// <returns>A page of recipients</returns>
+    Task<PaginatedResult<RecipientDto>> ListAsync(
+        string? search,
+        string? role,
+        int page,
+        int pageSize,
         CancellationToken ct = default);
 }

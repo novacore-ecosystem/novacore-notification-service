@@ -15,6 +15,7 @@ public sealed class SendVerificationCodeHandler(
         {
             Code = SystemTemplates.EmailVerificationCode,
             Channel = ChannelType.Email,
+            AppId = request.AppId,
         };
         var variables = new Dictionary<string, string>
         {
@@ -30,6 +31,7 @@ public sealed class SendVerificationCodeHandler(
         var dispatch = new DispatchRequest
         {
             Channel = ChannelType.Email,
+            AppId = request.AppId,
             Recipient = request.Email,
             Subject = text.Subject,
             Body = text.Body,

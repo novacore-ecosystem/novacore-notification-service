@@ -4,4 +4,5 @@ public sealed record SendVerificationCodeCommand(
     string Email,
     string Code,
     int ExpiresInMinutes,
-    string RequestId) : ICommand;
+    string RequestId,
+    Guid? AppId = null) : ICommand;

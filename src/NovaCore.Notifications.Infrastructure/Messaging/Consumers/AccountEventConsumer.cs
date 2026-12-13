@@ -56,9 +56,10 @@ public sealed class AccountEventConsumer(
             received.Email,
             received.Code,
             received.ExpiresInMinutes,
-            received.CorrelationId);
+            received.CorrelationId,
+            received.AppId);
 
-        return new EventPlan(null, command);
+        return new EventPlan(received.TenantId, command);
     }
 
     /// <summary>

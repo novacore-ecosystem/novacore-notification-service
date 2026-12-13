@@ -11,6 +11,7 @@ namespace NovaCore.Notifications.Persistence.Contexts.Dispatches;
 internal static class DispatchJournalSetup
 {
     private const string _collectionName = "notification_dispatches";
+    private const string _holdCollectionName = "notification_dispatch_holds";
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
@@ -29,10 +30,11 @@ internal static class DispatchJournalSetup
         var databaseName = configuration["Mongo:Database"] ?? _defaultDatabase;
 
         DispatchMapping.Register();
-        services.AddSingleton(_ => new MongoClient(connectionString)
-            .GetDatabase(databaseName)
-            .GetCollection<NotificationDispatch>(_collectionName));
+        var database = new MongoClient(connectionString).GetDatabase(databaseName);
+        services.AddSingleton(_ => database.GetCollection<NotificationDispatch>(_collectionName));
+        services.AddSingleton(_ => database.GetCollection<DispatchHold>(_holdCollectionName));
         services.AddSingleton<IDispatchStore, MongoDispatchStore>();
+        services.AddSingleton<IDispatchHoldStore, MongoDispatchHoldStore>();
         services.AddHostedService<DispatchIndexInitializer>();
 
         return services;

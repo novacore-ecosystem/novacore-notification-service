@@ -10,18 +10,34 @@ public sealed class ListDispatchesEndpoint : ICarterModule
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/dispatches", async (
-            [FromQuery] DispatchStatus? status,
+            [FromQuery] Guid? tenantId,
+            [FromQuery] Guid? appId,
             [FromQuery] ChannelType? channel,
+            [FromQuery] DispatchStatus? status,
             [FromQuery] string? recipient,
+            [FromQuery] string? referenceType,
+            [FromQuery] string? referenceId,
+            [FromQuery] DateTime? createdFrom,
+            [FromQuery] DateTime? createdTo,
             [FromQuery] int? page,
             [FromQuery] int? pageSize,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
+            var filter = new DispatchFilter
+            {
+                TenantId = tenantId,
+                AppId = appId,
+                Channel = channel,
+                Status = status,
+                Recipient = recipient,
+                ReferenceType = referenceType,
+                ReferenceId = referenceId,
+                CreatedFrom = createdFrom,
+                CreatedTo = createdTo,
+            };
             var query = new ListDispatchesQuery(
-                status,
-                channel,
-                recipient,
+                filter,
                 page ?? 1,
                 pageSize ?? 20);
             var response = await sender.Send(query, ct);

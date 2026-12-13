@@ -66,6 +66,7 @@ public static class DependencyInjection
             .RemoveAllLoggers();
         services.AddScoped<IChannelSender, TelegramChannelSender>();
         services.AddScoped<IChannelSender, SignalRChannelSender>();
+        services.AddSingleton<IDispatchExecutor, DispatchExecutor>();
         services.AddHostedService<DispatchRetryWorker>();
 
         return services;

@@ -7,9 +7,9 @@ namespace NovaCore.Notifications.Application.Features.Dispatches.Queries.GetDisp
 
 public sealed class GetDispatchHandler(
     IDispatchStore dispatchStore,
-    ITenantContext tenantContext) : IQueryHandler<GetDispatchQuery, DispatchListItemDto>
+    ITenantContext tenantContext) : IQueryHandler<GetDispatchQuery, DispatchDetailDto>
 {
-    public async Task<DispatchListItemDto> Handle(
+    public async Task<DispatchDetailDto> Handle(
         GetDispatchQuery request,
         CancellationToken ct = default)
     {
@@ -19,6 +19,6 @@ public sealed class GetDispatchHandler(
             ct)
             ?? throw new NotFoundException(nameof(NotificationDispatch), request.Id);
 
-        return DispatchListItemDto.From(dispatch);
+        return DispatchDetailDto.From(dispatch);
     }
 }

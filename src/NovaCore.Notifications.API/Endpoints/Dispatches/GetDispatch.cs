@@ -15,12 +15,12 @@ public sealed class GetDispatchEndpoint : ICarterModule
         {
             var query = new GetDispatchQuery(id);
             var response = await sender.Send(query, ct);
-            return ApiResponse<DispatchListItemDto>.Ok(response);
+            return ApiResponse<DispatchDetailDto>.Ok(response);
         })
         .WithTags("Dispatches")
         .RequirePermissions(NotificationsPermissions.Dispatch.View)
         .WithSummary("Notifications_GetDispatch")
         .WithDisplayName("Get Dispatch API")
-        .Produces<ApiResponse<DispatchListItemDto>>();
+        .Produces<ApiResponse<DispatchDetailDto>>();
     }
 }

@@ -34,5 +34,20 @@ public static class DispatchMapping
             map.MapMember(x => x.DedupKey)
                 .SetIgnoreIfNull(true);
         });
+
+        BsonClassMap.TryRegisterClassMap<DispatchHold>(map =>
+        {
+            map.AutoMap();
+            map.SetIgnoreExtraElements(true);
+
+            map.MapIdMember(x => x.Id)
+                .SetSerializer(new GuidSerializer(GuidRepresentation.Standard));
+            map.MapMember(x => x.TenantId)
+                .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
+            map.MapMember(x => x.AppId)
+                .SetSerializer(new NullableSerializer<Guid>(new GuidSerializer(GuidRepresentation.Standard)));
+            map.MapMember(x => x.Channel)
+                .SetSerializer(new NullableSerializer<ChannelType>(new EnumSerializer<ChannelType>(BsonType.String)));
+        });
     }
 }

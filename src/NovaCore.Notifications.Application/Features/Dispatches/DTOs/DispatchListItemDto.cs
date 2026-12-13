@@ -4,6 +4,8 @@ namespace NovaCore.Notifications.Application.Features.Dispatches.DTOs;
 
 public sealed record DispatchListItemDto(
     Guid Id,
+    Guid? TenantId,
+    Guid? AppId,
     ChannelType Channel,
     string Recipient,
     string Subject,
@@ -12,6 +14,7 @@ public sealed record DispatchListItemDto(
     DispatchStatus Status,
     int Attempts,
     string? LastError,
+    string? PauseReason,
     DateTime CreatedAt,
     DateTime? SentAt,
     DateTime? NextAttemptAt)
@@ -24,6 +27,8 @@ public sealed record DispatchListItemDto(
     public static DispatchListItemDto From(NotificationDispatch dispatch)
         => new(
             dispatch.Id,
+            dispatch.TenantId,
+            dispatch.AppId,
             dispatch.Channel,
             dispatch.Recipient,
             dispatch.Subject,
@@ -32,6 +37,7 @@ public sealed record DispatchListItemDto(
             dispatch.Status,
             dispatch.Attempts,
             dispatch.LastError,
+            dispatch.PauseReason,
             dispatch.CreatedAt,
             dispatch.SentAt,
             dispatch.NextAttemptAt);

@@ -51,6 +51,8 @@ public static class NotificationsPermissions
         public const string View = "notification-dispatch:view";
         /// <summary>Retry given up deliveries.</summary>
         public const string Retry = "notification-dispatch:retry";
+        /// <summary>Pause, resume, cancel, send at once and hold deliveries.</summary>
+        public const string Manage = "notification-dispatch:manage";
     }
 
     public static class UserNotification

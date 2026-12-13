@@ -36,6 +36,8 @@ public sealed class DispatchIndexInitializer(IMongoCollection<NotificationDispat
             new(keys.Ascending(x => x.Status).Ascending(x => x.LockedUntil)),
             new(keys.Ascending(x => x.TenantId).Ascending(x => x.Recipient).Ascending(x => x.Channel).Ascending(x => x.CreatedAt)),
             new(keys.Ascending(x => x.TenantId).Descending(x => x.CreatedAt)),
+            new(keys.Ascending(x => x.AppId).Descending(x => x.CreatedAt)),
+            new(keys.Descending(x => x.CreatedAt)),
         ];
 
         await collection.Indexes.CreateManyAsync(indexes, cancellationToken);

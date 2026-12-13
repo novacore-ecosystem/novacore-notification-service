@@ -13,6 +13,7 @@ public sealed class DispatchProcessorTests
     private readonly IChannelSender _sender = Substitute.For<IChannelSender>();
     private readonly INotificationChannelReadService _channels = Substitute.For<INotificationChannelReadService>();
     private readonly IDispatchStore _store = Substitute.For<IDispatchStore>();
+    private readonly IDispatchHoldStore _holds = Substitute.For<IDispatchHoldStore>();
 
     public DispatchProcessorTests()
     {
@@ -97,6 +98,7 @@ public sealed class DispatchProcessorTests
             [_sender],
             _channels,
             _store,
+            _holds,
             Options.Create(new DispatchSettings()),
             TimeProvider.System,
             Substitute.For<IAppLogger<DispatchProcessor>>());

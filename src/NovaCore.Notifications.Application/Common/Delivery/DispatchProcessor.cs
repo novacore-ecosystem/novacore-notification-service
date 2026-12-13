@@ -13,11 +13,28 @@ public sealed class DispatchProcessor(
     IEnumerable<IChannelSender> senders,
     INotificationChannelReadService channelReadService,
     IDispatchStore dispatchStore,
+    IDispatchHoldStore holdStore,
     IOptions<DispatchSettings> options,
     TimeProvider timeProvider,
     IAppLogger<DispatchProcessor> logger) : IDispatchProcessor
 {
     public async Task ProcessAsync(
+        NotificationDispatch dispatch,
+        CancellationToken ct = default)
+    {
+        var holds = await holdStore.ListAsync(ct);
+        var hold = holds.FirstOrDefault(x => x.Matches(dispatch));
+        if (hold is not null)
+        {
+            dispatch.Pause($"Held: {hold.Reason}");
+            await dispatchStore.UpdateAsync(dispatch, ct);
+            return;
+        }
+
+        await ForceAsync(dispatch, ct);
+    }
+
+    public async Task ForceAsync(
         NotificationDispatch dispatch,
         CancellationToken ct = default)
     {

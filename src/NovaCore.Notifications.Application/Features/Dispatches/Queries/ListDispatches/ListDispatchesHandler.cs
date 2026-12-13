@@ -12,14 +12,12 @@ public sealed class ListDispatchesHandler(
         ListDispatchesQuery request,
         CancellationToken ct = default)
     {
-        var search = new DispatchSearch(
-            tenantContext.TenantId,
-            request.Status,
-            request.Channel,
-            request.Recipient,
-            request.Page,
-            request.PageSize);
+        var filter = request.Filter.LimitTo(tenantContext.TenantId);
 
-        return await dispatchStore.SearchAsync(search, ct);
+        return await dispatchStore.SearchAsync(
+            filter,
+            request.Page,
+            request.PageSize,
+            ct);
     }
 }

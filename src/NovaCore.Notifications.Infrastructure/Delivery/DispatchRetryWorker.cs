@@ -3,7 +3,6 @@ using Microsoft.Extensions.Hosting;
 using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 
@@ -12,9 +11,8 @@ namespace NovaCore.Notifications.Infrastructure.Delivery;
 /// </summary>
 public sealed class DispatchRetryWorker(
     IDispatchStore dispatchStore,
-    ITenantRunner tenantRunner,
+    IDispatchExecutor executor,
     IOptions<DispatchSettings> options,
-    TimeProvider timeProvider,
     IAppLogger<DispatchRetryWorker> logger) : BackgroundService
 {
     /// <summary>
@@ -49,34 +47,6 @@ public sealed class DispatchRetryWorker(
             ct);
 
         foreach (var dispatch in dispatches)
-            await ProcessAsync(dispatch, ct);
-    }
-
-    /// <summary>
-    /// Processes one entry as its tenant; one entry never stops the batch.
-    /// </summary>
-    /// <param name="dispatch">Entry</param>
-    private async Task ProcessAsync(
-        NotificationDispatch dispatch,
-        CancellationToken ct)
-    {
-        try
-        {
-            await tenantRunner.RunAsync(
-                dispatch.TenantId,
-                (services, token) => services.GetRequiredService<IDispatchProcessor>().ProcessAsync(dispatch, token),
-                ct);
-        }
-        catch (Exception error) when (error is not OperationCanceledException)
-        {
-            // Counted as an attempt, so an entry of a broken tenant still ends up dead-lettered
-            dispatch.MarkFailed(
-                error.Message,
-                timeProvider.GetUtcNow().UtcDateTime,
-                options.Value.ToRetryPolicy(),
-                options.Value.DeadRetention);
-            await dispatchStore.UpdateAsync(dispatch, ct);
-            logger.Error(error, "Dispatch {DispatchId} could not be processed", dispatch.Id);
-        }
+            await executor.ExecuteAsync(dispatch, ct);
     }
 }

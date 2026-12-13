@@ -1,0 +1,6 @@
+{
+  "added": [
+    { "key": "notification-dispatch:manage", "group": "notification-dispatch", "providers": ["Role", "User"] }
+  ],
+  "removed": []
+}

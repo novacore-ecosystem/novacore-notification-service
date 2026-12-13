@@ -37,12 +37,21 @@ public sealed class NotificationDispatch
     public DateTime? LockedUntil { get; private set; }
     /// <summary>Last failure.</summary>
     public string? LastError { get; private set; }
+    /// <summary>Why it is paused.</summary>
+    public string? PauseReason { get; private set; }
     /// <summary>Creation moment.</summary>
     public DateTime CreatedAt { get; private set; }
     /// <summary>Delivery moment.</summary>
     public DateTime? SentAt { get; private set; }
     /// <summary>Moment the entry may be deleted.</summary>
     public DateTime? ExpiresAt { get; private set; }
+
+    /// <summary>Statuses waiting in the queue, which can be paused.</summary>
+    public static IReadOnlyList<DispatchStatus> Pausable { get; } = [DispatchStatus.Pending, DispatchStatus.Failed];
+    /// <summary>Statuses an operator can discard.</summary>
+    public static IReadOnlyList<DispatchStatus> Cancellable { get; } = [DispatchStatus.Pending, DispatchStatus.Failed, DispatchStatus.Paused, DispatchStatus.DeadLettered];
+    /// <summary>Statuses an operator can send at once.</summary>
+    public static IReadOnlyList<DispatchStatus> SendableNow { get; } = [DispatchStatus.Pending, DispatchStatus.Failed, DispatchStatus.Paused, DispatchStatus.DeadLettered];
 
     private NotificationDispatch()
     {
@@ -159,6 +168,19 @@ public sealed class NotificationDispatch
         LockedUntil = null;
         ExpiresAt = now + retention;
         DropSensitiveBody();
+    }
+
+    /// <summary>
+    /// Holds the entry back instead of sending it.
+    /// </summary>
+    /// <param name="reason">Reason</param>
+    public void Pause(string reason)
+    {
+        Status = DispatchStatus.Paused;
+        PauseReason = reason;
+        NextAttemptAt = null;
+        LockedUntil = null;
+        ExpiresAt = null;
     }
 
     /// <summary>

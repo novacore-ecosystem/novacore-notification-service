@@ -17,4 +17,8 @@ public enum DispatchStatus
     DeadLettered = 5,
     /// <summary>Refused before sending.</summary>
     Rejected = 6,
+    /// <summary>Held back until someone resumes it.</summary>
+    Paused = 7,
+    /// <summary>Discarded by an operator.</summary>
+    Cancelled = 8,
 }

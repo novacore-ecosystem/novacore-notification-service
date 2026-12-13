@@ -18,6 +18,9 @@ public static class SystemTemplates
     /// <summary>An order was cancelled.</summary>
     public const string OrderCancelled = "order-cancelled";
 
+    /// <summary>Codes every tenant and app gets an editable email template for.</summary>
+    public static IReadOnlyList<string> Required { get; } = [EmailVerificationCode, EmailVerificationLink, PasswordReset, Welcome];
+
     private static readonly Dictionary<string, Dictionary<string, TemplateText>> _texts = new(StringComparer.OrdinalIgnoreCase)
     {
         [EmailVerificationCode] = new()
@@ -63,6 +66,13 @@ public static class SystemTemplates
             ["vi"] = new("Đơn hàng đã bị huỷ", "Đơn hàng {{orderId}} đã bị huỷ ({{reason}})."),
         },
     };
+
+    /// <summary>
+    /// Gets the built-in texts of a code, per language.
+    /// </summary>
+    /// <param name="code">Template code</param>
+    /// <returns>Texts keyed by language code</returns>
+    public static IReadOnlyDictionary<string, TemplateText> TextsOf(string code) => _texts[code];
 
     /// <summary>
     /// Finds the built-in text of a code.

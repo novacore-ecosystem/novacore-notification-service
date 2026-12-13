@@ -1,5 +1,3 @@
-using NovaCore.BuildingBlock.SharedKernel.Documents;
-
 namespace NovaCore.Notifications.Domain.Dispatches;
 
 /// <summary>

@@ -51,6 +51,17 @@ public sealed class SystemTemplatesTests
     }
 
     [Fact]
+    public void All_BuiltInWordingNamesNoBrand()
+    {
+        var texts = SystemTemplates.All
+            .SelectMany(x => x.Texts)
+            .Select(x => $"{x.Subject} {x.Body}");
+
+        foreach (var text in texts)
+            text.ShouldNotContain("NovaCore", Case.Insensitive);
+    }
+
+    [Fact]
     public void Update_UnknownKey_Throws()
     {
         var template = VerificationCode();

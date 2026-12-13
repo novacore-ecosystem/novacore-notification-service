@@ -78,8 +78,8 @@ public static class SystemTemplates
             "Greeting of a new user",
             [new("displayName", "Name of the user", false)],
             [
-                new("en", "Welcome to NovaCore", "Hi {{displayName}}, your account has been created."),
-                new("vi", "Chào mừng đến với NovaCore", "Chào {{displayName}}, tài khoản của bạn đã được tạo."),
+                new("en", "Welcome", "Hi {{displayName}}, your account has been created."),
+                new("vi", "Chào mừng bạn", "Chào {{displayName}}, tài khoản của bạn đã được tạo."),
             ]),
         new(
             OrderConfirmed,

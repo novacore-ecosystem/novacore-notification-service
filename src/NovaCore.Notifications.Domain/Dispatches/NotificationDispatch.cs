@@ -5,10 +5,8 @@ namespace NovaCore.Notifications.Domain.Dispatches;
 /// <summary>
 /// Journal entry of one message to deliver, kept until it is safely sent.
 /// </summary>
-public sealed class NotificationDispatch : Document
+public sealed class NotificationDispatch : Document<Guid>
 {
-    /// <summary>Entry id.</summary>
-    public Guid Id { get; private set; }
     /// <summary>Tenant whose channel settings apply.</summary>
     public Guid? TenantId { get; private set; }
     /// <summary>App whose channel settings apply.</summary>
@@ -41,8 +39,6 @@ public sealed class NotificationDispatch : Document
     public string? LastError { get; private set; }
     /// <summary>Why it is paused.</summary>
     public string? PauseReason { get; private set; }
-    /// <summary>Creation moment.</summary>
-    public DateTime CreatedAt { get; private set; }
     /// <summary>Delivery moment.</summary>
     public DateTime? SentAt { get; private set; }
     /// <summary>Moment the entry may be deleted.</summary>
@@ -99,6 +95,7 @@ public sealed class NotificationDispatch : Document
             IsSensitive = message.IsSensitive,
             Status = DispatchStatus.Processing,
             CreatedAt = now,
+            UpdatedAt = now,
             LockedUntil = now + lease,
         };
     }

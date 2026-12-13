@@ -1,5 +1,6 @@
 using MongoDB.Driver;
 
+using NovaCore.BuildingBlock.Mongo;
 using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Features.Dispatches.DTOs;
 using NovaCore.Notifications.Domain.Dispatches;
@@ -38,6 +39,8 @@ public sealed class MongoDispatchStore(
         NotificationDispatch dispatch,
         CancellationToken ct = default)
     {
+        dispatch.UpdatedAt = timeProvider.GetUtcNow().UtcDateTime;
+
         var filter = Filter.Eq(x => x.Id, dispatch.Id);
 
         await collection.ReplaceOneAsync(
@@ -63,7 +66,8 @@ public sealed class MongoDispatchStore(
 
         var claim = Builders<NotificationDispatch>.Update
             .Set(x => x.Status, DispatchStatus.Processing)
-            .Set(x => x.LockedUntil, now + lease);
+            .Set(x => x.LockedUntil, now + lease)
+            .Touch(now);
         var options = new FindOneAndUpdateOptions<NotificationDispatch> { ReturnDocument = ReturnDocument.After };
 
         // One atomic claim at a time, so two instances never take the same entry
@@ -95,7 +99,8 @@ public sealed class MongoDispatchStore(
             .Set(x => x.Status, DispatchStatus.Processing)
             .Set(x => x.LockedUntil, now + lease)
             .Set(x => x.PauseReason, null)
-            .Set(x => x.ExpiresAt, null);
+            .Set(x => x.ExpiresAt, null)
+            .Touch(now);
         var options = new FindOneAndUpdateOptions<NotificationDispatch> { ReturnDocument = ReturnDocument.After };
 
         return await collection.FindOneAndUpdateAsync(
@@ -177,11 +182,13 @@ public sealed class MongoDispatchStore(
         string reason,
         CancellationToken ct = default)
     {
+        var now = timeProvider.GetUtcNow().UtcDateTime;
         var waiting = ToFilter(filter) & Filter.In(x => x.Status, NotificationDispatch.Pausable);
         var pause = Update
             .Set(x => x.Status, DispatchStatus.Paused)
             .Set(x => x.PauseReason, reason)
-            .Set(x => x.NextAttemptAt, null);
+            .Set(x => x.NextAttemptAt, null)
+            .Touch(now);
         var result = await collection.UpdateManyAsync(
             waiting,
             pause,
@@ -199,7 +206,8 @@ public sealed class MongoDispatchStore(
         var resume = Update
             .Set(x => x.Status, DispatchStatus.Pending)
             .Set(x => x.PauseReason, null)
-            .Set(x => x.NextAttemptAt, now);
+            .Set(x => x.NextAttemptAt, now)
+            .Touch(now);
         var result = await collection.UpdateManyAsync(
             paused,
             resume,
@@ -217,7 +225,9 @@ public sealed class MongoDispatchStore(
         var unsent = ToFilter(filter) & Filter.In(x => x.Status, NotificationDispatch.Cancellable);
 
         var sensitive = unsent & Filter.Eq(x => x.IsSensitive, true);
-        var dropBody = Update.Set(x => x.Body, string.Empty);
+        var dropBody = Update
+            .Set(x => x.Body, string.Empty)
+            .Touch(now);
         await collection.UpdateManyAsync(
             sensitive,
             dropBody,
@@ -226,7 +236,8 @@ public sealed class MongoDispatchStore(
         var cancel = Update
             .Set(x => x.Status, DispatchStatus.Cancelled)
             .Set(x => x.NextAttemptAt, null)
-            .Set(x => x.ExpiresAt, now + retention);
+            .Set(x => x.ExpiresAt, now + retention)
+            .Touch(now);
         var result = await collection.UpdateManyAsync(
             unsent,
             cancel,

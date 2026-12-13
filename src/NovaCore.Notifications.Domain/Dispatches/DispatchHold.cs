@@ -8,13 +8,11 @@ namespace NovaCore.Notifications.Domain.Dispatches;
 /// <remarks>
 /// An empty criterion matches everything, so a hold without criteria stops all sending.
 /// </remarks>
-public sealed class DispatchHold : Document
+public sealed class DispatchHold : Document<Guid>
 {
     /// <summary>Longest accepted reason.</summary>
     public const int MaxReasonLength = 500;
 
-    /// <summary>Hold id.</summary>
-    public Guid Id { get; private set; }
     /// <summary>Tenant it applies to, or null for every tenant.</summary>
     public Guid? TenantId { get; private set; }
     /// <summary>App it applies to, or null for every app.</summary>
@@ -25,8 +23,6 @@ public sealed class DispatchHold : Document
     public string? ReferenceType { get; private set; }
     /// <summary>Why sending is held.</summary>
     public string Reason { get; private set; } = string.Empty;
-    /// <summary>Creation moment.</summary>
-    public DateTime CreatedAt { get; private set; }
 
     private DispatchHold()
     {
@@ -61,6 +57,7 @@ public sealed class DispatchHold : Document
                 MaxReasonLength,
                 "Reason"),
             CreatedAt = now,
+            UpdatedAt = now,
         };
 
     /// <summary>

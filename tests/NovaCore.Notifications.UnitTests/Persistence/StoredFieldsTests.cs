@@ -33,7 +33,7 @@ public sealed class StoredFieldsTests
         var stored = dispatch.ToBsonDocument();
 
         stored.Names.ShouldBe(
-            ["_id", "tenant_id", "app_id", "channel", "recipient", "subject", "body", "reference_type", "reference_id", "dedup_key", "is_sensitive", "status", "attempts", "next_attempt_at", "locked_until", "last_error", "pause_reason", "created_at", "sent_at", "expires_at"],
+            ["_id", "tenant_id", "app_id", "channel", "recipient", "subject", "body", "reference_type", "reference_id", "dedup_key", "is_sensitive", "status", "attempts", "next_attempt_at", "locked_until", "last_error", "pause_reason", "created_at", "updated_at", "sent_at", "expires_at"],
             ignoreOrder: true);
     }
 
@@ -51,7 +51,7 @@ public sealed class StoredFieldsTests
         var stored = hold.ToBsonDocument();
 
         stored.Names.ShouldBe(
-            ["_id", "tenant_id", "app_id", "channel", "reference_type", "reason", "created_at"],
+            ["_id", "tenant_id", "app_id", "channel", "reference_type", "reason", "created_at", "updated_at"],
             ignoreOrder: true);
         stored["channel"].AsString.ShouldBe("Email");
     }

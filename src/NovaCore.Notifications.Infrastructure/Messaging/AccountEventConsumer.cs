@@ -7,7 +7,6 @@ using NovaCore.Notifications.Application.Features.Events.Commands.RegisterRecipi
 using NovaCore.Notifications.Application.Features.Events.Commands.SendPasswordReset;
 using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationCode;
 using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationLink;
-using NovaCore.Notifications.Infrastructure.Messaging.Contracts;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging;

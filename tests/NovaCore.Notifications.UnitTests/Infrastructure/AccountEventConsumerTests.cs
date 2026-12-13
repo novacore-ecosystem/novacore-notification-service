@@ -2,11 +2,11 @@ using System.Text.Json;
 
 using Microsoft.Extensions.Options;
 
+using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
 using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationCode;
 using NovaCore.Notifications.Infrastructure.Messaging;
-using NovaCore.Notifications.Infrastructure.Messaging.Contracts;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.UnitTests.Infrastructure;

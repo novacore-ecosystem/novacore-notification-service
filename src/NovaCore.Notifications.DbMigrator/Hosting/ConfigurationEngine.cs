@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Vault;
+using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Infrastructure.Messaging;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 using NovaCore.Notifications.Persistence;
@@ -58,6 +59,7 @@ public static class ConfigurationEngine
         services.AddSingleton(configuration);
         services.AddTenancy(configuration);
         services.AddPersistence(configuration);
+        services.AddScoped<ISystemTemplateProvisioner, SystemTemplateProvisioner>();
         services.AddEventOutbox(configuration);
 
         return services;

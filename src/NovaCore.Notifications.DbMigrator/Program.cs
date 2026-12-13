@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Migration;
+using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.DbMigrator.Hosting;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 using NovaCore.Notifications.Persistence.Engine;
@@ -21,7 +22,13 @@ services.AddMigration(
         {
             await tenantRunner.RunAsync(
                 tenantId,
-                (scope, token) => scope.GetRequiredService<NotificationDbContext>().Database.MigrateAsync(token),
+                async (scope, token) =>
+                {
+                    await scope.GetRequiredService<NotificationDbContext>().Database.MigrateAsync(token);
+
+                    var templateProvisioner = scope.GetRequiredService<ISystemTemplateProvisioner>();
+                    await templateProvisioner.EnsureDefaultsAsync(token);
+                },
                 ct);
         }
     },

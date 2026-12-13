@@ -4,4 +4,5 @@ public sealed record SendPasswordResetCommand(
     string Email,
     string ResetLink,
     int ExpiresInMinutes,
-    string RequestId) : ICommand;
+    string RequestId,
+    Guid? AppId = null) : ICommand;

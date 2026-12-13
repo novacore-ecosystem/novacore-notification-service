@@ -3,4 +3,5 @@ namespace NovaCore.Notifications.Application.Features.Events.Commands.SendVerifi
 public sealed record SendVerificationLinkCommand(
     string Email,
     string VerificationLink,
-    string RequestId) : ICommand;
+    string RequestId,
+    Guid? AppId = null) : ICommand;

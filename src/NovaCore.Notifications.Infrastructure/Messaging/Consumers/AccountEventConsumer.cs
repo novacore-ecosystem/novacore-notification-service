@@ -73,9 +73,10 @@ public sealed class AccountEventConsumer(
         var command = new SendVerificationLinkCommand(
             received.Email,
             received.VerificationLink,
-            received.CorrelationId);
+            received.CorrelationId,
+            received.AppId);
 
-        return new EventPlan(null, command);
+        return new EventPlan(received.TenantId, command);
     }
 
     /// <summary>
@@ -90,9 +91,10 @@ public sealed class AccountEventConsumer(
             received.Email,
             received.ResetLink,
             received.ExpiresInMinutes,
-            received.CorrelationId);
+            received.CorrelationId,
+            received.AppId);
 
-        return new EventPlan(null, command);
+        return new EventPlan(received.TenantId, command);
     }
 
     /// <summary>

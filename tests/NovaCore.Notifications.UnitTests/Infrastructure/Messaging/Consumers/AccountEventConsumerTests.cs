@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
+using NovaCore.Notifications.Application.Features.Events.Commands.SendPasswordReset;
 using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationCode;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Consumers;
@@ -59,6 +60,27 @@ public sealed class AccountEventConsumerTests
 
         plan.ShouldNotBeNull().TenantId.ShouldBe(tenantId);
         var command = plan.Commands.ShouldHaveSingleItem().ShouldBeOfType<SendVerificationCodeCommand>();
+        command.AppId.ShouldBe(appId);
+    }
+
+    [Fact]
+    public void Plan_PasswordResetOfAnApp_RunsInItsTenantWithItsApp()
+    {
+        var tenantId = Guid.CreateVersion7();
+        var appId = Guid.CreateVersion7();
+        var sent = new PasswordResetRequestedIntegrationEvent(
+            "account",
+            "a@b.c",
+            "https://x",
+            15,
+            TenantId: tenantId,
+            AppId: appId);
+        var message = JsonSerializer.Serialize(sent);
+
+        var plan = _consumer.Plan(nameof(PasswordResetRequestedIntegrationEvent), message);
+
+        plan.ShouldNotBeNull().TenantId.ShouldBe(tenantId);
+        var command = plan.Commands.ShouldHaveSingleItem().ShouldBeOfType<SendPasswordResetCommand>();
         command.AppId.ShouldBe(appId);
     }
 

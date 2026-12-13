@@ -17,6 +17,7 @@ public sealed class SendVerificationLinkHandler(
         {
             Code = SystemTemplates.EmailVerificationLink,
             Channel = ChannelType.Email,
+            AppId = request.AppId,
         };
         var variables = new Dictionary<string, string> { ["verificationLink"] = request.VerificationLink };
         var text = await templateResolver.RenderAsync(
@@ -28,6 +29,7 @@ public sealed class SendVerificationLinkHandler(
         var dispatch = new DispatchRequest
         {
             Channel = ChannelType.Email,
+            AppId = request.AppId,
             Recipient = request.Email,
             Subject = text.Subject,
             Body = text.Body,

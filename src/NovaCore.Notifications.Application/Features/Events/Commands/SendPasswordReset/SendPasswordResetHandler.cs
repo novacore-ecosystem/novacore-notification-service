@@ -17,6 +17,7 @@ public sealed class SendPasswordResetHandler(
         {
             Code = SystemTemplates.PasswordReset,
             Channel = ChannelType.Email,
+            AppId = request.AppId,
         };
         var variables = new Dictionary<string, string>
         {
@@ -32,6 +33,7 @@ public sealed class SendPasswordResetHandler(
         var dispatch = new DispatchRequest
         {
             Channel = ChannelType.Email,
+            AppId = request.AppId,
             Recipient = request.Email,
             Subject = text.Subject,
             Body = text.Body,

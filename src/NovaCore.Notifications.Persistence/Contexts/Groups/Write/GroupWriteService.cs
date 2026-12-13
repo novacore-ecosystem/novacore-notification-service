@@ -1,4 +1,5 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Groups;
+using NovaCore.Notifications.Domain.Groups.Enums;
 using NovaCore.Notifications.Persistence.Contexts.Groups.Repositories;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Groups.Write;

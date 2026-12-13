@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Dispatches;
+namespace NovaCore.Notifications.Domain.Dispatches.Definitions;
 
 public sealed record DispatchMessage
 {

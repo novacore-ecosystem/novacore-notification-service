@@ -1,3 +1,5 @@
+using NovaCore.Notifications.Domain.Groups.Enums;
+
 namespace NovaCore.Notifications.Domain.Groups;
 
 public sealed class NotificationGroup : AggregateRoot<Guid>, IAuditable

@@ -1,6 +1,7 @@
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Domain.Templates;
+using NovaCore.Notifications.Domain.Templates.Catalogs;
 
 namespace NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationCode;
 

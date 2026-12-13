@@ -1,4 +1,6 @@
 using NovaCore.Notifications.Domain.Dispatches;
+using NovaCore.Notifications.Domain.Dispatches.Definitions;
+using NovaCore.Notifications.Domain.Dispatches.Enums;
 
 namespace NovaCore.Notifications.UnitTests.Domain.Dispatches;
 

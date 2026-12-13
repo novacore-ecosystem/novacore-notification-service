@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Enums;
+namespace NovaCore.Notifications.Domain.Dispatches.Enums;
 
 /// <summary>
 /// State of a delivery request.

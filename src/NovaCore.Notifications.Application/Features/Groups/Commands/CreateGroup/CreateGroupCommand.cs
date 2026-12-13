@@ -1,3 +1,5 @@
+using NovaCore.Notifications.Domain.Groups.Enums;
+
 namespace NovaCore.Notifications.Application.Features.Groups.Commands.CreateGroup;
 
 public sealed record CreateGroupCommand(

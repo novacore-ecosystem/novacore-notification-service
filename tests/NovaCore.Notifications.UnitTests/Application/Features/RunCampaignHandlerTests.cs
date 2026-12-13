@@ -4,7 +4,10 @@ using NovaCore.Notifications.Application.Abstractions.Persistence.Recipients;
 using NovaCore.Notifications.Application.Common.Targets;
 using NovaCore.Notifications.Application.Features.Campaigns.Commands.RunCampaign;
 using NovaCore.Notifications.Domain.Campaigns;
+using NovaCore.Notifications.Domain.Campaigns.Enums;
+using NovaCore.Notifications.Domain.Campaigns.ValueObjects;
 using NovaCore.Notifications.Domain.Groups;
+using NovaCore.Notifications.Domain.Groups.Enums;
 using NovaCore.Notifications.Domain.Recipients;
 
 namespace NovaCore.Notifications.UnitTests.Application.Features;

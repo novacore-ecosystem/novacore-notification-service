@@ -1,5 +1,6 @@
 using NovaCore.Notifications.Application.Features.Templates.DTOs;
 using NovaCore.Notifications.Domain.Templates;
+using NovaCore.Notifications.Domain.Templates.Catalogs;
 
 namespace NovaCore.Notifications.Application.Features.Templates.Queries.ListSystemTemplates;
 

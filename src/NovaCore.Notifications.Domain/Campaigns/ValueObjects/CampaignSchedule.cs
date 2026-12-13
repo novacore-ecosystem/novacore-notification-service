@@ -1,4 +1,6 @@
-namespace NovaCore.Notifications.Domain.ValueObjects;
+using NovaCore.Notifications.Domain.Campaigns.Enums;
+
+namespace NovaCore.Notifications.Domain.Campaigns.ValueObjects;
 
 /// <summary>
 /// When a campaign runs.

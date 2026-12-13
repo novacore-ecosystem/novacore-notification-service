@@ -1,4 +1,5 @@
 using NovaCore.Notifications.Domain.UserNotifications;
+using NovaCore.Notifications.Domain.UserNotifications.Definitions;
 
 namespace NovaCore.Notifications.Application.Common.Notifications;
 

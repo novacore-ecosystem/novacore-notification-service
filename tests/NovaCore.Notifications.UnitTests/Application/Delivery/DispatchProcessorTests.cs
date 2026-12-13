@@ -5,6 +5,8 @@ using NovaCore.Notifications.Application.Abstractions.Persistence.Channels;
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Domain.Channels;
 using NovaCore.Notifications.Domain.Dispatches;
+using NovaCore.Notifications.Domain.Dispatches.Definitions;
+using NovaCore.Notifications.Domain.Dispatches.Enums;
 
 namespace NovaCore.Notifications.UnitTests.Application.Delivery;
 

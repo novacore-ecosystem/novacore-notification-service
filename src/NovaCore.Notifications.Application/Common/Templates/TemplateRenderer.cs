@@ -1,6 +1,7 @@
 using System.Net;
 
 using NovaCore.Notifications.Domain.Templates;
+using NovaCore.Notifications.Domain.Templates.RegexPatterns;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 
@@ -45,7 +46,7 @@ public static class TemplateRenderer
         string text,
         IReadOnlyDictionary<string, string> variables,
         bool encode)
-        => TemplatePlaceholders.Pattern().Replace(text, match =>
+        => TemplatePatterns.Placeholder().Replace(text, match =>
         {
             var value = variables.GetValueOrDefault(match.Groups[1].Value) ?? string.Empty;
 

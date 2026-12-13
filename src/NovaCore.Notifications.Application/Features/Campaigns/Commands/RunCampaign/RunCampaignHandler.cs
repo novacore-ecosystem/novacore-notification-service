@@ -8,6 +8,7 @@ using NovaCore.Notifications.Application.Common.Targets;
 using NovaCore.Notifications.Application.Features.Campaigns.Common;
 using NovaCore.Notifications.Domain.Campaigns;
 using NovaCore.Notifications.Domain.Groups;
+using NovaCore.Notifications.Domain.Groups.Enums;
 using NovaCore.Notifications.Domain.Recipients;
 
 namespace NovaCore.Notifications.Application.Features.Campaigns.Commands.RunCampaign;

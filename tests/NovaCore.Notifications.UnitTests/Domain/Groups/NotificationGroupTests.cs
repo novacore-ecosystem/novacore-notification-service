@@ -1,6 +1,7 @@
 using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Notifications.Domain.Enums;
 using NovaCore.Notifications.Domain.Groups;
+using NovaCore.Notifications.Domain.Groups.Enums;
 
 namespace NovaCore.Notifications.UnitTests.Domain.Groups;
 

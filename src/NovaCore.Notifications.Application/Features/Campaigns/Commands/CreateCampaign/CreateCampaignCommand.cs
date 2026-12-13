@@ -1,3 +1,5 @@
+using NovaCore.Notifications.Domain.Campaigns.Enums;
+
 namespace NovaCore.Notifications.Application.Features.Campaigns.Commands.CreateCampaign;
 
 public sealed record CreateCampaignCommand(

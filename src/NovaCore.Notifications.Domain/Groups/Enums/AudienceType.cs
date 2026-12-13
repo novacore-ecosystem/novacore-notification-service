@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Enums;
+namespace NovaCore.Notifications.Domain.Groups.Enums;
 
 /// <summary>
 /// Who a group reaches.

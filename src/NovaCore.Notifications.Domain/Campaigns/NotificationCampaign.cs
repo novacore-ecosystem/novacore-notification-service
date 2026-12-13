@@ -1,3 +1,6 @@
+using NovaCore.Notifications.Domain.Campaigns.Enums;
+using NovaCore.Notifications.Domain.Campaigns.ValueObjects;
+
 namespace NovaCore.Notifications.Domain.Campaigns;
 
 public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable

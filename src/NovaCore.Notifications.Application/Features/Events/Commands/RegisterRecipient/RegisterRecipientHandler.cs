@@ -3,7 +3,9 @@ using NovaCore.Notifications.Application.Common.Notifications;
 using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Domain.Recipients;
+using NovaCore.Notifications.Domain.Templates.Catalogs;
 using NovaCore.Notifications.Domain.UserNotifications;
+using NovaCore.Notifications.Domain.UserNotifications.Definitions;
 
 namespace NovaCore.Notifications.Application.Features.Events.Commands.RegisterRecipient;
 

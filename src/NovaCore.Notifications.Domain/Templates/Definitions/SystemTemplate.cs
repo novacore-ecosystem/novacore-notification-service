@@ -1,4 +1,6 @@
-namespace NovaCore.Notifications.Domain.Templates;
+using NovaCore.Notifications.Domain.Templates.RegexPatterns;
+
+namespace NovaCore.Notifications.Domain.Templates.Definitions;
 
 /// <summary>
 /// Message the system itself sends: its event, the keys it fills and the built in wording.
@@ -47,7 +49,7 @@ public sealed record SystemTemplate(
     {
         foreach (var translation in translations)
         {
-            var used = TemplatePlaceholders.KeysOf($"{translation.Subject}\n{translation.Body}");
+            var used = KeysOf($"{translation.Subject}\n{translation.Body}");
             EnsureKnown(used);
             EnsureRequired(used, translation.LanguageCode);
         }
@@ -78,6 +80,17 @@ public sealed record SystemTemplate(
         if (missing.Count > 0)
             throw ExceptionFactory.RequiredField(
                 $"Template \"{Code}\" must use {string.Join(", ", missing)} in language \"{language}\".");
+    }
+
+    private static List<string> KeysOf(string text)
+    {
+        var keys = TemplatePatterns
+            .Placeholder()
+            .Matches(text)
+            .Select(x => x.Groups[1].Value)
+            .Distinct()
+            .ToList();
+        return keys;
     }
 
     private SystemTemplateText? Find(string? language)

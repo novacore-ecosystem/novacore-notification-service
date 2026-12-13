@@ -1,3 +1,5 @@
+using NovaCore.Notifications.Domain.Groups.Enums;
+
 namespace NovaCore.Notifications.Persistence.Configs;
 
 public sealed class NotificationGroupConfig : IEntityTypeConfiguration<NotificationGroup>

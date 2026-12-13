@@ -1,3 +1,6 @@
+using NovaCore.Notifications.Domain.UserNotifications.Definitions;
+using NovaCore.Notifications.Domain.UserNotifications.Enums;
+
 namespace NovaCore.Notifications.Domain.UserNotifications;
 
 public sealed class UserNotification : AggregateRoot<Guid>, IAuditable

@@ -1,4 +1,5 @@
 using NovaCore.Notifications.Domain.UserNotifications;
+using NovaCore.Notifications.Domain.UserNotifications.Enums;
 
 namespace NovaCore.Notifications.Application.Features.UserNotifications.DTOs;
 

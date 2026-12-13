@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Templates;
+namespace NovaCore.Notifications.Domain.Templates.Definitions;
 
 public sealed record TemplateVariable(
     string Key,

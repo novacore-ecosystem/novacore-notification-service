@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.UserNotifications;
+namespace NovaCore.Notifications.Domain.UserNotifications.Definitions;
 
 public sealed record UserNotificationContent
 {

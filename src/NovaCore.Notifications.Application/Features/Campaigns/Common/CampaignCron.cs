@@ -1,5 +1,6 @@
 using Cronos;
 
+using NovaCore.Notifications.Domain.Campaigns.ValueObjects;
 using NovaCore.Notifications.Domain.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Features.Campaigns.Common;

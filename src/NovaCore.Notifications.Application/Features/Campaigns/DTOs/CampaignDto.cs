@@ -1,4 +1,6 @@
 using NovaCore.Notifications.Domain.Campaigns;
+using NovaCore.Notifications.Domain.Campaigns.Enums;
+using NovaCore.Notifications.Domain.Campaigns.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Features.Campaigns.DTOs;
 

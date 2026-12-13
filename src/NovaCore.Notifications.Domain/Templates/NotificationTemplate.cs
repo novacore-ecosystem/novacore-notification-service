@@ -1,3 +1,6 @@
+using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Definitions;
+
 namespace NovaCore.Notifications.Domain.Templates;
 
 public sealed class NotificationTemplate : AggregateRoot<Guid>, IAuditable

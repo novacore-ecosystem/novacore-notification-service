@@ -1,5 +1,6 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 using NovaCore.Notifications.Domain.Templates;
+using NovaCore.Notifications.Domain.Templates.Catalogs;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 

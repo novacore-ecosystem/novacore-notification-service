@@ -4,6 +4,7 @@ using NovaCore.BuildingBlock.Mongo;
 using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Features.Dispatches.DTOs;
 using NovaCore.Notifications.Domain.Dispatches;
+using NovaCore.Notifications.Domain.Dispatches.Enums;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Dispatches;
 

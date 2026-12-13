@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Enums;
+namespace NovaCore.Notifications.Domain.Campaigns.Enums;
 
 /// <summary>
 /// How often a campaign runs.

@@ -1,6 +1,7 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Campaigns;
 using NovaCore.Notifications.Application.Abstractions.Persistence.Groups;
 using NovaCore.Notifications.Domain.Campaigns;
+using NovaCore.Notifications.Domain.Campaigns.ValueObjects;
 using NovaCore.Notifications.Domain.Groups;
 
 namespace NovaCore.Notifications.Application.Features.Campaigns.Commands.CreateCampaign;

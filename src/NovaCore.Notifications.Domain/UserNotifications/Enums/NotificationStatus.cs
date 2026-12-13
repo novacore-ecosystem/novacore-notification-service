@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Enums;
+namespace NovaCore.Notifications.Domain.UserNotifications.Enums;
 
 /// <summary>
 /// Reading state of a notification center entry.

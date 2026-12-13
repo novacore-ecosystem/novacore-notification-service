@@ -4,8 +4,9 @@ using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.BuildingBlock.Contract.Users.Events;
 using NovaCore.Notifications.Domain.Enums;
 using NovaCore.Notifications.Domain.Templates;
+using NovaCore.Notifications.Domain.Templates.Catalogs;
 
-namespace NovaCore.Notifications.UnitTests.Domain.Templates;
+namespace NovaCore.Notifications.UnitTests.Domain.Templates.Catalogs;
 
 public sealed class SystemTemplatesTests
 {

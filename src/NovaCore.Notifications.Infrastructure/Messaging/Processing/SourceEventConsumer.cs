@@ -5,7 +5,7 @@ using MediatR;
 using NovaCore.BuildingBlock.Messaging.Abstractions;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 
-namespace NovaCore.Notifications.Infrastructure.Messaging;
+namespace NovaCore.Notifications.Infrastructure.Messaging.Processing;
 
 /// <summary>
 /// Listens to events of one service and runs the planned commands as the right tenant.

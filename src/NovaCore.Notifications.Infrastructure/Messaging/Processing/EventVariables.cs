@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace NovaCore.Notifications.Infrastructure.Messaging;
+namespace NovaCore.Notifications.Infrastructure.Messaging.Processing;
 
 internal static class EventVariables
 {

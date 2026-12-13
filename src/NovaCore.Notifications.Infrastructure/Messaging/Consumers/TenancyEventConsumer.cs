@@ -1,8 +1,10 @@
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyTenantVersion;
+using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
+using NovaCore.Notifications.Infrastructure.Messaging.Processing;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 
-namespace NovaCore.Notifications.Infrastructure.Messaging;
+namespace NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 
 /// <summary>
 /// Reacts to tenant configuration changes.

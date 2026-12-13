@@ -1,6 +1,6 @@
 using MediatR;
 
-namespace NovaCore.Notifications.Infrastructure.Messaging;
+namespace NovaCore.Notifications.Infrastructure.Messaging.Processing;
 
 public sealed record EventPlan(
     Guid? TenantId,

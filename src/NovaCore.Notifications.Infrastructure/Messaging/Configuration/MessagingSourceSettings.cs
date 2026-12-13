@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Infrastructure.Messaging;
+namespace NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 
 public sealed class MessagingSourceSettings
 {

@@ -9,6 +9,8 @@ using NovaCore.BuildingBlock.Messaging.Mongo;
 using NovaCore.BuildingBlock.Messaging.Mongo.Configuration;
 using NovaCore.BuildingBlock.Messaging.Outbox;
 using NovaCore.BuildingBlock.Messaging.Outbox.Configuration;
+using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
+using NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging;
 

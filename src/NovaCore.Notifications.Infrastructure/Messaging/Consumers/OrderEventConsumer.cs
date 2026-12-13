@@ -3,9 +3,11 @@ using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyNewOrder;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyOrderStatus;
+using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
+using NovaCore.Notifications.Infrastructure.Messaging.Processing;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 
-namespace NovaCore.Notifications.Infrastructure.Messaging;
+namespace NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 
 /// <summary>
 /// Tells administrators and customers about orders.

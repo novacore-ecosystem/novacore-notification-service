@@ -6,10 +6,12 @@ using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
 using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationCode;
-using NovaCore.Notifications.Infrastructure.Messaging;
+using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
+using NovaCore.Notifications.Infrastructure.Messaging.Consumers;
+using NovaCore.Notifications.Infrastructure.Messaging.Processing;
 using NovaCore.Notifications.Infrastructure.Tenancy;
 
-namespace NovaCore.Notifications.UnitTests.Infrastructure;
+namespace NovaCore.Notifications.UnitTests.Infrastructure.Messaging.Consumers;
 
 public sealed class AccountEventConsumerTests
 {

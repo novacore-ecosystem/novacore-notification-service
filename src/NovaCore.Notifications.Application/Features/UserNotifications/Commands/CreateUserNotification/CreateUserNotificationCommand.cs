@@ -1,3 +1,5 @@
+using NovaCore.Notifications.Domain.UserNotifications.Enums;
+
 namespace NovaCore.Notifications.Application.Features.UserNotifications.Commands.CreateUserNotification;
 
 public sealed record CreateUserNotificationCommand(

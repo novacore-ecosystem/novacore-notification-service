@@ -1,3 +1,5 @@
+using NovaCore.Notifications.Domain.UserNotifications.Enums;
+
 namespace NovaCore.Notifications.Domain.ValueObjects;
 
 /// <summary>

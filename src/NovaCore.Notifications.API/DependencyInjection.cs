@@ -132,7 +132,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Exposes events that kept failing, to read them.
+    /// Exposes events that kept failing, to read them and run them again.
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
@@ -142,11 +142,17 @@ public static class DependencyInjection
         {
             Protect = builder => builder.RequirePermissions(NotificationsPermissions.Dispatch.View),
         };
-        // Retry routes stay off: the block resolves its retry service from the root provider and fails to start
+        var retry = new DeadLetterEndpoint
+        {
+            Protect = builder => builder.RequirePermissions(NotificationsPermissions.Dispatch.Manage),
+        };
         var options = new DeadLetterEndpointOptions
         {
             Search = read,
             Get = read,
+            Retry = retry,
+            RetryMany = retry,
+            RetryAll = retry,
         };
         services.AddDeadLetterEndpoints(options);
 

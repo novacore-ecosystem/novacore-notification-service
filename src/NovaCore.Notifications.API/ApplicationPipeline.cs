@@ -2,6 +2,7 @@ using NovaCore.BuildingBlock.MultiTenancy.Web;
 using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.DeadLetters;
 using NovaCore.BuildingBlock.Web.ExceptionHandling;
+using NovaCore.BuildingBlock.Web.Middleware;
 using NovaCore.BuildingBlock.Web.Swagger;
 using NovaCore.Notifications.Infrastructure.Realtime;
 
@@ -22,6 +23,7 @@ public static class ApplicationPipeline
             app.UseCorsPolicy(DependencyInjection.CorsPolicy);
 
         app.UseAuthentication();
+        app.UseMiddleware<RequestContextMiddleware>();
         if (app.Configuration.GetValue("MultiTenancy:Enabled", false))
             app.UseTenantResolution();
         app.UseAuthorization();

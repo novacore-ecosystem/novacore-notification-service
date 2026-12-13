@@ -83,6 +83,29 @@ public sealed class DispatchProcessorTests
     }
 
     [Fact]
+    public async Task ProcessAsync_HeldMessage_IsPausedWithoutSending()
+    {
+        Hold();
+        var dispatch = Dispatch();
+
+        await Sut().ProcessAsync(dispatch);
+
+        dispatch.Status.ShouldBe(DispatchStatus.Paused);
+        await _sender.DidNotReceiveWithAnyArgs().SendAsync(default!, default!, default);
+    }
+
+    [Fact]
+    public async Task ForceAsync_HeldMessage_IsSent()
+    {
+        Hold();
+        var dispatch = Dispatch();
+
+        await Sut().ForceAsync(dispatch);
+
+        dispatch.Status.ShouldBe(DispatchStatus.Sent);
+    }
+
+    [Fact]
     public async Task ProcessAsync_UnsupportedChannel_Rejects()
     {
         _sender.Channel.Returns(ChannelType.Telegram);
@@ -91,6 +114,18 @@ public sealed class DispatchProcessorTests
         await Sut().ProcessAsync(dispatch);
 
         dispatch.Status.ShouldBe(DispatchStatus.Rejected);
+    }
+
+    private void Hold()
+    {
+        var hold = DispatchHold.Create(
+            null,
+            null,
+            null,
+            null,
+            "flood",
+            DateTime.UtcNow);
+        _holds.ListAsync(Arg.Any<CancellationToken>()).Returns([hold]);
     }
 
     private DispatchProcessor Sut()

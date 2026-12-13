@@ -43,6 +43,26 @@ public sealed class AccountEventConsumerTests
     }
 
     [Fact]
+    public void Plan_VerificationCodeOfAnApp_RunsInItsTenantWithItsApp()
+    {
+        var tenantId = Guid.CreateVersion7();
+        var appId = Guid.CreateVersion7();
+        var sent = new EmailVerificationCodeRequestedIntegrationEvent(
+            "a@b.c",
+            "123456",
+            15,
+            TenantId: tenantId,
+            AppId: appId);
+        var message = JsonSerializer.Serialize(sent);
+
+        var plan = _consumer.Plan(nameof(EmailVerificationCodeRequestedIntegrationEvent), message);
+
+        plan.ShouldNotBeNull().TenantId.ShouldBe(tenantId);
+        var command = plan.Commands.ShouldHaveSingleItem().ShouldBeOfType<SendVerificationCodeCommand>();
+        command.AppId.ShouldBe(appId);
+    }
+
+    [Fact]
     public void Plan_NewProfile_LeavesThePasswordOutOfRuleValues()
     {
         var sent = new UserProfileCreatedIntegrationEvent(

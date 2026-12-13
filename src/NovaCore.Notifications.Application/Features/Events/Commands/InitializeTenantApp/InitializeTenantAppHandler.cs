@@ -7,6 +7,7 @@ using NovaCore.Notifications.Domain.Templates;
 namespace NovaCore.Notifications.Application.Features.Events.Commands.InitializeTenantApp;
 
 public sealed class InitializeTenantAppHandler(
+    ISystemTemplateProvisioner templateProvisioner,
     INotificationTemplateReadService templateReadService,
     INotificationTemplateWriteService templateWriteService,
     INotificationChannelReadService channelReadService,
@@ -16,27 +17,16 @@ public sealed class InitializeTenantAppHandler(
         InitializeTenantAppCommand request,
         CancellationToken ct = default)
     {
-        foreach (var code in SystemTemplates.Required)
-        {
-            var hasDefault = await templateReadService.ExistsAsync(
-                code,
-                ChannelType.Email,
-                null,
-                ct);
-            if (!hasDefault)
-            {
-                var builtIn = BuiltInTranslations(code);
-                var tenantDefault = NotificationTemplate.Create(
-                    code,
-                    code,
-                    ChannelType.Email,
-                    null,
-                    builtIn);
-                await templateWriteService.AddAsync(tenantDefault, ct);
-            }
+        await templateProvisioner.EnsureDefaultsAsync(ct);
 
+        // Only mail is sent per app
+        var mails = SystemTemplates.All
+            .Where(x => x.Channel == ChannelType.Email)
+            .ToList();
+        foreach (var definition in mails)
+        {
             var hasOwn = await templateReadService.ExistsAsync(
-                code,
+                definition.Code,
                 ChannelType.Email,
                 request.AppId,
                 ct);
@@ -44,22 +34,21 @@ public sealed class InitializeTenantAppHandler(
 
             // The app starts from what the tenant currently sends, so its edits are not lost
             var source = await templateReadService.FindForRenderAsync(
-                code,
+                definition.Code,
                 ChannelType.Email,
                 null,
                 ct);
             var texts = source is null
-                ? BuiltInTranslations(code)
+                ? definition.Translations()
                 : source.Translations
                     .Select(x => NotificationTemplateTranslation.Create(
                         x.LanguageCode,
                         x.Subject,
                         x.Body))
                     .ToList();
-            var appTemplate = NotificationTemplate.Create(
-                code,
-                $"{request.AppCode}: {code}",
-                ChannelType.Email,
+            var appTemplate = NotificationTemplate.CreateSystem(
+                definition,
+                $"{request.AppCode}: {definition.Code}",
                 request.AppId,
                 texts);
             await templateWriteService.AddAsync(appTemplate, ct);
@@ -80,18 +69,4 @@ public sealed class InitializeTenantAppHandler(
             await channelWriteService.AddAsync(defaultChannel, ct);
         }
     }
-
-    /// <summary>
-    /// Turns the built-in texts of a code into translations.
-    /// </summary>
-    /// <param name="code">Template code</param>
-    /// <returns>A collection of translations</returns>
-    private static List<NotificationTemplateTranslation> BuiltInTranslations(string code)
-        => SystemTemplates
-            .TextsOf(code)
-            .Select(x => NotificationTemplateTranslation.Create(
-                x.Key,
-                x.Value.Subject,
-                x.Value.Body))
-            .ToList();
 }

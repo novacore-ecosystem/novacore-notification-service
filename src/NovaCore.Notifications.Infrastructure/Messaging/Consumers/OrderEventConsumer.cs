@@ -1,5 +1,6 @@
 using NovaCore.BuildingBlock.Contract.Orders.Events;
 using NovaCore.Notifications.Application.Common.Templates;
+using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyNewOrder;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyOrderStatus;

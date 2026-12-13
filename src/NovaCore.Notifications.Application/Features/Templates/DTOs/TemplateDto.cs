@@ -9,6 +9,7 @@ public sealed record TemplateDto(
     ChannelType Channel,
     Guid? AppId,
     bool IsEnabled,
+    bool IsSystem,
     TemplateTranslationDto[] Translations)
 {
     /// <summary>
@@ -28,6 +29,7 @@ public sealed record TemplateDto(
             template.Channel,
             template.AppId,
             template.IsEnabled,
+            template.IsSystem,
             [.. translations]);
     }
 

@@ -1,6 +1,7 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Recipients;
 using NovaCore.Notifications.Application.Common.Notifications;
 using NovaCore.Notifications.Application.Common.Templates;
+using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Domain.Recipients;
 using NovaCore.Notifications.Domain.UserNotifications;
 

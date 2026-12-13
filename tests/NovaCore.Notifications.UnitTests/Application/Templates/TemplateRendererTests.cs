@@ -1,4 +1,5 @@
 using NovaCore.Notifications.Application.Common.Templates;
+using NovaCore.Notifications.Domain.Templates;
 
 namespace NovaCore.Notifications.UnitTests.Application.Templates;
 
@@ -33,16 +34,14 @@ public sealed class TemplateRendererTests
     [InlineData("vi", "Mã xác thực của bạn")]
     [InlineData("fr", "Your verification code")]
     [InlineData(null, "Your verification code")]
-    public void SystemTemplates_Find_FallsBackToEnglish(
+    public void SystemTemplates_TextFor_FallsBackToEnglish(
         string? language,
         string subject)
     {
-        var text = SystemTemplates.Find(
-            SystemTemplates.EmailVerificationCode,
-            language,
-            "en");
+        var definition = SystemTemplates.Find(SystemTemplates.EmailVerificationCode, ChannelType.Email);
 
-        text.ShouldNotBeNull();
+        var text = definition!.TextFor(language, "en");
+
         text.Subject.ShouldBe(subject);
     }
 }

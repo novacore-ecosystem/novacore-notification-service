@@ -1,4 +1,5 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
+using NovaCore.Notifications.Domain.Templates;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 
@@ -23,10 +24,7 @@ public sealed class TemplateResolver(INotificationTemplateReadService templateRe
 
         var translation = template?.Translate(query.Language, FallbackLanguage);
         var text = translation is null
-            ? SystemTemplates.Find(
-                query.Code,
-                query.Language,
-                FallbackLanguage)
+            ? BuiltIn(query)
             : new TemplateText(translation.Subject, translation.Body);
 
         return text is null
@@ -35,5 +33,15 @@ public sealed class TemplateResolver(INotificationTemplateReadService templateRe
                 text,
                 query.Channel,
                 variables);
+    }
+
+    private static TemplateText? BuiltIn(TemplateQuery query)
+    {
+        var text = SystemTemplates
+            .Find(query.Code, query.Channel)
+            ?.TextFor(query.Language, FallbackLanguage);
+        return text is null
+            ? null
+            : new TemplateText(text.Subject, text.Body);
     }
 }

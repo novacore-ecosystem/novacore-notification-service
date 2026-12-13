@@ -1,12 +1,13 @@
 using System.Net;
-using System.Text.RegularExpressions;
+
+using NovaCore.Notifications.Domain.Templates;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 
 /// <summary>
 /// Fills {{name}} placeholders; an unknown one becomes empty.
 /// </summary>
-public static partial class TemplateRenderer
+public static class TemplateRenderer
 {
     /// <summary>
     /// Renders a subject and body with variables, escaping the values of HTML channels.
@@ -44,7 +45,7 @@ public static partial class TemplateRenderer
         string text,
         IReadOnlyDictionary<string, string> variables,
         bool encode)
-        => Placeholder().Replace(text, match =>
+        => TemplatePlaceholders.Pattern().Replace(text, match =>
         {
             var value = variables.GetValueOrDefault(match.Groups[1].Value) ?? string.Empty;
 
@@ -52,11 +53,4 @@ public static partial class TemplateRenderer
                 ? WebUtility.HtmlEncode(value)
                 : value;
         });
-
-    /// <summary>
-    /// Matches one placeholder.
-    /// </summary>
-    /// <returns>The expression</returns>
-    [GeneratedRegex(@"\{\{\s*(\w+)\s*\}\}")]
-    private static partial Regex Placeholder();
 }

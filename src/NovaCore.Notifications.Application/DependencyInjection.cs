@@ -27,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<IDispatchProcessor, DispatchProcessor>();
         services.AddScoped<INotificationDispatcher, NotificationDispatcher>();
         services.AddScoped<ITemplateResolver, TemplateResolver>();
+        services.AddScoped<ISystemTemplateProvisioner, SystemTemplateProvisioner>();
         services.AddScoped<INotificationCenter, NotificationCenter>();
         services.AddScoped<ITargetDelivery, TargetDelivery>();
 

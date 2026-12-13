@@ -14,17 +14,18 @@ public sealed class InitializeTenantAppHandlerTests
     private readonly INotificationChannelReadService _channels = Substitute.For<INotificationChannelReadService>();
     private readonly INotificationChannelWriteService _channelWrites = Substitute.For<INotificationChannelWriteService>();
     private readonly Guid _appId = Guid.CreateVersion7();
+    private static readonly int _mailTemplates = SystemTemplates.All.Count(x => x.Channel == ChannelType.Email);
 
     [Fact]
     public async Task Handle_NothingYet_CreatesTenantAndAppTemplatesAndTheDefaultChannel()
     {
         await Sut().Handle(new InitializeTenantAppCommand(_appId, "shop"));
 
-        await _templateWrites.Received(SystemTemplates.Required.Count).AddAsync(
-            Arg.Is<NotificationTemplate>(x => x!.AppId == null),
+        await _templateWrites.Received(SystemTemplates.All.Count).AddAsync(
+            Arg.Is<NotificationTemplate>(x => x!.AppId == null && x.IsSystem),
             Arg.Any<CancellationToken>());
-        await _templateWrites.Received(SystemTemplates.Required.Count).AddAsync(
-            Arg.Is<NotificationTemplate>(x => x!.AppId == _appId && x.Translations.Count == 2),
+        await _templateWrites.Received(_mailTemplates).AddAsync(
+            Arg.Is<NotificationTemplate>(x => x!.AppId == _appId && x.IsSystem && x.Translations.Count == 2),
             Arg.Any<CancellationToken>());
         await _channelWrites.Received(1).AddAsync(
             Arg.Is<NotificationChannel>(x => x!.AppId == null && x.ChannelType == ChannelType.Email),
@@ -56,15 +57,15 @@ public sealed class InitializeTenantAppHandlerTests
         var translation = NotificationTemplateTranslation.Create(
             "en",
             "Edited by the tenant",
-            "Body");
+            "Code {{code}}");
         var edited = NotificationTemplate.Create(
-            SystemTemplates.Welcome,
-            "Welcome",
+            SystemTemplates.EmailVerificationCode,
+            "Code",
             ChannelType.Email,
             null,
             [translation]);
         _templates
-            .FindForRenderAsync(SystemTemplates.Welcome, ChannelType.Email, null, Arg.Any<CancellationToken>())
+            .FindForRenderAsync(SystemTemplates.EmailVerificationCode, ChannelType.Email, null, Arg.Any<CancellationToken>())
             .Returns(edited);
 
         await Sut().Handle(new InitializeTenantAppCommand(_appId, "shop"));
@@ -76,6 +77,7 @@ public sealed class InitializeTenantAppHandlerTests
 
     private InitializeTenantAppHandler Sut()
         => new(
+            new SystemTemplateProvisioner(_templates, _templateWrites),
             _templates,
             _templateWrites,
             _channels,

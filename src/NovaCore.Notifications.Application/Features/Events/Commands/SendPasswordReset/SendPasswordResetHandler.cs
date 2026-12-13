@@ -1,5 +1,6 @@
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Application.Common.Templates;
+using NovaCore.Notifications.Domain.Templates;
 
 namespace NovaCore.Notifications.Application.Features.Events.Commands.SendPasswordReset;
 

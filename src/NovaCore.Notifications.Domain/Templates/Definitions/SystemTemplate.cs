@@ -42,6 +42,20 @@ public sealed record SystemTemplate(
     }
 
     /// <summary>
+    /// Whether stored wording still carries everything the message is useless without.
+    /// </summary>
+    /// <param name="translation">Stored text</param>
+    /// <returns>True when it can be sent</returns>
+    public bool CanSend(NotificationTemplateTranslation translation)
+    {
+        if (string.IsNullOrWhiteSpace(translation.Subject) || string.IsNullOrWhiteSpace(translation.Body))
+            return false;
+
+        var used = KeysOf($"{translation.Subject}\n{translation.Body}");
+        return MissingRequired(used).Count == 0;
+    }
+
+    /// <summary>
     /// Refuses wording that uses a key the event does not supply, or leaves out a required one.
     /// </summary>
     /// <param name="translations">Text per language</param>
@@ -72,14 +86,20 @@ public sealed record SystemTemplate(
         IReadOnlyList<string> used,
         string language)
     {
+        var missing = MissingRequired(used);
+        if (missing.Count > 0)
+            throw ExceptionFactory.RequiredField(
+                $"Template \"{Code}\" must use {string.Join(", ", missing)} in language \"{language}\".");
+    }
+
+    private List<string> MissingRequired(IReadOnlyList<string> used)
+    {
         var missing = Variables
             .Where(x => x.IsRequired)
             .Select(x => x.Key)
             .Except(used)
             .ToList();
-        if (missing.Count > 0)
-            throw ExceptionFactory.RequiredField(
-                $"Template \"{Code}\" must use {string.Join(", ", missing)} in language \"{language}\".");
+        return missing;
     }
 
     private static List<string> KeysOf(string text)

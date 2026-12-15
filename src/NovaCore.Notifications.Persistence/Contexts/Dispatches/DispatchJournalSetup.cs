@@ -24,9 +24,9 @@ internal static class DispatchJournalSetup
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration["Mongo:ConnectionString"];
+        var connectionString = configuration.GetConnectionString("MongoDB");
         if (string.IsNullOrWhiteSpace(connectionString))
-            throw new InvalidOperationException("Mongo:ConnectionString is not configured.");
+            throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
         var databaseName = configuration["Mongo:Database"] ?? _defaultDatabase;
 
         DispatchMapping.Register();

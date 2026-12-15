@@ -23,8 +23,8 @@ internal static class CampaignExtensions
     {
         if (!configuration.GetValue("Campaigns:Enabled", true)) return services;
 
-        var connectionString = configuration["Mongo:ConnectionString"]
-            ?? throw new InvalidOperationException("Mongo:ConnectionString is not configured.");
+        var connectionString = configuration.GetConnectionString("MongoDB")
+            ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
         var database = new MongoClient(connectionString)
             .GetDatabase(configuration["Mongo:Database"] ?? _defaultDatabase);
 

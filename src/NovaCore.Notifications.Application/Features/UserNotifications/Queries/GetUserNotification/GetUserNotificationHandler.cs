@@ -11,7 +11,9 @@ public sealed class GetUserNotificationHandler(
         GetUserNotificationQuery request,
         CancellationToken ct = default)
     {
-        var notification = await notificationReadService.FindAsync(request.Id, ct)
+        var notification = await notificationReadService.FindAsync(
+            request.Id,
+            ct)
             ?? throw new NotFoundException(nameof(UserNotification), request.Id);
 
         return UserNotificationDto.From(notification);

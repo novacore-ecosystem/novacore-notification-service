@@ -41,7 +41,7 @@ public sealed class SaveChannelHandler(
     }
 
     /// <summary>
-    /// Restores a secret that was sent back still masked.
+    /// Restores a secret that was sent back still masked
     /// </summary>
     /// <param name="requested">Settings of the request</param>
     /// <param name="stored">Stored settings</param>

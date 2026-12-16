@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.UserNotifi
 public interface IUserNotificationWriteService
 {
     /// <summary>
-    /// Saves a new entry.
+    /// Saves a new entry
     /// </summary>
     /// <param name="notification">Entry</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface IUserNotificationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Marks an entry as seen.
+    /// Marks an entry as seen
     /// </summary>
     /// <param name="id">Entry id</param>
     Task MarkReadAsync(
@@ -21,7 +21,7 @@ public interface IUserNotificationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Marks every unread entry of a user as seen.
+    /// Marks every unread entry of a user as seen
     /// </summary>
     /// <param name="userId">User</param>
     Task MarkAllReadAsync(
@@ -29,7 +29,7 @@ public interface IUserNotificationWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Hides an entry.
+    /// Hides an entry
     /// </summary>
     /// <param name="id">Entry id</param>
     Task ArchiveAsync(

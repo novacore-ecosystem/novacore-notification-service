@@ -46,7 +46,10 @@ public sealed class RegisterRecipientHandler(
             Code = SystemTemplates.Welcome,
             Channel = ChannelType.InApp,
         };
-        var variables = new Dictionary<string, string> { ["displayName"] = request.DisplayName ?? request.Email };
+        var variables = new Dictionary<string, string>
+        {
+            ["displayName"] = request.DisplayName ?? request.Email,
+        };
         var text = await templateResolver.RenderAsync(
             query,
             variables,

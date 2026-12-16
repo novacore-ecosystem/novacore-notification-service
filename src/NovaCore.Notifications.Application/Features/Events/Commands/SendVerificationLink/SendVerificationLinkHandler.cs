@@ -19,7 +19,10 @@ public sealed class SendVerificationLinkHandler(
             Channel = ChannelType.Email,
             AppId = request.AppId,
         };
-        var variables = new Dictionary<string, string> { ["verificationLink"] = request.VerificationLink };
+        var variables = new Dictionary<string, string>
+        {
+            ["verificationLink"] = request.VerificationLink,
+        };
         var text = await templateResolver.RenderAsync(
             query,
             variables,

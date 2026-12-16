@@ -73,7 +73,7 @@ public sealed class RunCampaignHandler(
     }
 
     /// <summary>
-    /// Reaches listed users without contact data, who can only get in-app entries.
+    /// Reaches listed users without contact data, who can only get in-app entries
     /// </summary>
     /// <param name="campaign">Campaign</param>
     /// <param name="group">Group</param>
@@ -98,7 +98,7 @@ public sealed class RunCampaignHandler(
     }
 
     /// <summary>
-    /// Describes what one recipient gets from this run.
+    /// Describes what one recipient gets from this run
     /// </summary>
     /// <param name="campaign">Campaign</param>
     /// <param name="recipient">Recipient</param>
@@ -116,9 +116,8 @@ public sealed class RunCampaignHandler(
                 ["email"] = recipient.Email,
             },
         };
-
     /// <summary>
-    /// Describes what a user gets from this run when only the id is known.
+    /// Describes what a user gets from this run when only the id is known
     /// </summary>
     /// <param name="campaign">Campaign</param>
     /// <param name="userId">User</param>

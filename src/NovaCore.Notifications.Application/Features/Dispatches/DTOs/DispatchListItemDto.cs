@@ -21,7 +21,7 @@ public sealed record DispatchListItemDto(
     DateTime? NextAttemptAt)
 {
     /// <summary>
-    /// Maps an entry without its body.
+    /// Maps an entry without its body
     /// </summary>
     /// <param name="dispatch">Entry</param>
     /// <returns>The DTO</returns>

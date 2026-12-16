@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Groups;
 public interface INotificationGroupWriteService
 {
     /// <summary>
-    /// Saves a new group.
+    /// Saves a new group
     /// </summary>
     /// <param name="group">Group</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface INotificationGroupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the name and audience.
+    /// Replaces the name and audience
     /// </summary>
     /// <param name="id">Group id</param>
     /// <param name="change">New definition</param>
@@ -23,7 +23,7 @@ public interface INotificationGroupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Allows campaigns to use a group.
+    /// Allows campaigns to use a group
     /// </summary>
     /// <param name="id">Group id</param>
     Task EnableAsync(
@@ -31,7 +31,7 @@ public interface INotificationGroupWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Keeps campaigns from using a group.
+    /// Keeps campaigns from using a group
     /// </summary>
     /// <param name="id">Group id</param>
     Task DisableAsync(

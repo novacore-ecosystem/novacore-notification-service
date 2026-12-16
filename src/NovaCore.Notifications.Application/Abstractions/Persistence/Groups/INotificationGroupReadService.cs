@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Groups;
 public interface INotificationGroupReadService
 {
     /// <summary>
-    /// Finds a group.
+    /// Finds a group
     /// </summary>
     /// <param name="id">Group id</param>
     /// <returns>The group, or null when absent</returns>
@@ -14,7 +14,7 @@ public interface INotificationGroupReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists groups by name.
+    /// Lists groups by name
     /// </summary>
     /// <param name="page">Page</param>
     /// <param name="pageSize">Page size</param>

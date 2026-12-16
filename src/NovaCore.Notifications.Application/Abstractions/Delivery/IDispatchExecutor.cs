@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Delivery;
 public interface IDispatchExecutor
 {
     /// <summary>
-    /// Attempts a claimed entry as its tenant, unless a hold covers it.
+    /// Attempts a claimed entry as its tenant, unless a hold covers it
     /// </summary>
     /// <param name="dispatch">Entry</param>
     Task ExecuteAsync(
@@ -13,7 +13,7 @@ public interface IDispatchExecutor
         CancellationToken ct = default);
 
     /// <summary>
-    /// Attempts a claimed entry as its tenant, even when a hold covers it.
+    /// Attempts a claimed entry as its tenant, even when a hold covers it
     /// </summary>
     /// <param name="dispatch">Entry</param>
     Task ForceAsync(

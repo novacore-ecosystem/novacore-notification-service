@@ -11,7 +11,7 @@ public sealed record RuleDto(
     NotificationTarget[] Targets)
 {
     /// <summary>
-    /// Maps a rule.
+    /// Maps a rule
     /// </summary>
     /// <param name="rule">Rule</param>
     /// <returns>The DTO</returns>

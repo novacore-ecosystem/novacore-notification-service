@@ -7,14 +7,14 @@ using NovaCore.Notifications.Domain.UserNotifications.Definitions;
 namespace NovaCore.Notifications.Application.Common.Notifications;
 
 /// <summary>
-/// Keeps the stored entry and the live push together.
+/// Keeps the stored entry and the live push together
 /// </summary>
 public sealed class NotificationCenter(
     IUserNotificationWriteService notificationWriteService,
     IRealtimeNotifier realtimeNotifier,
     IAppLogger<NotificationCenter> logger) : INotificationCenter
 {
-    /// <summary>Client method that receives a new entry.</summary>
+    /// <summary>Client method that receives a new entry</summary>
     public const string ReceivedEvent = "ReceiveNotification";
 
     public async Task<Guid> NotifyAsync(
@@ -37,7 +37,10 @@ public sealed class NotificationCenter(
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
-            logger.Error(error, "Live push of notification {NotificationId} failed", notification.Id);
+            logger.Error(
+                error,
+                "Live push of notification {NotificationId} failed",
+                notification.Id);
         }
 
         return notification.Id;

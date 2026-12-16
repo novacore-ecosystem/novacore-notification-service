@@ -9,11 +9,11 @@ public sealed record ChannelDto(
     bool IsEnabled,
     Dictionary<string, string> Settings)
 {
-    /// <summary>Shown instead of a secret value.</summary>
+    /// <summary>Shown instead of a secret value</summary>
     public const string Mask = "********";
 
     /// <summary>
-    /// Maps a channel with its secrets hidden.
+    /// Maps a channel with its secrets hidden
     /// </summary>
     /// <param name="channel">Channel</param>
     /// <returns>The DTO</returns>
@@ -23,10 +23,12 @@ public sealed record ChannelDto(
             channel.AppId,
             channel.DisplayName,
             channel.IsEnabled,
-            channel.Settings.ToDictionary(x => x.Key, x => IsSecret(x.Key) ? Mask : x.Value));
+            channel.Settings.ToDictionary(
+                x => x.Key,
+                x => IsSecret(x.Key) ? Mask : x.Value));
 
     /// <summary>
-    /// Whether a setting holds a secret.
+    /// Whether a setting holds a secret
     /// </summary>
     /// <param name="key">Setting key</param>
     /// <returns>True when secret</returns>

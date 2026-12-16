@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Channels;
 public interface INotificationChannelWriteService
 {
     /// <summary>
-    /// Saves a new channel.
+    /// Saves a new channel
     /// </summary>
     /// <param name="channel">Channel</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface INotificationChannelWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the name and settings.
+    /// Replaces the name and settings
     /// </summary>
     /// <param name="id">Channel id</param>
     /// <param name="displayName">Display name</param>
@@ -25,7 +25,7 @@ public interface INotificationChannelWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Allows sending through a channel.
+    /// Allows sending through a channel
     /// </summary>
     /// <param name="id">Channel id</param>
     Task EnableAsync(
@@ -33,7 +33,7 @@ public interface INotificationChannelWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Stops sending through a channel.
+    /// Stops sending through a channel
     /// </summary>
     /// <param name="id">Channel id</param>
     Task DisableAsync(

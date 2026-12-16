@@ -6,7 +6,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Delivery;
 public interface IDispatchStore
 {
     /// <summary>
-    /// Stores a new entry unless its dedup key exists.
+    /// Stores a new entry unless its dedup key exists
     /// </summary>
     /// <param name="dispatch">Entry</param>
     /// <returns>False when it was already stored</returns>
@@ -15,7 +15,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Saves the state of an entry.
+    /// Saves the state of an entry
     /// </summary>
     /// <param name="dispatch">Entry</param>
     Task UpdateAsync(
@@ -23,7 +23,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Takes entries due for an attempt, so no other instance sends them.
+    /// Takes entries due for an attempt, so no other instance sends them
     /// </summary>
     /// <param name="batchSize">Maximum number</param>
     /// <param name="lease">Time to finish them</param>
@@ -34,7 +34,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Takes one waiting entry to send it at once.
+    /// Takes one waiting entry to send it at once
     /// </summary>
     /// <param name="id">Entry id</param>
     /// <param name="tenantId">Tenant to stay within, or null for any</param>
@@ -47,7 +47,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Finds an entry.
+    /// Finds an entry
     /// </summary>
     /// <param name="id">Entry id</param>
     /// <param name="tenantId">Tenant to stay within, or null for any</param>
@@ -58,7 +58,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists entries, newest first.
+    /// Lists entries, newest first
     /// </summary>
     /// <param name="filter">Criteria</param>
     /// <param name="page">Page number</param>
@@ -71,7 +71,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Counts entries per status and channel.
+    /// Counts entries per status and channel
     /// </summary>
     /// <param name="filter">Criteria</param>
     /// <returns>A collection of counts</returns>
@@ -80,7 +80,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Pauses the waiting entries that match.
+    /// Pauses the waiting entries that match
     /// </summary>
     /// <param name="filter">Criteria</param>
     /// <param name="reason">Reason</param>
@@ -91,7 +91,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Puts the paused entries that match back in the queue.
+    /// Puts the paused entries that match back in the queue
     /// </summary>
     /// <param name="filter">Criteria</param>
     /// <returns>Number of entries resumed</returns>
@@ -100,7 +100,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Discards the unsent entries that match.
+    /// Discards the unsent entries that match
     /// </summary>
     /// <param name="filter">Criteria</param>
     /// <param name="retention">How long they are still kept</param>
@@ -111,7 +111,7 @@ public interface IDispatchStore
         CancellationToken ct = default);
 
     /// <summary>
-    /// Counts entries accepted for a recipient.
+    /// Counts entries accepted for a recipient
     /// </summary>
     /// <param name="tenantId">Tenant, or null for the host</param>
     /// <param name="recipient">Recipient</param>

@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Rules;
 public interface INotificationRuleWriteService
 {
     /// <summary>
-    /// Saves a new rule.
+    /// Saves a new rule
     /// </summary>
     /// <param name="rule">Rule</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface INotificationRuleWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the definition.
+    /// Replaces the definition
     /// </summary>
     /// <param name="id">Rule id</param>
     /// <param name="change">New definition</param>
@@ -23,7 +23,7 @@ public interface INotificationRuleWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lets a rule fire.
+    /// Lets a rule fire
     /// </summary>
     /// <param name="id">Rule id</param>
     Task EnableAsync(
@@ -31,7 +31,7 @@ public interface INotificationRuleWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Keeps a rule from firing.
+    /// Keeps a rule from firing
     /// </summary>
     /// <param name="id">Rule id</param>
     Task DisableAsync(
@@ -39,7 +39,7 @@ public interface INotificationRuleWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes a rule.
+    /// Removes a rule
     /// </summary>
     /// <param name="id">Rule id</param>
     Task DeleteAsync(

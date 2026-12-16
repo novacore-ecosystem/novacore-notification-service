@@ -28,7 +28,9 @@ public sealed class NotifyOrderStatusHandler(
         {
             ["orderId"] = request.OrderId.ToString(),
             ["reason"] = request.Reason ?? string.Empty,
-            ["totalAmount"] = request.TotalAmount?.ToString("N2", CultureInfo.InvariantCulture) ?? string.Empty,
+            ["totalAmount"] = request.TotalAmount?.ToString(
+                "N2",
+                CultureInfo.InvariantCulture) ?? string.Empty,
         };
         var text = await templateResolver.RenderAsync(
             query,

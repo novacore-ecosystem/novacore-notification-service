@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 public interface INotificationTemplateWriteService
 {
     /// <summary>
-    /// Saves a new template.
+    /// Saves a new template
     /// </summary>
     /// <param name="template">Template</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface INotificationTemplateWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the name and translations.
+    /// Replaces the name and translations
     /// </summary>
     /// <param name="id">Template id</param>
     /// <param name="name">Name</param>
@@ -25,7 +25,7 @@ public interface INotificationTemplateWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Switches a template on.
+    /// Switches a template on
     /// </summary>
     /// <param name="id">Template id</param>
     Task EnableAsync(
@@ -33,7 +33,7 @@ public interface INotificationTemplateWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Switches a template off.
+    /// Switches a template off
     /// </summary>
     /// <param name="id">Template id</param>
     Task DisableAsync(
@@ -41,7 +41,7 @@ public interface INotificationTemplateWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes a template.
+    /// Removes a template
     /// </summary>
     /// <param name="id">Template id</param>
     Task DeleteAsync(

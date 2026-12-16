@@ -15,7 +15,9 @@ public sealed class SendTestTemplateHandler(
     {
         var template = await templateReadService.FindAsync(request.Id, ct)
             ?? throw new NotFoundException(nameof(NotificationTemplate), request.Id);
-        var translation = template.Translate(request.Language, TemplateResolver.FallbackLanguage);
+        var translation = template.Translate(
+            request.Language,
+            TemplateResolver.FallbackLanguage);
 
         var source = new TemplateText(translation.Subject, translation.Body);
         var text = TemplateRenderer.Render(

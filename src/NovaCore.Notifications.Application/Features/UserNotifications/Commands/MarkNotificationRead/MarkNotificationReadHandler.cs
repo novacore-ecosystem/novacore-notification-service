@@ -14,7 +14,9 @@ public sealed class MarkNotificationReadHandler(
         CancellationToken ct = default)
     {
         var userId = currentUser.RequireUserId();
-        var notification = await notificationReadService.FindAsync(request.Id, ct);
+        var notification = await notificationReadService.FindAsync(
+            request.Id,
+            ct);
         if (notification?.UserId != userId)
             throw new NotFoundException(nameof(UserNotification), request.Id);
 

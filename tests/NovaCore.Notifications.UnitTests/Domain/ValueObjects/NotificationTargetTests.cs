@@ -15,8 +15,15 @@ public sealed class NotificationTargetTests
     [Fact]
     public void Validate_SamePairTwice_Throws()
     {
-        var target = new NotificationTarget { Channel = ChannelType.Email, TemplateId = Guid.NewGuid() };
+        var target = new NotificationTarget
+        {
+            Channel = ChannelType.Email,
+            TemplateId = Guid.NewGuid(),
+        };
 
-        Should.Throw<BusinessRuleException>(() => NotificationTarget.Validate([target, target]));
+        Should.Throw<BusinessRuleException>(() => NotificationTarget.Validate([
+            target,
+            target,
+        ]));
     }
 }

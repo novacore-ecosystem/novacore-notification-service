@@ -10,7 +10,11 @@ public sealed class NotificationRuleTests
     [Fact]
     public void Create_BlankEventType_Throws()
     {
-        var target = new NotificationTarget { Channel = ChannelType.InApp, TemplateId = Guid.NewGuid() };
+        var target = new NotificationTarget
+        {
+            Channel = ChannelType.InApp,
+            TemplateId = Guid.NewGuid(),
+        };
 
         Should.Throw<InvalidArgumentException>(() => NotificationRule.Create(
             "Rule",

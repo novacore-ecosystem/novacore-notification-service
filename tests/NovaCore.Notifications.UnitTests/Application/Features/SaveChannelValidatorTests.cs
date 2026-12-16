@@ -28,9 +28,16 @@ public sealed class SaveChannelValidatorTests
     [InlineData("not-an-address", false)]
     [InlineData("shop@acme.test", true)]
     [InlineData("", true)]
-    public void Validate_EmailSender_MustBeAnAddressWhenGiven(string sender, bool isValid)
+    public void Validate_EmailSender_MustBeAnAddressWhenGiven(
+        string sender,
+        bool isValid)
     {
-        var command = Command(ChannelType.Email, new() { ["senderEmail"] = sender });
+        var command = Command(
+            ChannelType.Email,
+            new()
+            {
+                ["senderEmail"] = sender,
+            });
 
         _validator.Validate(command).IsValid.ShouldBe(isValid);
     }

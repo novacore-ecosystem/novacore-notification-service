@@ -47,7 +47,8 @@ public sealed class SystemTemplatesTests
     public void All_BuiltInWordingFollowsItsOwnKeys()
     {
         foreach (var definition in SystemTemplates.All)
-            Should.NotThrow(() => definition.EnsureSupports(definition.Translations()));
+            Should.NotThrow(() => definition.EnsureSupports(
+                definition.Translations()));
     }
 
     [Fact]
@@ -66,7 +67,9 @@ public sealed class SystemTemplatesTests
     {
         var template = VerificationCode();
 
-        var error = Should.Throw<InvalidArgumentException>(() => template.Update("Code", [Text("{{code}} {{userName}}")]));
+        var error = Should.Throw<InvalidArgumentException>(() => template.Update(
+            "Code",
+            [Text("{{code}} {{userName}}")]));
 
         error.Message.ShouldContain("userName");
     }
@@ -76,7 +79,9 @@ public sealed class SystemTemplatesTests
     {
         var template = VerificationCode();
 
-        Should.Throw<InvalidArgumentException>(() => template.Update("Code", [Text("Expires in {{expiresInMinutes}}")]));
+        Should.Throw<InvalidArgumentException>(() => template.Update(
+            "Code",
+            [Text("Expires in {{expiresInMinutes}}")]));
     }
 
     [Fact]
@@ -114,7 +119,9 @@ public sealed class SystemTemplatesTests
 
     private static NotificationTemplate VerificationCode()
     {
-        var definition = SystemTemplates.Find(SystemTemplates.EmailVerificationCode, ChannelType.Email)!;
+        var definition = SystemTemplates.Find(
+            SystemTemplates.EmailVerificationCode,
+            ChannelType.Email)!;
         return NotificationTemplate.CreateSystem(
             definition,
             "Code",

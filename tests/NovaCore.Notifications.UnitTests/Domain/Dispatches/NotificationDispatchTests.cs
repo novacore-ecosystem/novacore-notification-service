@@ -8,7 +8,14 @@ namespace NovaCore.Notifications.UnitTests.Domain.Dispatches;
 
 public sealed class NotificationDispatchTests
 {
-    private static readonly DateTime _now = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _now = new(
+        2026,
+        1,
+        1,
+        0,
+        0,
+        0,
+        DateTimeKind.Utc);
     private static readonly DispatchRetryPolicy _policy = new(
         TimeSpan.FromSeconds(1),
         8,

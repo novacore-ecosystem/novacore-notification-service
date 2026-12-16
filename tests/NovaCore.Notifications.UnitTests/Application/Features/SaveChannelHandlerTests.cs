@@ -17,13 +17,24 @@ public sealed class SaveChannelHandlerTests
             ChannelType.Telegram,
             null,
             "Bot",
-            new Dictionary<string, string> { ["botToken"] = "real" });
-        _reads.FindAsync(ChannelType.Telegram, null, Arg.Any<CancellationToken>()).Returns(stored);
+            new Dictionary<string, string>
+            {
+                ["botToken"] = "real",
+            });
+        _reads
+            .FindAsync(
+                ChannelType.Telegram,
+                null,
+                Arg.Any<CancellationToken>())
+            .Returns(stored);
         var command = new SaveChannelCommand(
             ChannelType.Telegram,
             null,
             "Bot",
-            new Dictionary<string, string> { ["botToken"] = ChannelDto.Mask });
+            new Dictionary<string, string>
+            {
+                ["botToken"] = ChannelDto.Mask,
+            });
 
         await new SaveChannelHandler(_reads, _writes).Handle(command);
 
@@ -41,7 +52,10 @@ public sealed class SaveChannelHandlerTests
             ChannelType.Telegram,
             null,
             "Bot",
-            new Dictionary<string, string> { ["botToken"] = "real" });
+            new Dictionary<string, string>
+            {
+                ["botToken"] = "real",
+            });
 
         ChannelDto.From(channel).Settings["botToken"].ShouldBe(ChannelDto.Mask);
     }

@@ -16,35 +16,62 @@ public sealed class NotificationDispatcherTests
     [Fact]
     public async Task DispatchAsync_NewMessage_JournalsThenSends()
     {
-        _store.TryAddAsync(Arg.Any<NotificationDispatch>(), Arg.Any<CancellationToken>()).Returns(true);
+        _store
+            .TryAddAsync(
+                Arg.Any<NotificationDispatch>(),
+                Arg.Any<CancellationToken>())
+            .Returns(true);
 
         await Sut().DispatchAsync(Request());
 
-        await _processor.Received(1).ProcessAsync(Arg.Any<NotificationDispatch>(), Arg.Any<CancellationToken>());
+        await _processor
+            .Received(1)
+            .ProcessAsync(
+                Arg.Any<NotificationDispatch>(),
+                Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task DispatchAsync_RepeatedKey_DoesNotSend()
     {
-        _store.TryAddAsync(Arg.Any<NotificationDispatch>(), Arg.Any<CancellationToken>()).Returns(false);
+        _store
+            .TryAddAsync(
+                Arg.Any<NotificationDispatch>(),
+                Arg.Any<CancellationToken>())
+            .Returns(false);
 
         await Sut().DispatchAsync(Request());
 
-        await _processor.DidNotReceiveWithAnyArgs().ProcessAsync(default!, default);
+        await _processor
+            .DidNotReceiveWithAnyArgs()
+            .ProcessAsync(default!, default);
     }
 
     [Fact]
     public async Task DispatchAsync_OverTheLimit_JournalsAsRejected()
     {
-        _store.TryAddAsync(Arg.Any<NotificationDispatch>(), Arg.Any<CancellationToken>()).Returns(true);
-        _store.CountRecentAsync(default, default!, default, default, default).ReturnsForAnyArgs(10);
+        _store
+            .TryAddAsync(
+                Arg.Any<NotificationDispatch>(),
+                Arg.Any<CancellationToken>())
+            .Returns(true);
+        _store
+            .CountRecentAsync(
+                default,
+                default!,
+                default,
+                default,
+                default)
+            .ReturnsForAnyArgs(10);
 
         await Sut().DispatchAsync(Request());
 
         await _store.Received(1).TryAddAsync(
             Arg.Is<NotificationDispatch>(x => x!.Status == DispatchStatus.Rejected),
             Arg.Any<CancellationToken>());
-        await _processor.DidNotReceiveWithAnyArgs().ProcessAsync(default!, default);
+        await _processor
+            .DidNotReceiveWithAnyArgs()
+            .ProcessAsync(default!, default);
     }
 
     private NotificationDispatcher Sut()

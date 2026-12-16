@@ -9,7 +9,10 @@ public sealed class TemplateRendererTests
     [Fact]
     public void Render_Email_EncodesValuesInBodyOnly()
     {
-        var variables = new Dictionary<string, string> { ["name"] = "<a>" };
+        var variables = new Dictionary<string, string>
+        {
+            ["name"] = "<a>",
+        };
 
         var text = TemplateRenderer.Render(
             new TemplateText("Hi {{name}}", "<p>{{ name }}</p>"),
@@ -39,7 +42,9 @@ public sealed class TemplateRendererTests
         string? language,
         string subject)
     {
-        var definition = SystemTemplates.Find(SystemTemplates.EmailVerificationCode, ChannelType.Email);
+        var definition = SystemTemplates.Find(
+            SystemTemplates.EmailVerificationCode,
+            ChannelType.Email);
 
         var text = definition!.TextFor(language, "en");
 

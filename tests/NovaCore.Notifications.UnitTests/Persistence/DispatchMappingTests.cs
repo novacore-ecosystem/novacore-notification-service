@@ -25,7 +25,14 @@ public sealed class DispatchMappingTests
         };
         var dispatch = NotificationDispatch.Create(
             message,
-            new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+            new DateTime(
+                2026,
+                1,
+                1,
+                0,
+                0,
+                0,
+                DateTimeKind.Utc),
             TimeSpan.FromMinutes(1));
 
         var document = dispatch.ToBsonDocument();

@@ -28,7 +28,9 @@ public sealed class RuleEventsTests
     [Theory]
     [InlineData("OrderCancelledIntegrationEvent", true)]
     [InlineData("SomethingElseHappened", false)]
-    public void Contains_TellsWhetherRulesAreApplied(string eventType, bool expected)
+    public void Contains_TellsWhetherRulesAreApplied(
+        string eventType,
+        bool expected)
     {
         RuleEvents.Contains(eventType).ShouldBe(expected);
     }

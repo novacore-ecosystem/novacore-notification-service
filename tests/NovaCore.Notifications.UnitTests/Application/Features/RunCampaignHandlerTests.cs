@@ -51,9 +51,19 @@ public sealed class RunCampaignHandlerTests
             "a@b.c",
             "A",
             null);
-        _campaigns.FindAsync(campaign.Id, Arg.Any<CancellationToken>()).Returns(campaign);
-        _groups.FindAsync(group.Id, Arg.Any<CancellationToken>()).Returns(group);
-        _recipients.ListByGroupAsync(default!, default, default, default).ReturnsForAnyArgs([recipient]);
+        _campaigns
+            .FindAsync(campaign.Id, Arg.Any<CancellationToken>())
+            .Returns(campaign);
+        _groups
+            .FindAsync(group.Id, Arg.Any<CancellationToken>())
+            .Returns(group);
+        _recipients
+            .ListByGroupAsync(
+                default!,
+                default,
+                default,
+                default)
+            .ReturnsForAnyArgs([recipient]);
 
         await Sut().Handle(new RunCampaignCommand(campaign.Id));
 

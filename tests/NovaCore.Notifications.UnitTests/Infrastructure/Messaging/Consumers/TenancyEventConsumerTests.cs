@@ -30,9 +30,13 @@ public sealed class TenancyEventConsumerTests
             appId,
             "shop");
 
-        var plan = _consumer.Plan(nameof(TenantAppLinkedIntegrationEvent), JsonSerializer.Serialize(linked));
+        var plan = _consumer.Plan(
+            nameof(TenantAppLinkedIntegrationEvent),
+            JsonSerializer.Serialize(linked));
 
         plan.ShouldNotBeNull().TenantId.ShouldBe(tenantId);
-        plan.Commands.ShouldHaveSingleItem().ShouldBe(new InitializeTenantAppCommand(appId, "shop"));
+        plan.Commands
+            .ShouldHaveSingleItem()
+            .ShouldBe(new InitializeTenantAppCommand(appId, "shop"));
     }
 }

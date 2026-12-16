@@ -7,7 +7,9 @@ public sealed class CreateRuleValidatorTests
     [Theory]
     [InlineData("OrderCreatedIntegrationEvent", true)]
     [InlineData("SomethingElseHappened", false)]
-    public void Validate_AcceptsOnlyEventsRulesAreAppliedTo(string eventType, bool expected)
+    public void Validate_AcceptsOnlyEventsRulesAreAppliedTo(
+        string eventType,
+        bool expected)
     {
         var command = new CreateRuleCommand(
             "Rule",

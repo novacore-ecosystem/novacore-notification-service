@@ -37,19 +37,32 @@ public sealed class InitializeTenantAppHandlerTests
     public async Task Handle_AlreadyPrepared_AddsNothing()
     {
         _templates
-            .ExistsAsync(default!, default, default, default)
+            .ExistsAsync(
+                default!,
+                default,
+                default,
+                default)
             .ReturnsForAnyArgs(true);
         var channel = NotificationChannel.Create(
             ChannelType.Email,
             null,
             "Email",
             new Dictionary<string, string>());
-        _channels.FindAsync(ChannelType.Email, null, Arg.Any<CancellationToken>()).Returns(channel);
+        _channels
+            .FindAsync(
+                ChannelType.Email,
+                null,
+                Arg.Any<CancellationToken>())
+            .Returns(channel);
 
         await Sut().Handle(new InitializeTenantAppCommand(_appId, "shop"));
 
-        await _templateWrites.DidNotReceiveWithAnyArgs().AddAsync(default!, default);
-        await _channelWrites.DidNotReceiveWithAnyArgs().AddAsync(default!, default);
+        await _templateWrites
+            .DidNotReceiveWithAnyArgs()
+            .AddAsync(default!, default);
+        await _channelWrites
+            .DidNotReceiveWithAnyArgs()
+            .AddAsync(default!, default);
     }
 
     [Fact]
@@ -66,7 +79,11 @@ public sealed class InitializeTenantAppHandlerTests
             null,
             [translation]);
         _templates
-            .FindForRenderAsync(SystemTemplates.EmailVerificationCode, ChannelType.Email, null, Arg.Any<CancellationToken>())
+            .FindForRenderAsync(
+                SystemTemplates.EmailVerificationCode,
+                ChannelType.Email,
+                null,
+                Arg.Any<CancellationToken>())
             .Returns(edited);
 
         await Sut().Handle(new InitializeTenantAppCommand(_appId, "shop"));

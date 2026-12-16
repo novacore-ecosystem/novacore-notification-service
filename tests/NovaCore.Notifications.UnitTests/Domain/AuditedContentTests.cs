@@ -12,6 +12,7 @@ public sealed class AuditedContentTests
     {
         var declared = typeof(UserNotification).GetProperty(property)!;
 
-        Assert.True(declared.IsDefined(typeof(AuditIgnoreAttribute), inherit: true));
+        Assert.True(
+            declared.IsDefined(typeof(AuditIgnoreAttribute), inherit: true));
     }
 }

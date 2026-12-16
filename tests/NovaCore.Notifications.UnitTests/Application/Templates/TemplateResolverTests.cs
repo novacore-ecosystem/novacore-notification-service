@@ -42,7 +42,11 @@ public sealed class TemplateResolverTests
     public async Task RenderAsync_StoreFails_SendsTheBuiltInText()
     {
         _templates
-            .FindForRenderAsync(default!, default, default, default)
+            .FindForRenderAsync(
+                default!,
+                default,
+                default,
+                default)
             .ReturnsForAnyArgs<NotificationTemplate?>(_ => throw new InvalidOperationException("no table"));
 
         var text = await RenderCodeAsync();
@@ -65,19 +69,28 @@ public sealed class TemplateResolverTests
             null,
             [translation]);
         _templates
-            .FindForRenderAsync(default!, default, default, default)
+            .FindForRenderAsync(
+                default!,
+                default,
+                default,
+                default)
             .ReturnsForAnyArgs(template);
     }
 
     private async Task<TemplateText> RenderCodeAsync()
     {
-        var resolver = new TemplateResolver(_templates, Substitute.For<IAppLogger<TemplateResolver>>());
+        var resolver = new TemplateResolver(
+            _templates,
+            Substitute.For<IAppLogger<TemplateResolver>>());
         var query = new TemplateQuery
         {
             Code = SystemTemplates.EmailVerificationCode,
             Channel = ChannelType.Email,
         };
-        var variables = new Dictionary<string, string> { ["code"] = "123456" };
+        var variables = new Dictionary<string, string>
+        {
+            ["code"] = "123456",
+        };
 
         var text = await resolver.RenderAsync(query, variables);
 

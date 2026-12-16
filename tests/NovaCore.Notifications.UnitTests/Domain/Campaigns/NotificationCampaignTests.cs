@@ -9,7 +9,14 @@ namespace NovaCore.Notifications.UnitTests.Domain.Campaigns;
 
 public sealed class NotificationCampaignTests
 {
-    private static readonly DateTime _start = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _start = new(
+        2026,
+        1,
+        1,
+        0,
+        0,
+        0,
+        DateTimeKind.Utc);
 
     [Fact]
     public void IsDue_OnlyWhenActiveAndStarted()
@@ -50,8 +57,14 @@ public sealed class NotificationCampaignTests
 
     private static NotificationCampaign Create()
     {
-        var target = new NotificationTarget { Channel = ChannelType.Email, TemplateId = Guid.NewGuid() };
-        var schedule = CampaignSchedule.Create(CampaignExecutionType.Once, _start);
+        var target = new NotificationTarget
+        {
+            Channel = ChannelType.Email,
+            TemplateId = Guid.NewGuid(),
+        };
+        var schedule = CampaignSchedule.Create(
+            CampaignExecutionType.Once,
+            _start);
 
         return NotificationCampaign.Create(
             "Campaign",

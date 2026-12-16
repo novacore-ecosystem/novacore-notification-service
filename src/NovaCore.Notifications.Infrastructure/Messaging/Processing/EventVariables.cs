@@ -6,7 +6,7 @@ namespace NovaCore.Notifications.Infrastructure.Messaging.Processing;
 internal static class EventVariables
 {
     /// <summary>
-    /// Flattens the simple values of an event for templates and rules, leaving secrets out.
+    /// Flattens the simple values of an event for templates and rules, leaving secrets out
     /// </summary>
     /// <param name="message">Event json</param>
     /// <returns>Values by camel case name</returns>
@@ -18,7 +18,8 @@ internal static class EventVariables
             .EnumerateObject()
             .Where(x => IsSimple(x.Value) && !RuleEvents.IsSecret(x.Name));
 
-        Dictionary<string, string> variables = new(StringComparer.OrdinalIgnoreCase);
+        Dictionary<string, string> variables = new(
+            StringComparer.OrdinalIgnoreCase);
         foreach (var property in properties)
         {
             var name = JsonNamingPolicy.CamelCase.ConvertName(property.Name);
@@ -29,7 +30,7 @@ internal static class EventVariables
     }
 
     /// <summary>
-    /// Whether a value can be placed into a text.
+    /// Whether a value can be placed into a text
     /// </summary>
     /// <param name="value">Value</param>
     /// <returns>True for text, numbers and booleans</returns>

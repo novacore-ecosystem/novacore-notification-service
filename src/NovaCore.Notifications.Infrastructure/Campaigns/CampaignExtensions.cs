@@ -12,7 +12,7 @@ internal static class CampaignExtensions
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
-    /// Schedules campaign execution, unless switched off.
+    /// Schedules campaign execution, unless switched off
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -28,7 +28,10 @@ internal static class CampaignExtensions
         var database = new MongoClient(connectionString)
             .GetDatabase(configuration["Mongo:Database"] ?? _defaultDatabase);
 
-        services.AddMongoJobStore(new MongoJobStoreOptions { Database = database });
+        services.AddMongoJobStore(new MongoJobStoreOptions
+        {
+            Database = database,
+        });
         services.AddBackgroundJobs(new BackgroundJobOptions
         {
             WorkerCount = 1,

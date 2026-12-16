@@ -14,7 +14,7 @@ namespace NovaCore.Notifications.Infrastructure;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers delivery, live connections, events and scheduled work.
+    /// Registers delivery, live connections, events and scheduled work
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -34,11 +34,12 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers the live connections.
+    /// Registers the live connections
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddRealtime(this IServiceCollection services)
+    private static IServiceCollection AddRealtime(
+        this IServiceCollection services)
     {
         services.AddSignalR();
         services.AddScoped<IRealtimeNotifier, SignalRRealtimeNotifier>();
@@ -47,7 +48,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers the channels and the retry worker.
+    /// Registers the channels and the retry worker
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -56,13 +57,17 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddOptions<DispatchSettings>()
+        services
+            .AddOptions<DispatchSettings>()
             .Bind(configuration.GetSection(DispatchSettings.Section))
-            .Validate(HasValidTiming, "Dispatch needs a positive PollingInterval, BatchSize, Lease, BaseDelay, MaxAttempts, MaximumDelay and retentions.")
+            .Validate(
+                HasValidTiming,
+                "Dispatch needs a positive PollingInterval, BatchSize, Lease, BaseDelay, MaxAttempts, MaximumDelay and retentions.")
             .ValidateOnStart();
 
         services.AddEmailChannel(configuration);
-        services.AddHttpClient(TelegramChannelSender.ClientName)
+        services
+            .AddHttpClient(TelegramChannelSender.ClientName)
             .RemoveAllLoggers();
         services.AddScoped<IChannelSender, TelegramChannelSender>();
         services.AddScoped<IChannelSender, SignalRChannelSender>();
@@ -73,7 +78,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers the mail provider, or a stand-in that only logs while mail is off.
+    /// Registers the mail provider, or a stand-in that only logs while mail is off
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -98,7 +103,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Whether every timing setting is usable.
+    /// Whether every timing setting is usable
     /// </summary>
     /// <param name="settings">Settings</param>
     /// <returns>True when usable</returns>

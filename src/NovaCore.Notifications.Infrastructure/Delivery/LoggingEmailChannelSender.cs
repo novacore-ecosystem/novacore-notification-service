@@ -4,9 +4,10 @@ using NovaCore.Notifications.Domain.Dispatches;
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 
 /// <summary>
-/// Stands in for the mail provider while mail is switched off.
+/// Stands in for the mail provider while mail is switched off
 /// </summary>
-public sealed class LoggingEmailChannelSender(IAppLogger<LoggingEmailChannelSender> logger) : IChannelSender
+public sealed class LoggingEmailChannelSender(
+    IAppLogger<LoggingEmailChannelSender> logger) : IChannelSender
 {
     public ChannelType Channel => ChannelType.Email;
 

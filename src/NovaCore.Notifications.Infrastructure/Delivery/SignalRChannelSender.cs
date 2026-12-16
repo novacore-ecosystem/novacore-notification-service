@@ -5,9 +5,10 @@ using NovaCore.Notifications.Domain.Dispatches;
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 
 /// <summary>
-/// Pushes a message that is not kept in the notification center.
+/// Pushes a message that is not kept in the notification center
 /// </summary>
-public sealed class SignalRChannelSender(IRealtimeNotifier notifier) : IChannelSender
+public sealed class SignalRChannelSender(
+    IRealtimeNotifier notifier) : IChannelSender
 {
     public ChannelType Channel => ChannelType.SignalR;
 

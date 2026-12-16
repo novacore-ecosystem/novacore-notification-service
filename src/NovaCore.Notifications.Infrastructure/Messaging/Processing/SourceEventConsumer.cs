@@ -8,7 +8,7 @@ using NovaCore.Notifications.Infrastructure.Tenancy;
 namespace NovaCore.Notifications.Infrastructure.Messaging.Processing;
 
 /// <summary>
-/// Listens to events of one service and runs the planned commands as the right tenant.
+/// Listens to events of one service and runs the planned commands as the right tenant
 /// </summary>
 public abstract class SourceEventConsumer(
     ITenantRunner tenantRunner,
@@ -18,13 +18,12 @@ public abstract class SourceEventConsumer(
     private const string _eventTypeHeader = "event-type";
     private const string _tenantIdHeader = "tenant-id";
 
-    /// <summary>Events listened to.</summary>
+    /// <summary>Events listened to</summary>
     protected abstract IReadOnlyList<string> EventTypes { get; }
-
     public IEnumerable<string> Topics => EventTypes.Select(x => $"{source}.{x.ToLowerInvariant()}");
 
     /// <summary>
-    /// Turns one message into commands.
+    /// Turns one message into commands
     /// </summary>
     /// <param name="eventType">Event name</param>
     /// <param name="message">Event json</param>
@@ -44,11 +43,16 @@ public abstract class SourceEventConsumer(
             : Plan(eventType, message);
         if (plan is null)
         {
-            logger.Warning("Skipped a message of {Source} with event type {EventType}", source, eventType);
+            logger.Warning(
+                "Skipped a message of {Source} with event type {EventType}",
+                source,
+                eventType);
             return;
         }
 
-        var tenantId = Guid.TryParse(headers.GetValueOrDefault(_tenantIdHeader), out var headerTenantId)
+        var tenantId = Guid.TryParse(
+            headers.GetValueOrDefault(_tenantIdHeader),
+            out var headerTenantId)
             ? headerTenantId
             : plan.TenantId;
 
@@ -64,7 +68,7 @@ public abstract class SourceEventConsumer(
     }
 
     /// <summary>
-    /// Reads an event.
+    /// Reads an event
     /// </summary>
     /// <param name="message">Event json</param>
     /// <returns>The event</returns>

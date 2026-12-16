@@ -6,7 +6,7 @@ using NovaCore.Notifications.Infrastructure.Tenancy;
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 
 /// <summary>
-/// Runs a claimed dispatch inside its tenant and records a failure to even get there.
+/// Runs a claimed dispatch inside its tenant and records a failure to even get there
 /// </summary>
 public sealed class DispatchExecutor(
     IDispatchStore dispatchStore,
@@ -36,7 +36,7 @@ public sealed class DispatchExecutor(
     }
 
     /// <summary>
-    /// Processes one entry as its tenant; it never throws for the entry's own trouble.
+    /// Processes one entry as its tenant; it never throws for the entry's own trouble
     /// </summary>
     /// <param name="dispatch">Entry</param>
     /// <param name="attempt">What to do with the processor of that tenant</param>
@@ -49,7 +49,9 @@ public sealed class DispatchExecutor(
         {
             await tenantRunner.RunAsync(
                 dispatch.TenantId,
-                (services, token) => attempt(services.GetRequiredService<IDispatchProcessor>(), token),
+                (services, token) => attempt(
+                    services.GetRequiredService<IDispatchProcessor>(),
+                    token),
                 ct);
         }
         catch (Exception error) when (error is not OperationCanceledException)
@@ -61,7 +63,10 @@ public sealed class DispatchExecutor(
                 options.Value.ToRetryPolicy(),
                 options.Value.DeadRetention);
             await dispatchStore.UpdateAsync(dispatch, ct);
-            logger.Error(error, "Dispatch {DispatchId} could not be processed", dispatch.Id);
+            logger.Error(
+                error,
+                "Dispatch {DispatchId} could not be processed",
+                dispatch.Id);
         }
     }
 }

@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Microsoft.Extensions.Options;
 using NovaCore.BuildingBlock.Contract.Tenants.Events;
 using NovaCore.Notifications.Application.Features.Events.Commands.InitializeTenantApp;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;

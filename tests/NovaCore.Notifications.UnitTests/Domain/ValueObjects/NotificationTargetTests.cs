@@ -1,7 +1,3 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
-using NovaCore.Notifications.Domain.Enums;
-using NovaCore.Notifications.Domain.ValueObjects;
-
 namespace NovaCore.Notifications.UnitTests.Domain.ValueObjects;
 
 public sealed class NotificationTargetTests

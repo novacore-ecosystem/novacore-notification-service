@@ -1,7 +1,5 @@
 using NovaCore.BuildingBlock.Infrastructure.Mail.Abstractions;
 using NovaCore.BuildingBlock.Infrastructure.Mail.Models;
-using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Domain.Dispatches.Definitions;
 using NovaCore.Notifications.Infrastructure.Delivery;
 
 namespace NovaCore.Notifications.UnitTests.Infrastructure;

@@ -1,9 +1,6 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Notifications.Domain.Campaigns;
 using NovaCore.Notifications.Domain.Campaigns.Enums;
 using NovaCore.Notifications.Domain.Campaigns.ValueObjects;
-using NovaCore.Notifications.Domain.Enums;
-using NovaCore.Notifications.Domain.ValueObjects;
 
 namespace NovaCore.Notifications.UnitTests.Domain.Campaigns;
 

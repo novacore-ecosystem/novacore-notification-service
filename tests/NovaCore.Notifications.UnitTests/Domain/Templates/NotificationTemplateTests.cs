@@ -1,7 +1,3 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
-using NovaCore.Notifications.Domain.Enums;
-using NovaCore.Notifications.Domain.Templates;
-
 namespace NovaCore.Notifications.UnitTests.Domain.Templates;
 
 public sealed class NotificationTemplateTests

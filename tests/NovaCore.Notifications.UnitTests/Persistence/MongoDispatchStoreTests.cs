@@ -2,7 +2,6 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
 using NovaCore.Notifications.Application.Features.Dispatches.DTOs;
-using NovaCore.Notifications.Domain.Dispatches;
 using NovaCore.Notifications.Persistence.Contexts.Dispatches;
 
 namespace NovaCore.Notifications.UnitTests.Persistence;

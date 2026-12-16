@@ -1,7 +1,5 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 using NovaCore.Notifications.Application.Features.Templates.Commands.DeleteTemplate;
-using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Domain.Templates.Catalogs;
 
 namespace NovaCore.Notifications.UnitTests.Application.Features;

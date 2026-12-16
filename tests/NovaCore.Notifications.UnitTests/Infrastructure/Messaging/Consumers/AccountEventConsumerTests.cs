@@ -1,6 +1,5 @@
 using System.Text.Json;
 
-using Microsoft.Extensions.Options;
 
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;

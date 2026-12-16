@@ -72,7 +72,7 @@ builder.Services
 
 var app = builder.Build();
 
-// Migrations and seeding belong to the DbMigrator, which runs before this service starts
+// Migrations and seeding run separately, before this service starts
 app.UseApplication();
 
 app.Run();

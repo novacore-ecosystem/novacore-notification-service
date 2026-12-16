@@ -15,24 +15,27 @@ public sealed class CreateDispatchHoldEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/dispatch-holds", async (
-            [FromBody] CreateDispatchHoldRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateDispatchHoldCommand(
-                request.TenantId,
-                request.AppId,
-                request.Channel,
-                request.ReferenceType,
-                request.Reason);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Dispatches (Admin)")
-        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
-        .WithSummary("Notifications_CreateDispatchHold")
-        .WithDisplayName("Create Dispatch Hold API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/dispatch-holds",
+                async (
+                    [FromBody] CreateDispatchHoldRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateDispatchHoldCommand(
+                        request.TenantId,
+                        request.AppId,
+                        request.Channel,
+                        request.ReferenceType,
+                        request.Reason);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Dispatches (Admin)")
+            .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+            .WithSummary("Notifications_CreateDispatchHold")
+            .WithDisplayName("Create Dispatch Hold API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

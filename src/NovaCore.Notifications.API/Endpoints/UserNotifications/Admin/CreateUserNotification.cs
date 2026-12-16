@@ -17,25 +17,29 @@ public sealed class CreateUserNotificationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/user-notifications", async (
-            [FromBody] CreateUserNotificationRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateUserNotificationCommand(
-                request.UserId,
-                request.Category,
-                request.Type,
-                request.Title,
-                request.Body,
-                request.Priority);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("UserNotifications (Admin)")
-        .RequirePermissions(NotificationsPermissions.UserNotification.Manage)
-        .WithSummary("Notifications_CreateUserNotification")
-        .WithDisplayName("Create User Notification API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/user-notifications",
+                async (
+                    [FromBody] CreateUserNotificationRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateUserNotificationCommand(
+                        request.UserId,
+                        request.Category,
+                        request.Type,
+                        request.Title,
+                        request.Body,
+                        request.Priority);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("UserNotifications (Admin)")
+            .RequirePermissions(
+                NotificationsPermissions.UserNotification.Manage)
+            .WithSummary("Notifications_CreateUserNotification")
+            .WithDisplayName("Create User Notification API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

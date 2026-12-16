@@ -16,24 +16,27 @@ public sealed class CreateGroupEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/groups", async (
-            [FromBody] CreateGroupRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateGroupCommand(
-                request.Name,
-                request.Description,
-                request.AudienceType,
-                request.UserIds,
-                request.Roles);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Groups (Admin)")
-        .RequirePermissions(NotificationsPermissions.Group.Manage)
-        .WithSummary("Notifications_CreateGroup")
-        .WithDisplayName("Create Group API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/groups",
+                async (
+                    [FromBody] CreateGroupRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateGroupCommand(
+                        request.Name,
+                        request.Description,
+                        request.AudienceType,
+                        request.UserIds,
+                        request.Roles);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Groups (Admin)")
+            .RequirePermissions(NotificationsPermissions.Group.Manage)
+            .WithSummary("Notifications_CreateGroup")
+            .WithDisplayName("Create Group API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

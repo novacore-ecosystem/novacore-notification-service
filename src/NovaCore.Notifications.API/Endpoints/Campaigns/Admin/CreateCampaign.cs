@@ -20,27 +20,30 @@ public sealed class CreateCampaignEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/campaigns", async (
-            [FromBody] CreateCampaignRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateCampaignCommand(
-                request.Name,
-                request.Description,
-                request.GroupId,
-                request.ExecutionType,
-                request.StartAt,
-                request.EndAt,
-                request.CronExpression,
-                request.Targets);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Campaigns (Admin)")
-        .RequirePermissions(NotificationsPermissions.Campaign.Manage)
-        .WithSummary("Notifications_CreateCampaign")
-        .WithDisplayName("Create Campaign API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/campaigns",
+                async (
+                    [FromBody] CreateCampaignRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateCampaignCommand(
+                        request.Name,
+                        request.Description,
+                        request.GroupId,
+                        request.ExecutionType,
+                        request.StartAt,
+                        request.EndAt,
+                        request.CronExpression,
+                        request.Targets);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Campaigns (Admin)")
+            .RequirePermissions(NotificationsPermissions.Campaign.Manage)
+            .WithSummary("Notifications_CreateCampaign")
+            .WithDisplayName("Create Campaign API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

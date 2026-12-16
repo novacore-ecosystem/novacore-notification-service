@@ -9,24 +9,27 @@ public sealed class ListTemplatesEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/templates", async (
-            [FromQuery] ChannelType? channel,
-            [FromQuery] int? page,
-            [FromQuery] int? pageSize,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new ListTemplatesQuery(
-                channel,
-                page ?? 1,
-                pageSize ?? 20);
-            var response = await sender.Send(query, ct);
-            return ApiResponse<PaginatedResult<TemplateDto>>.Ok(response);
-        })
-        .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.View)
-        .WithSummary("Notifications_ListTemplates")
-        .WithDisplayName("List Templates API")
-        .Produces<ApiResponse<PaginatedResult<TemplateDto>>>();
+        app
+            .MapGet(
+                "/admin/templates",
+                async (
+                    [FromQuery] ChannelType? channel,
+                    [FromQuery] int? page,
+                    [FromQuery] int? pageSize,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new ListTemplatesQuery(
+                        channel,
+                        page ?? 1,
+                        pageSize ?? 20);
+                    var response = await sender.Send(query, ct);
+                    return ApiResponse<PaginatedResult<TemplateDto>>.Ok(response);
+                })
+            .WithTags("Templates (Admin)")
+            .RequirePermissions(NotificationsPermissions.Template.View)
+            .WithSummary("Notifications_ListTemplates")
+            .WithDisplayName("List Templates API")
+            .Produces<ApiResponse<PaginatedResult<TemplateDto>>>();
     }
 }

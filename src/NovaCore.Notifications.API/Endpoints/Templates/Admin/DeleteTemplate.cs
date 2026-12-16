@@ -7,19 +7,22 @@ public sealed class DeleteTemplateEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapDelete("/admin/templates/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new DeleteTemplateCommand(id);
-            await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.Manage)
-        .WithSummary("Notifications_DeleteTemplate")
-        .WithDisplayName("Delete Template API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapDelete(
+                "/admin/templates/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new DeleteTemplateCommand(id);
+                    await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Templates (Admin)")
+            .RequirePermissions(NotificationsPermissions.Template.Manage)
+            .WithSummary("Notifications_DeleteTemplate")
+            .WithDisplayName("Delete Template API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

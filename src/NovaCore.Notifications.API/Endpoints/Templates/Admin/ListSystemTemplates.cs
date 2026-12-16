@@ -8,18 +8,21 @@ public sealed class ListSystemTemplatesEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/templates/system", async (
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new ListSystemTemplatesQuery();
-            var response = await sender.Send(query, ct);
-            return ApiResponse<SystemTemplateDto[]>.Ok(response);
-        })
-        .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.View)
-        .WithSummary("Notifications_ListSystemTemplates")
-        .WithDisplayName("List System Templates API")
-        .Produces<ApiResponse<SystemTemplateDto[]>>();
+        app
+            .MapGet(
+                "/admin/templates/system",
+                async (
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new ListSystemTemplatesQuery();
+                    var response = await sender.Send(query, ct);
+                    return ApiResponse<SystemTemplateDto[]>.Ok(response);
+                })
+            .WithTags("Templates (Admin)")
+            .RequirePermissions(NotificationsPermissions.Template.View)
+            .WithSummary("Notifications_ListSystemTemplates")
+            .WithDisplayName("List System Templates API")
+            .Produces<ApiResponse<SystemTemplateDto[]>>();
     }
 }

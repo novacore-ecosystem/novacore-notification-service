@@ -5,11 +5,13 @@ using NovaCore.Notifications.Domain.Dispatches;
 namespace NovaCore.Notifications.Persistence.Contexts.Dispatches;
 
 /// <summary>
-/// Hold rules, shared by every tenant like the journal they apply to.
+/// Hold rules, shared by every tenant like the journal they apply to
 /// </summary>
-public sealed class MongoDispatchHoldStore(IMongoCollection<DispatchHold> collection) : IDispatchHoldStore
+public sealed class MongoDispatchHoldStore(
+    IMongoCollection<DispatchHold> collection) : IDispatchHoldStore
 {
-    public async Task<IReadOnlyList<DispatchHold>> ListAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<DispatchHold>> ListAsync(
+        CancellationToken ct = default)
     {
         return await collection
             .Find(FilterDefinition<DispatchHold>.Empty)

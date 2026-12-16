@@ -9,7 +9,7 @@ using NovaCore.Notifications.Domain.Dispatches.Enums;
 namespace NovaCore.Notifications.Persistence.Contexts.Dispatches;
 
 /// <summary>
-/// Delivery journal shared by every tenant, so one worker can scan it.
+/// Delivery journal shared by every tenant, so one worker can scan it
 /// </summary>
 public sealed class MongoDispatchStore(
     IMongoCollection<NotificationDispatch> collection,
@@ -58,7 +58,9 @@ public sealed class MongoDispatchStore(
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
         var isRetryDue = Filter.And(
-            Filter.In(x => x.Status, [DispatchStatus.Failed, DispatchStatus.Pending]),
+            Filter.In(
+                x => x.Status,
+                [DispatchStatus.Failed, DispatchStatus.Pending]),
             Filter.Lte(x => x.NextAttemptAt, now));
         var isAbandoned = Filter.And(
             Filter.Eq(x => x.Status, DispatchStatus.Processing),
@@ -69,7 +71,10 @@ public sealed class MongoDispatchStore(
             .Set(x => x.Status, DispatchStatus.Processing)
             .Set(x => x.LockedUntil, now + lease)
             .Touch(now);
-        var options = new FindOneAndUpdateOptions<NotificationDispatch> { ReturnDocument = ReturnDocument.After };
+        var options = new FindOneAndUpdateOptions<NotificationDispatch>
+        {
+            ReturnDocument = ReturnDocument.After,
+        };
 
         // One atomic claim at a time, so two instances never take the same entry
         List<NotificationDispatch> claimed = [];
@@ -95,14 +100,21 @@ public sealed class MongoDispatchStore(
         CancellationToken ct = default)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        var sendable = ToFilter(id, tenantId) & Filter.In(x => x.Status, NotificationDispatch.SendableNow);
+        var sendable = ToFilter(
+            id,
+            tenantId) & Filter.In(
+                x => x.Status,
+                NotificationDispatch.SendableNow);
         var claim = Update
             .Set(x => x.Status, DispatchStatus.Processing)
             .Set(x => x.LockedUntil, now + lease)
             .Set(x => x.PauseReason, null)
             .Set(x => x.ExpiresAt, null)
             .Touch(now);
-        var options = new FindOneAndUpdateOptions<NotificationDispatch> { ReturnDocument = ReturnDocument.After };
+        var options = new FindOneAndUpdateOptions<NotificationDispatch>
+        {
+            ReturnDocument = ReturnDocument.After,
+        };
 
         return await collection.FindOneAndUpdateAsync(
             sendable,
@@ -136,7 +148,9 @@ public sealed class MongoDispatchStore(
             _maxPageSize);
 
         var criteria = ToFilter(filter);
-        var totalCount = await collection.CountDocumentsAsync(criteria, cancellationToken: ct);
+        var totalCount = await collection.CountDocumentsAsync(
+            criteria,
+            cancellationToken: ct);
         var dispatches = await collection
             .Find(criteria)
             .SortByDescending(x => x.CreatedAt)
@@ -184,7 +198,9 @@ public sealed class MongoDispatchStore(
         CancellationToken ct = default)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        var waiting = ToFilter(filter) & Filter.In(x => x.Status, NotificationDispatch.Pausable);
+        var waiting = ToFilter(filter) & Filter.In(
+            x => x.Status,
+            NotificationDispatch.Pausable);
         var pause = Update
             .Set(x => x.Status, DispatchStatus.Paused)
             .Set(x => x.PauseReason, reason)
@@ -203,7 +219,9 @@ public sealed class MongoDispatchStore(
         CancellationToken ct = default)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        var paused = ToFilter(filter) & Filter.Eq(x => x.Status, DispatchStatus.Paused);
+        var paused = ToFilter(filter) & Filter.Eq(
+            x => x.Status,
+            DispatchStatus.Paused);
         var resume = Update
             .Set(x => x.Status, DispatchStatus.Pending)
             .Set(x => x.PauseReason, null)
@@ -223,7 +241,9 @@ public sealed class MongoDispatchStore(
         CancellationToken ct = default)
     {
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        var unsent = ToFilter(filter) & Filter.In(x => x.Status, NotificationDispatch.Cancellable);
+        var unsent = ToFilter(filter) & Filter.In(
+            x => x.Status,
+            NotificationDispatch.Cancellable);
 
         var sensitive = unsent & Filter.Eq(x => x.IsSensitive, true);
         var dropBody = Update
@@ -261,11 +281,13 @@ public sealed class MongoDispatchStore(
             Filter.Gte(x => x.CreatedAt, since),
             Filter.Ne(x => x.Status, DispatchStatus.Rejected));
 
-        return await collection.CountDocumentsAsync(filter, cancellationToken: ct);
+        return await collection.CountDocumentsAsync(
+            filter,
+            cancellationToken: ct);
     }
 
     /// <summary>
-    /// Builds the filter of one entry.
+    /// Builds the filter of one entry
     /// </summary>
     /// <param name="id">Entry id</param>
     /// <param name="tenantId">Tenant to stay within, or null for any</param>
@@ -276,13 +298,13 @@ public sealed class MongoDispatchStore(
         => tenantId is null
             ? Filter.Eq(x => x.Id, id)
             : Filter.Eq(x => x.Id, id) & Filter.Eq(x => x.TenantId, tenantId);
-
     /// <summary>
-    /// Builds the filter of a set of criteria.
+    /// Builds the filter of a set of criteria
     /// </summary>
     /// <param name="criteria">Criteria</param>
     /// <returns>The filter</returns>
-    private static FilterDefinition<NotificationDispatch> ToFilter(DispatchFilter criteria)
+    private static FilterDefinition<NotificationDispatch> ToFilter(
+        DispatchFilter criteria)
     {
         var filter = Filter.Empty;
         if (criteria.Ids is not null)
@@ -298,9 +320,13 @@ public sealed class MongoDispatchStore(
         if (!string.IsNullOrWhiteSpace(criteria.Recipient))
             filter &= Filter.Eq(x => x.Recipient, criteria.Recipient.Trim());
         if (!string.IsNullOrWhiteSpace(criteria.ReferenceType))
-            filter &= Filter.Eq(x => x.ReferenceType, criteria.ReferenceType.Trim());
+            filter &= Filter.Eq(
+                x => x.ReferenceType,
+                criteria.ReferenceType.Trim());
         if (!string.IsNullOrWhiteSpace(criteria.ReferenceId))
-            filter &= Filter.Eq(x => x.ReferenceId, criteria.ReferenceId.Trim());
+            filter &= Filter.Eq(
+                x => x.ReferenceId,
+                criteria.ReferenceId.Trim());
         if (criteria.CreatedFrom is not null)
             filter &= Filter.Gte(x => x.CreatedAt, criteria.CreatedFrom.Value);
         if (criteria.CreatedTo is not null)

@@ -39,7 +39,7 @@ public sealed class UserNotificationReadService(
     }
 
     /// <summary>
-    /// Entries of a user that are neither archived nor expired.
+    /// Entries of a user that are neither archived nor expired
     /// </summary>
     /// <param name="userId">User</param>
     /// <returns>The query</returns>

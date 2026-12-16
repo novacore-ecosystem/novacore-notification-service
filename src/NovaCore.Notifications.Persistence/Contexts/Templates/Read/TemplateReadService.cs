@@ -39,7 +39,9 @@ public sealed class TemplateReadService(NotificationDbContext context)
         CancellationToken ct = default)
     {
         return await context.Templates
-            .AnyAsync(x => x.Code == code && x.Channel == channel && x.AppId == appId, ct);
+            .AnyAsync(
+                x => x.Code == code && x.Channel == channel && x.AppId == appId,
+                ct);
     }
 
     public async Task<PaginatedResult<TemplateDto>> ListAsync(

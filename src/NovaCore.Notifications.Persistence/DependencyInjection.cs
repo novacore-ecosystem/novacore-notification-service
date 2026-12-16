@@ -19,7 +19,7 @@ namespace NovaCore.Notifications.Persistence;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers database access; the multi-tenancy services must be registered first.
+    /// Registers database access; the multi-tenancy services must be registered first
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -40,15 +40,16 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Traces database calls.
+    /// Traces database calls
     /// </summary>
     /// <param name="builder">Tracer builder</param>
     /// <returns>The same builder</returns>
-    public static TracerProviderBuilder AddPersistenceTracing(this TracerProviderBuilder builder)
+    public static TracerProviderBuilder AddPersistenceTracing(
+        this TracerProviderBuilder builder)
         => builder.AddNpgsql();
 
     /// <summary>
-    /// Registers the context that follows the current tenant.
+    /// Registers the context that follows the current tenant
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -59,7 +60,10 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
-        var options = new TenantDbOptions { HostConnectionString = connectionString };
+        var options = new TenantDbOptions
+        {
+            HostConnectionString = connectionString,
+        };
 
         services.AddTenantDbContext<NotificationDbContext>(options);
 
@@ -67,40 +71,48 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers repositories.
+    /// Registers repositories
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddRepositories(this IServiceCollection services)
-        => services.AddScopedByInterface(typeof(IRepository<>), typeof(NotificationDbContext));
+    private static IServiceCollection AddRepositories(
+        this IServiceCollection services)
+        => services.AddScopedByInterface(
+            typeof(IRepository<>),
+            typeof(NotificationDbContext));
 
     /// <summary>
-    /// Registers read and write services.
+    /// Registers read and write services
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddPersistenceServices(this IServiceCollection services)
+    private static IServiceCollection AddPersistenceServices(
+        this IServiceCollection services)
     {
         services.TryAddSingleton(TimeProvider.System);
-        services.AddScopedByInterface(typeof(IPersistenceService), typeof(NotificationDbContext));
+        services.AddScopedByInterface(
+            typeof(IPersistenceService),
+            typeof(NotificationDbContext));
 
         return services;
     }
 
     /// <summary>
-    /// Registers the unit of work.
+    /// Registers the unit of work
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddUnitOfWork(this IServiceCollection services)
+    private static IServiceCollection AddUnitOfWork(
+        this IServiceCollection services)
         => services.AddScoped<IUnitOfWork, NotificationUnitOfWork>();
 
     /// <summary>
-    /// Declares how audit entries group their entities.
+    /// Declares how audit entries group their entities
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddAuditHierarchy(this IServiceCollection services)
+    private static IServiceCollection AddAuditHierarchy(
+        this IServiceCollection services)
     {
         services.ConfigureAuditHierarchy(builder =>
         {

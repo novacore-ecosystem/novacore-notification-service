@@ -1,5 +1,4 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Channels;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Channels.Read;
 

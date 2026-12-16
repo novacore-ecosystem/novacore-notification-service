@@ -1,6 +1,5 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Campaigns;
 using NovaCore.Notifications.Domain.Campaigns.Enums;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Campaigns.Read;
 

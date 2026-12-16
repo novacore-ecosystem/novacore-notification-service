@@ -7,7 +7,6 @@ using NovaCore.BuildingBlock.MultiTenancy.Ef;
 using NovaCore.BuildingBlock.MultiTenancy.Ef.Configuration;
 using NovaCore.BuildingBlock.Persistence.Audit;
 using NovaCore.Notifications.Persistence.Contexts.Dispatches;
-using NovaCore.Notifications.Persistence.Engine;
 using NovaCore.Notifications.Persistence.Engine.UnitOfWork;
 
 using Npgsql;

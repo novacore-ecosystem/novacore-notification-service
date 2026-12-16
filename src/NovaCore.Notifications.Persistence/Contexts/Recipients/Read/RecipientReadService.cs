@@ -1,7 +1,6 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Recipients;
 using NovaCore.Notifications.Application.Features.Recipients.DTOs;
 using NovaCore.Notifications.Domain.Groups.Enums;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Recipients.Read;
 

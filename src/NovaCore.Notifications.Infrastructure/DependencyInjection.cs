@@ -1,7 +1,6 @@
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
 using NovaCore.BuildingBlock.Infrastructure.Mail.Extensions;
 using NovaCore.BuildingBlock.Infrastructure.Mail.Options;
-using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Abstractions.Realtime;
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Infrastructure.Campaigns;

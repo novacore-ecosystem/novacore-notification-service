@@ -1,5 +1,3 @@
-using MediatR;
-
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
@@ -9,7 +7,6 @@ using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificati
 using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationLink;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Processing;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 

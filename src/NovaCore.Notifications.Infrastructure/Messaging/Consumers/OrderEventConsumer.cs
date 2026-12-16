@@ -7,7 +7,6 @@ using NovaCore.Notifications.Application.Features.Events.Commands.NotifyOrderSta
 using NovaCore.Notifications.Domain.Templates.Catalogs;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Processing;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 

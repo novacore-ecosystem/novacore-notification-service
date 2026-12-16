@@ -1,13 +1,11 @@
 using System.Security.Claims;
 
-using MediatR;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
 using NovaCore.BuildingBlock.SharedKernel.Constants;
 using NovaCore.Notifications.Application.Abstractions.Persistence.UserNotifications;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Realtime;
 

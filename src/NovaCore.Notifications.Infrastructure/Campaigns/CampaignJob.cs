@@ -1,9 +1,6 @@
-using MediatR;
-
 using NovaCore.BuildingBlock.BackgroundJobs.Jobs;
 using NovaCore.Notifications.Application.Abstractions.Persistence.Campaigns;
 using NovaCore.Notifications.Application.Features.Campaigns.Commands.RunCampaign;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Campaigns;
 

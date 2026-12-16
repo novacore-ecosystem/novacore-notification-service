@@ -1,8 +1,6 @@
 using Microsoft.Extensions.Hosting;
 
-using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Common.Delivery;
-using NovaCore.Notifications.Domain.Dispatches;
 
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 

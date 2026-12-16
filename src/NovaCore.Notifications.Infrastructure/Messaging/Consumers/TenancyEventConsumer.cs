@@ -4,7 +4,6 @@ using NovaCore.Notifications.Application.Features.Events.Commands.ApplyTenantVer
 using NovaCore.Notifications.Application.Features.Events.Commands.InitializeTenantApp;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Processing;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 

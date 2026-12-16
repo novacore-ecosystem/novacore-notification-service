@@ -1,5 +1,4 @@
 using NovaCore.Notifications.Application.Common.Events;
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Rules.Queries.ListRuleEvents;
 
 namespace NovaCore.Notifications.API.Endpoints.Rules.Admin;

@@ -1,6 +1,4 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Groups.Commands.CreateGroup;
-using NovaCore.Notifications.Domain.Enums;
 using NovaCore.Notifications.Domain.Groups.Enums;
 
 namespace NovaCore.Notifications.API.Endpoints.Groups.Admin;

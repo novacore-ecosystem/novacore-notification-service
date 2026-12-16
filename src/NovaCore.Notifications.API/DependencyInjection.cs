@@ -16,7 +16,6 @@ using NovaCore.BuildingBlock.Web.HealthChecks;
 using NovaCore.BuildingBlock.Web.Swagger;
 using NovaCore.BuildingBlock.Web.Swagger.Configuration;
 using NovaCore.Notifications.API.Security;
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Infrastructure.Realtime;
 
 namespace NovaCore.Notifications.API;

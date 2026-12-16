@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Templates.Commands.EnableTemplate;
 
 namespace NovaCore.Notifications.API.Endpoints.Templates.Admin;

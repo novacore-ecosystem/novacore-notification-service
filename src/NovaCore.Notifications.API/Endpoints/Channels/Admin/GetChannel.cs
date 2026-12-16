@@ -1,7 +1,5 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Channels.DTOs;
 using NovaCore.Notifications.Application.Features.Channels.Queries.GetChannel;
-using NovaCore.Notifications.Domain.Enums;
 
 namespace NovaCore.Notifications.API.Endpoints.Channels.Admin;
 

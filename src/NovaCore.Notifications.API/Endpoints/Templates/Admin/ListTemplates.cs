@@ -1,7 +1,5 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Templates.DTOs;
 using NovaCore.Notifications.Application.Features.Templates.Queries.ListTemplates;
-using NovaCore.Notifications.Domain.Enums;
 
 namespace NovaCore.Notifications.API.Endpoints.Templates.Admin;
 

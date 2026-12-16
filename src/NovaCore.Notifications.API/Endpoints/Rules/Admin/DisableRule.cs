@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Rules.Commands.DisableRule;
 
 namespace NovaCore.Notifications.API.Endpoints.Rules.Admin;

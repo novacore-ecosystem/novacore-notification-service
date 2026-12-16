@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Campaigns.Commands.DisableCampaign;
 
 namespace NovaCore.Notifications.API.Endpoints.Campaigns.Admin;

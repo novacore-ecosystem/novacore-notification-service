@@ -1,7 +1,5 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Campaigns.Commands.CreateCampaign;
 using NovaCore.Notifications.Domain.Campaigns.Enums;
-using NovaCore.Notifications.Domain.Enums;
 using NovaCore.Notifications.Domain.ValueObjects;
 
 namespace NovaCore.Notifications.API.Endpoints.Campaigns.Admin;

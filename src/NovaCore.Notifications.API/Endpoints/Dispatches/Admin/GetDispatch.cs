@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Dispatches.DTOs;
 using NovaCore.Notifications.Application.Features.Dispatches.Queries.GetDispatch;
 

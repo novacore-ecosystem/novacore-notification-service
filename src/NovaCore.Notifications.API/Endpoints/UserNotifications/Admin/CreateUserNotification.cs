@@ -1,6 +1,4 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.UserNotifications.Commands.CreateUserNotification;
-using NovaCore.Notifications.Domain.Enums;
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
 
 namespace NovaCore.Notifications.API.Endpoints.UserNotifications.Admin;

@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Application.Features.Templates.Queries.PreviewTemplate;
 

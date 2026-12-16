@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Groups.DTOs;
 using NovaCore.Notifications.Application.Features.Groups.Queries.ListGroups;
 

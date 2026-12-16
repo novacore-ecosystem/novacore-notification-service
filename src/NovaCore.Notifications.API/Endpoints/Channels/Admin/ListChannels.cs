@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Channels.DTOs;
 using NovaCore.Notifications.Application.Features.Channels.Queries.ListChannels;
 

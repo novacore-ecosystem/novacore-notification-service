@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Groups.Commands.DisableGroup;
 
 namespace NovaCore.Notifications.API.Endpoints.Groups.Admin;

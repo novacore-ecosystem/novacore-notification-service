@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Templates.Commands.UpdateTemplate;
 using NovaCore.Notifications.Application.Features.Templates.DTOs;
 

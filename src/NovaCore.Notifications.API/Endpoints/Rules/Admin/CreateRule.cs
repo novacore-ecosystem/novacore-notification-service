@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Rules.Commands.CreateRule;
 using NovaCore.Notifications.Domain.ValueObjects;
 

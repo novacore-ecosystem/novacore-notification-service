@@ -1,4 +1,3 @@
-using NovaCore.Notifications.Application.Common.Permissions;
 using NovaCore.Notifications.Application.Features.Campaigns.DTOs;
 using NovaCore.Notifications.Application.Features.Campaigns.Queries.GetCampaign;
 

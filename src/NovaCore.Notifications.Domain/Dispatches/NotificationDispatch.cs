@@ -5,53 +5,68 @@ using NovaCore.Notifications.Domain.Dispatches.Policies;
 namespace NovaCore.Notifications.Domain.Dispatches;
 
 /// <summary>
-/// Journal entry of one message to deliver, kept until it is safely sent.
+/// Journal entry of one message to deliver, kept until it is safely sent
 /// </summary>
 public sealed class NotificationDispatch : Document<Guid>
 {
-    /// <summary>Tenant whose channel settings apply.</summary>
+    /// <summary>Tenant whose channel settings apply</summary>
     public Guid? TenantId { get; private set; }
-    /// <summary>App whose channel settings apply.</summary>
+    /// <summary>App whose channel settings apply</summary>
     public Guid? AppId { get; private set; }
-    /// <summary>Channel to send through.</summary>
+    /// <summary>Channel to send through</summary>
     public ChannelType Channel { get; private set; }
-    /// <summary>Address or user id to reach.</summary>
+    /// <summary>Address or user id to reach</summary>
     public string Recipient { get; private set; } = string.Empty;
-    /// <summary>Subject or title.</summary>
+    /// <summary>Subject or title</summary>
     public string Subject { get; private set; } = string.Empty;
-    /// <summary>Rendered body.</summary>
+    /// <summary>Rendered body</summary>
     public string Body { get; private set; } = string.Empty;
-    /// <summary>What caused the message.</summary>
+    /// <summary>What caused the message</summary>
     public string ReferenceType { get; private set; } = string.Empty;
-    /// <summary>Id of what caused the message.</summary>
+    /// <summary>Id of what caused the message</summary>
     public string ReferenceId { get; private set; } = string.Empty;
-    /// <summary>Key that makes a repeated request a no-op.</summary>
+    /// <summary>Key that makes a repeated request a no-op</summary>
     public string? DedupKey { get; private set; }
-    /// <summary>Whether the body must not be kept after sending.</summary>
+    /// <summary>Whether the body must not be kept after sending</summary>
     public bool IsSensitive { get; private set; }
-    /// <summary>Delivery state.</summary>
+    /// <summary>Delivery state</summary>
     public DispatchStatus Status { get; private set; }
-    /// <summary>Attempts that failed.</summary>
+    /// <summary>Attempts that failed</summary>
     public int Attempts { get; private set; }
-    /// <summary>Moment the next attempt is allowed.</summary>
+    /// <summary>Moment the next attempt is allowed</summary>
     public DateTime? NextAttemptAt { get; private set; }
-    /// <summary>Moment an unfinished attempt is given up on.</summary>
+    /// <summary>Moment an unfinished attempt is given up on</summary>
     public DateTime? LockedUntil { get; private set; }
-    /// <summary>Last failure.</summary>
+    /// <summary>Last failure</summary>
     public string? LastError { get; private set; }
-    /// <summary>Why it is paused.</summary>
+    /// <summary>Why it is paused</summary>
     public string? PauseReason { get; private set; }
-    /// <summary>Delivery moment.</summary>
+    /// <summary>Delivery moment</summary>
     public DateTime? SentAt { get; private set; }
-    /// <summary>Moment the entry may be deleted.</summary>
+    /// <summary>Moment the entry may be deleted</summary>
     public DateTime? ExpiresAt { get; private set; }
-
-    /// <summary>Statuses waiting in the queue, which can be paused.</summary>
-    public static IReadOnlyList<DispatchStatus> Pausable { get; } = [DispatchStatus.Pending, DispatchStatus.Failed];
-    /// <summary>Statuses an operator can discard.</summary>
-    public static IReadOnlyList<DispatchStatus> Cancellable { get; } = [DispatchStatus.Pending, DispatchStatus.Failed, DispatchStatus.Paused, DispatchStatus.DeadLettered];
-    /// <summary>Statuses an operator can send at once.</summary>
-    public static IReadOnlyList<DispatchStatus> SendableNow { get; } = [DispatchStatus.Pending, DispatchStatus.Failed, DispatchStatus.Paused, DispatchStatus.DeadLettered];
+    /// <summary>Statuses waiting in the queue, which can be paused</summary>
+    public static IReadOnlyList<DispatchStatus> Pausable { get; } =
+    [
+        DispatchStatus.Pending,
+        DispatchStatus.Failed,
+    ];
+    /// <summary>Statuses an operator can discard</summary>
+    public static IReadOnlyList<DispatchStatus> Cancellable { get; } =
+    [
+        DispatchStatus.Pending,
+        DispatchStatus.Failed,
+        DispatchStatus.Paused,
+        DispatchStatus.DeadLettered,
+    ];
+    /// <summary>Statuses an operator can send at once</summary>
+    public static IReadOnlyList<DispatchStatus> SendableNow { get; } =
+    [
+        DispatchStatus.Pending,
+        DispatchStatus.Failed,
+        DispatchStatus.Paused,
+        DispatchStatus.DeadLettered,
+    ];
 
     private NotificationDispatch()
     {
@@ -59,10 +74,10 @@ public sealed class NotificationDispatch : Document<Guid>
 
     #region Creation
 
-    // A new entry starts claimed by whoever creates it, so it can be sent at once.
+    // A new entry starts claimed by whoever creates it, so it can be sent at once
 
     /// <summary>
-    /// Creates an entry that is being sent by the caller.
+    /// Creates an entry that is being sent by the caller
     /// </summary>
     /// <param name="message">What to send</param>
     /// <param name="now">Current time in UTC</param>
@@ -106,10 +121,10 @@ public sealed class NotificationDispatch : Document<Guid>
 
     #region Delivery
 
-    // Outcomes of an attempt and manual recovery.
+    // Outcomes of an attempt and manual recovery
 
     /// <summary>
-    /// Records a delivery and drops a sensitive body.
+    /// Records a delivery and drops a sensitive body
     /// </summary>
     /// <param name="now">Current time in UTC</param>
     /// <param name="retention">How long the entry is kept</param>
@@ -127,7 +142,7 @@ public sealed class NotificationDispatch : Document<Guid>
     }
 
     /// <summary>
-    /// Records a failed attempt and schedules the next one, or gives up.
+    /// Records a failed attempt and schedules the next one, or gives up
     /// </summary>
     /// <param name="error">Failure</param>
     /// <param name="now">Current time in UTC</param>
@@ -154,7 +169,7 @@ public sealed class NotificationDispatch : Document<Guid>
     }
 
     /// <summary>
-    /// Refuses the message without trying to send it.
+    /// Refuses the message without trying to send it
     /// </summary>
     /// <param name="reason">Reason</param>
     /// <param name="now">Current time in UTC</param>
@@ -172,7 +187,7 @@ public sealed class NotificationDispatch : Document<Guid>
     }
 
     /// <summary>
-    /// Holds the entry back instead of sending it.
+    /// Holds the entry back instead of sending it
     /// </summary>
     /// <param name="reason">Reason</param>
     public void Pause(string reason)
@@ -185,7 +200,7 @@ public sealed class NotificationDispatch : Document<Guid>
     }
 
     /// <summary>
-    /// Puts a given up entry back in the queue.
+    /// Puts a given up entry back in the queue
     /// </summary>
     /// <param name="now">Current time in UTC</param>
     public void Requeue(DateTime now)
@@ -200,7 +215,7 @@ public sealed class NotificationDispatch : Document<Guid>
     }
 
     /// <summary>
-    /// Removes a body that must not be kept.
+    /// Removes a body that must not be kept
     /// </summary>
     private void DropSensitiveBody()
     {

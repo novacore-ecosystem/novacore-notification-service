@@ -5,24 +5,24 @@ namespace NovaCore.Notifications.Domain.Campaigns;
 
 public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
 
-    /// <summary>Name shown to operators.</summary>
+    /// <summary>Name shown to operators</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the campaign is for.</summary>
+    /// <summary>What the campaign is for</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Audience of the campaign.</summary>
+    /// <summary>Audience of the campaign</summary>
     public Guid GroupId { get; private set; }
-    /// <summary>Lifecycle state.</summary>
+    /// <summary>Lifecycle state</summary>
     public CampaignStatus Status { get; private set; }
-    /// <summary>When it runs.</summary>
+    /// <summary>When it runs</summary>
     public CampaignSchedule Schedule { get; private set; } = new();
-    /// <summary>What it sends.</summary>
+    /// <summary>What it sends</summary>
     public List<NotificationTarget> Targets { get; private set; } = [];
-    /// <summary>Moment of the last run.</summary>
+    /// <summary>Moment of the last run</summary>
     public DateTime? LastExecutedAt { get; private set; }
-    /// <summary>Moment of the next run.</summary>
+    /// <summary>Moment of the next run</summary>
     public DateTime? NextExecutionAt { get; private set; }
 
     private NotificationCampaign()
@@ -31,10 +31,10 @@ public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
 
     #region Definition
 
-    // What is sent, to whom and when.
+    // What is sent, to whom and when
 
     /// <summary>
-    /// Creates a draft campaign.
+    /// Creates a draft campaign
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -65,7 +65,7 @@ public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the definition of a campaign that is not running.
+    /// Replaces the definition of a campaign that is not running
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -100,10 +100,10 @@ public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
 
     #region Lifecycle
 
-    // Moving the campaign between its states.
+    // Moving the campaign between its states
 
     /// <summary>
-    /// Starts or resumes the schedule.
+    /// Starts or resumes the schedule
     /// </summary>
     public void Activate()
     {
@@ -114,7 +114,7 @@ public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops the schedule for now.
+    /// Stops the schedule for now
     /// </summary>
     public void Pause()
     {
@@ -125,7 +125,7 @@ public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Retires the campaign.
+    /// Retires the campaign
     /// </summary>
     public void Disable()
     {
@@ -140,10 +140,10 @@ public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
 
     #region Execution
 
-    // Recording runs.
+    // Recording runs
 
     /// <summary>
-    /// Whether a run is due.
+    /// Whether a run is due
     /// </summary>
     /// <param name="now">Current time in UTC</param>
     /// <returns>True when due</returns>
@@ -151,7 +151,7 @@ public sealed class NotificationCampaign : AggregateRoot<Guid>, IAuditable
         => Status == CampaignStatus.Active && NextExecutionAt <= now;
 
     /// <summary>
-    /// Records a run and plans the next one; with none inside the window the campaign completes.
+    /// Records a run and plans the next one; with none inside the window the campaign completes
     /// </summary>
     /// <param name="executedAt">Moment of the run</param>
     /// <param name="nextAt">Next moment of the schedule, if any</param>

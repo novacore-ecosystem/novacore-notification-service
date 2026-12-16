@@ -3,7 +3,7 @@ using NovaCore.Notifications.Domain.Templates.RegexPatterns;
 namespace NovaCore.Notifications.Domain.Templates.Definitions;
 
 /// <summary>
-/// Message the system itself sends: its event, the keys it fills and the built in wording.
+/// Message the system itself sends: its event, the keys it fills and the built in wording
 /// </summary>
 public sealed record SystemTemplate(
     string Code,
@@ -14,7 +14,7 @@ public sealed record SystemTemplate(
     IReadOnlyList<SystemTemplateText> Texts)
 {
     /// <summary>
-    /// Picks the built in wording of a language, or of the fallback one.
+    /// Picks the built in wording of a language, or of the fallback one
     /// </summary>
     /// <param name="language">Wanted language</param>
     /// <param name="fallbackLanguage">Fallback language</param>
@@ -27,7 +27,7 @@ public sealed record SystemTemplate(
             ?? Texts[0];
 
     /// <summary>
-    /// Creates the translations a new template starts with.
+    /// Creates the translations a new template starts with
     /// </summary>
     /// <returns>One translation per language</returns>
     public IReadOnlyList<NotificationTemplateTranslation> Translations()
@@ -42,7 +42,7 @@ public sealed record SystemTemplate(
     }
 
     /// <summary>
-    /// Whether stored wording still carries everything the message is useless without.
+    /// Whether stored wording still carries everything the message is useless without
     /// </summary>
     /// <param name="translation">Stored text</param>
     /// <returns>True when it can be sent</returns>
@@ -56,10 +56,11 @@ public sealed record SystemTemplate(
     }
 
     /// <summary>
-    /// Refuses wording that uses a key the event does not supply, or leaves out a required one.
+    /// Refuses wording that uses a key the event does not supply, or leaves out a required one
     /// </summary>
     /// <param name="translations">Text per language</param>
-    public void EnsureSupports(IEnumerable<NotificationTemplateTranslation> translations)
+    public void EnsureSupports(
+        IEnumerable<NotificationTemplateTranslation> translations)
     {
         foreach (var translation in translations)
         {
@@ -114,5 +115,8 @@ public sealed record SystemTemplate(
     }
 
     private SystemTemplateText? Find(string? language)
-        => Texts.FirstOrDefault(x => string.Equals(x.LanguageCode, language, StringComparison.OrdinalIgnoreCase));
+        => Texts.FirstOrDefault(x => string.Equals(
+            x.LanguageCode,
+            language,
+            StringComparison.OrdinalIgnoreCase));
 }

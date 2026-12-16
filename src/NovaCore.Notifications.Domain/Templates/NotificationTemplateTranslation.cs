@@ -2,14 +2,14 @@ namespace NovaCore.Notifications.Domain.Templates;
 
 public sealed class NotificationTemplateTranslation
 {
-    /// <summary>Longest subject.</summary>
+    /// <summary>Longest subject</summary>
     public const int MaxSubjectLength = 300;
 
-    /// <summary>Language of this text.</summary>
+    /// <summary>Language of this text</summary>
     public string LanguageCode { get; private set; } = string.Empty;
-    /// <summary>Subject or title.</summary>
+    /// <summary>Subject or title</summary>
     public string Subject { get; private set; } = string.Empty;
-    /// <summary>Body with placeholders.</summary>
+    /// <summary>Body with placeholders</summary>
     public string Body { get; private set; } = string.Empty;
 
     private NotificationTemplateTranslation()
@@ -17,7 +17,7 @@ public sealed class NotificationTemplateTranslation
     }
 
     /// <summary>
-    /// Creates the text of one language.
+    /// Creates the text of one language
     /// </summary>
     /// <param name="languageCode">Language</param>
     /// <param name="subject">Subject</param>

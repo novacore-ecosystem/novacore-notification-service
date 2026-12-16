@@ -1,7 +1,7 @@
 namespace NovaCore.Notifications.Domain.Dispatches.Policies;
 
 /// <summary>
-/// Delays between delivery attempts, doubling until the attempts run out.
+/// Delays between delivery attempts, doubling until the attempts run out
 /// </summary>
 /// <param name="BaseDelay">Delay unit</param>
 /// <param name="MaxAttempts">Attempts before giving up</param>
@@ -12,7 +12,7 @@ public sealed record DispatchRetryPolicy(
     TimeSpan MaximumDelay)
 {
     /// <summary>
-    /// Computes the delay after a failed attempt.
+    /// Computes the delay after a failed attempt
     /// </summary>
     /// <param name="attempts">Attempts so far</param>
     /// <returns>The delay, or null when no attempt is left</returns>

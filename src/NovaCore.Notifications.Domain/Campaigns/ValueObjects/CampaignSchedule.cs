@@ -3,21 +3,21 @@ using NovaCore.Notifications.Domain.Campaigns.Enums;
 namespace NovaCore.Notifications.Domain.Campaigns.ValueObjects;
 
 /// <summary>
-/// When a campaign runs.
+/// When a campaign runs
 /// </summary>
 public sealed record CampaignSchedule
 {
-    /// <summary>One run or repeating.</summary>
+    /// <summary>One run or repeating</summary>
     public CampaignExecutionType ExecutionType { get; init; }
-    /// <summary>First moment it may run, in UTC.</summary>
+    /// <summary>First moment it may run, in UTC</summary>
     public DateTime StartAt { get; init; }
-    /// <summary>Last moment it may run, in UTC.</summary>
+    /// <summary>Last moment it may run, in UTC</summary>
     public DateTime? EndAt { get; init; }
-    /// <summary>Cron expression of a repeating schedule.</summary>
+    /// <summary>Cron expression of a repeating schedule</summary>
     public string? CronExpression { get; init; }
 
     /// <summary>
-    /// Builds a schedule that is consistent with its execution type.
+    /// Builds a schedule that is consistent with its execution type
     /// </summary>
     /// <param name="executionType">Execution type</param>
     /// <param name="startAt">Start moment</param>

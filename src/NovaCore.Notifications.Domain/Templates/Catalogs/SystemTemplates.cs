@@ -3,7 +3,7 @@ using NovaCore.Notifications.Domain.Templates.Definitions;
 namespace NovaCore.Notifications.Domain.Templates.Catalogs;
 
 /// <summary>
-/// The templates the system sends on its own. Each belongs to exactly one event.
+/// The templates the system sends on its own. Each belongs to exactly one event
 /// </summary>
 /// <remarks>
 /// They work without any stored template; a stored one only changes the wording.
@@ -17,10 +17,16 @@ public static class SystemTemplates
     public const string OrderConfirmed = "order-confirmed";
     public const string OrderCancelled = "order-cancelled";
 
-    private static readonly TemplateVariable _expiresInMinutes = new("expiresInMinutes", "Minutes until it expires", false);
-    private static readonly TemplateVariable _orderId = new("orderId", "Order id", true);
+    private static readonly TemplateVariable _expiresInMinutes = new(
+        "expiresInMinutes",
+        "Minutes until it expires",
+        false);
+    private static readonly TemplateVariable _orderId = new(
+        "orderId",
+        "Order id",
+        true);
 
-    /// <summary>Every system template.</summary>
+    /// <summary>Every system template</summary>
     public static IReadOnlyList<SystemTemplate> All { get; } =
     [
         new(
@@ -28,7 +34,13 @@ public static class SystemTemplates
             ChannelType.Email,
             "EmailVerificationCodeRequestedIntegrationEvent",
             "Code that proves ownership of an email address",
-            [new("code", "Verification code", true), _expiresInMinutes],
+            [
+                new(
+                    "code",
+                    "Verification code",
+                    true),
+                _expiresInMinutes,
+            ],
             [
                 new(
                     "en",
@@ -44,7 +56,10 @@ public static class SystemTemplates
             ChannelType.Email,
             "EmailVerificationRequestedIntegrationEvent",
             "Link that proves ownership of an email address",
-            [new("verificationLink", "Verification link", true)],
+            [new(
+                "verificationLink",
+                "Verification link",
+                true)],
             [
                 new(
                     "en",
@@ -60,7 +75,13 @@ public static class SystemTemplates
             ChannelType.Email,
             "PasswordResetRequestedIntegrationEvent",
             "Link to choose a new password",
-            [new("resetLink", "Password reset link", true), _expiresInMinutes],
+            [
+                new(
+                    "resetLink",
+                    "Password reset link",
+                    true),
+                _expiresInMinutes,
+            ],
             [
                 new(
                     "en",
@@ -78,33 +99,63 @@ public static class SystemTemplates
             "Greeting of a new user",
             [new("displayName", "Name of the user", false)],
             [
-                new("en", "Welcome", "Hi {{displayName}}, your account has been created."),
-                new("vi", "Chào mừng bạn", "Chào {{displayName}}, tài khoản của bạn đã được tạo."),
+                new(
+                    "en",
+                    "Welcome",
+                    "Hi {{displayName}}, your account has been created."),
+                new(
+                    "vi",
+                    "Chào mừng bạn",
+                    "Chào {{displayName}}, tài khoản của bạn đã được tạo."),
             ]),
         new(
             OrderConfirmed,
             ChannelType.InApp,
             "OrderConfirmedIntegrationEvent",
             "An order was confirmed",
-            [_orderId, new("totalAmount", "Order total", false)],
             [
-                new("en", "Order confirmed", "Your order {{orderId}} has been confirmed. Total: {{totalAmount}}."),
-                new("vi", "Đơn hàng đã được xác nhận", "Đơn hàng {{orderId}} đã được xác nhận. Tổng tiền: {{totalAmount}}."),
+                _orderId,
+                new(
+                    "totalAmount",
+                    "Order total",
+                    false),
+            ],
+            [
+                new(
+                    "en",
+                    "Order confirmed",
+                    "Your order {{orderId}} has been confirmed. Total: {{totalAmount}}."),
+                new(
+                    "vi",
+                    "Đơn hàng đã được xác nhận",
+                    "Đơn hàng {{orderId}} đã được xác nhận. Tổng tiền: {{totalAmount}}."),
             ]),
         new(
             OrderCancelled,
             ChannelType.InApp,
             "OrderCancelledIntegrationEvent",
             "An order was cancelled",
-            [_orderId, new("reason", "Why it was cancelled", false)],
             [
-                new("en", "Order cancelled", "Your order {{orderId}} was cancelled ({{reason}})."),
-                new("vi", "Đơn hàng đã bị huỷ", "Đơn hàng {{orderId}} đã bị huỷ ({{reason}})."),
+                _orderId,
+                new(
+                    "reason",
+                    "Why it was cancelled",
+                    false),
+            ],
+            [
+                new(
+                    "en",
+                    "Order cancelled",
+                    "Your order {{orderId}} was cancelled ({{reason}})."),
+                new(
+                    "vi",
+                    "Đơn hàng đã bị huỷ",
+                    "Đơn hàng {{orderId}} đã bị huỷ ({{reason}})."),
             ]),
     ];
 
     /// <summary>
-    /// Finds the system template of a code on a channel.
+    /// Finds the system template of a code on a channel
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="channel">Channel</param>
@@ -112,5 +163,8 @@ public static class SystemTemplates
     public static SystemTemplate? Find(
         string code,
         ChannelType channel)
-        => All.FirstOrDefault(x => x.Channel == channel && string.Equals(x.Code, code, StringComparison.OrdinalIgnoreCase));
+        => All.FirstOrDefault(x => x.Channel == channel && string.Equals(
+            x.Code,
+            code,
+            StringComparison.OrdinalIgnoreCase));
 }

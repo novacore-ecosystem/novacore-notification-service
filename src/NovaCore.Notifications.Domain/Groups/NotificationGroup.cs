@@ -4,22 +4,22 @@ namespace NovaCore.Notifications.Domain.Groups;
 
 public sealed class NotificationGroup : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
-    /// <summary>Longest description.</summary>
+    /// <summary>Longest description</summary>
     public const int MaxDescriptionLength = 1000;
 
-    /// <summary>Name shown to operators.</summary>
+    /// <summary>Name shown to operators</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the group is for.</summary>
+    /// <summary>What the group is for</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Whether campaigns may use the group.</summary>
+    /// <summary>Whether campaigns may use the group</summary>
     public bool IsEnabled { get; private set; }
-    /// <summary>How the members are chosen.</summary>
+    /// <summary>How the members are chosen</summary>
     public AudienceType AudienceType { get; private set; }
-    /// <summary>Members of a listed audience.</summary>
+    /// <summary>Members of a listed audience</summary>
     public List<Guid> UserIds { get; private set; } = [];
-    /// <summary>Roles of a role audience.</summary>
+    /// <summary>Roles of a role audience</summary>
     public List<string> Roles { get; private set; } = [];
 
     private NotificationGroup()
@@ -28,10 +28,10 @@ public sealed class NotificationGroup : AggregateRoot<Guid>, IAuditable
 
     #region Definition
 
-    // Name and audience of the group.
+    // Name and audience of the group
 
     /// <summary>
-    /// Creates an enabled group.
+    /// Creates an enabled group
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -62,7 +62,7 @@ public sealed class NotificationGroup : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the name and audience.
+    /// Replaces the name and audience
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -100,7 +100,7 @@ public sealed class NotificationGroup : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Trims the roles and drops blanks and repeats.
+    /// Trims the roles and drops blanks and repeats
     /// </summary>
     /// <param name="roles">Roles</param>
     /// <returns>The clean list</returns>
@@ -115,10 +115,10 @@ public sealed class NotificationGroup : AggregateRoot<Guid>, IAuditable
 
     #region Availability
 
-    // Switching the group on and off.
+    // Switching the group on and off
 
     /// <summary>
-    /// Allows campaigns to use the group.
+    /// Allows campaigns to use the group
     /// </summary>
     public void Enable()
     {
@@ -126,7 +126,7 @@ public sealed class NotificationGroup : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Keeps campaigns from using the group.
+    /// Keeps campaigns from using the group
     /// </summary>
     public void Disable()
     {

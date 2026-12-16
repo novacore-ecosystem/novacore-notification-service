@@ -2,20 +2,20 @@ namespace NovaCore.Notifications.Domain.Rules;
 
 public sealed class NotificationRule : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
-    /// <summary>Longest event type.</summary>
+    /// <summary>Longest event type</summary>
     public const int MaxEventTypeLength = 200;
 
-    /// <summary>Name shown to operators.</summary>
+    /// <summary>Name shown to operators</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>What the rule is for.</summary>
+    /// <summary>What the rule is for</summary>
     public string Description { get; private set; } = string.Empty;
-    /// <summary>Event that fires the rule.</summary>
+    /// <summary>Event that fires the rule</summary>
     public string EventType { get; private set; } = string.Empty;
-    /// <summary>Whether the rule fires.</summary>
+    /// <summary>Whether the rule fires</summary>
     public bool IsEnabled { get; private set; }
-    /// <summary>What is sent when it fires.</summary>
+    /// <summary>What is sent when it fires</summary>
     public List<NotificationTarget> Targets { get; private set; } = [];
 
     private NotificationRule()
@@ -24,10 +24,10 @@ public sealed class NotificationRule : AggregateRoot<Guid>, IAuditable
 
     #region Definition
 
-    // Which event is watched and what it sends.
+    // Which event is watched and what it sends
 
     /// <summary>
-    /// Creates an enabled rule.
+    /// Creates an enabled rule
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -55,7 +55,7 @@ public sealed class NotificationRule : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the whole definition.
+    /// Replaces the whole definition
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="description">Description</param>
@@ -83,10 +83,10 @@ public sealed class NotificationRule : AggregateRoot<Guid>, IAuditable
 
     #region Availability
 
-    // Switching the rule on and off.
+    // Switching the rule on and off
 
     /// <summary>
-    /// Lets the rule fire.
+    /// Lets the rule fire
     /// </summary>
     public void Enable()
     {
@@ -94,7 +94,7 @@ public sealed class NotificationRule : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Keeps the rule from firing.
+    /// Keeps the rule from firing
     /// </summary>
     public void Disable()
     {

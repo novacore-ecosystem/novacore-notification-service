@@ -24,8 +24,6 @@ public sealed class NotificationTemplateConfig : IEntityTypeConfiguration<Notifi
 
         builder
             .Property(x => x.Channel)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

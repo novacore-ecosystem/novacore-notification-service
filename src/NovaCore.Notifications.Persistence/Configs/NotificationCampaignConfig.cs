@@ -23,8 +23,6 @@ public sealed class NotificationCampaignConfig : IEntityTypeConfiguration<Notifi
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder.ComplexProperty(x => x.Schedule, schedule => schedule.ToJson());

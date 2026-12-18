@@ -29,8 +29,6 @@ public sealed class NotificationGroupConfig : IEntityTypeConfiguration<Notificat
 
         builder
             .Property(x => x.AudienceType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder.ConfigureCommonFields();

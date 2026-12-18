@@ -59,10 +59,8 @@ namespace NovaCore.Notifications.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("next_execution_at");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
                         .HasColumnName("status");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -129,10 +127,8 @@ namespace NovaCore.Notifications.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("app_id");
 
-                    b.Property<string>("ChannelType")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<int>("ChannelType")
+                        .HasColumnType("integer")
                         .HasColumnName("channel_type");
 
                     b.Property<DateTime>("CreatedAt")
@@ -186,10 +182,8 @@ namespace NovaCore.Notifications.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
-                    b.Property<string>("AudienceType")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<int>("AudienceType")
+                        .HasColumnType("integer")
                         .HasColumnName("audience_type");
 
                     b.Property<DateTime>("CreatedAt")
@@ -382,10 +376,8 @@ namespace NovaCore.Notifications.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("app_id");
 
-                    b.Property<string>("Channel")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<int>("Channel")
+                        .HasColumnType("integer")
                         .HasColumnName("channel");
 
                     b.Property<string>("Code")
@@ -489,20 +481,16 @@ namespace NovaCore.Notifications.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("metadata");
 
-                    b.Property<string>("Priority")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer")
                         .HasColumnName("priority");
 
                     b.Property<DateTime?>("ReadAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("read_at");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
                         .HasColumnName("status");
 
                     b.Property<string>("Title")

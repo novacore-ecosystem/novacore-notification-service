@@ -8,7 +8,7 @@ public sealed class EnableGroupEndpoint : ICarterModule
         "# Enable Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can enable group.",
+        "As a marketer, I enable an audience group.",
         "",
         "## Notes",
         "- Requires permission `notification-group:manage`.",

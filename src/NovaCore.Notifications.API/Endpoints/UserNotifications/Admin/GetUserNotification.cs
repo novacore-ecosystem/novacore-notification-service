@@ -9,7 +9,7 @@ public sealed class GetUserNotificationEndpoint : ICarterModule
         "# Get User Notification API",
         "",
         "## User story",
-        "As a user with the right permission, I can get user notification.",
+        "As an administrator, I read one user notification.",
         "",
         "## Notes",
         "- Requires permission `user-notification:view`.",

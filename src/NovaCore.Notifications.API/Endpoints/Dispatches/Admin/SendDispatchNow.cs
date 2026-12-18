@@ -9,11 +9,12 @@ public sealed class SendDispatchNowEndpoint : ICarterModule
         "# Send Dispatch Now API",
         "",
         "## User story",
-        "As a user with the right permission, I can send dispatch now.",
+        "As an operator, I send a waiting dispatch immediately instead of waiting for its time.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:manage`.",
         "- Route values: `id`.",
+        "- A dispatch whose status does not allow sending returns 409.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

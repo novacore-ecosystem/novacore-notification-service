@@ -9,10 +9,11 @@ public sealed class ListRecipientsEndpoint : ICarterModule
         "# List Recipients API",
         "",
         "## User story",
-        "As a user with the right permission, I can list recipients.",
+        "As a marketer, I look up users to pick as recipients.",
         "",
         "## Notes",
         "- Requires permission `notification-group:view`.",
+        "- Filter with `search` and `role`. `page` starts at 1.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,7 +8,7 @@ public sealed class EnableChannelEndpoint : ICarterModule
         "# Enable Channel API",
         "",
         "## User story",
-        "As a user with the right permission, I can enable channel.",
+        "As an administrator, I resume sending through a channel.",
         "",
         "## Notes",
         "- Requires permission `notification-channel:manage`.",

@@ -11,7 +11,7 @@ public sealed class ResumeDispatchesEndpoint : ICarterModule
         "# Resume Dispatches API",
         "",
         "## User story",
-        "As a user with the right permission, I can resume dispatches.",
+        "As an operator, I resume paused dispatches that match a filter.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:manage`.",

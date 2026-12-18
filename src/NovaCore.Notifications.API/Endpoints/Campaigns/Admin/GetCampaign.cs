@@ -9,7 +9,7 @@ public sealed class GetCampaignEndpoint : ICarterModule
         "# Get Campaign API",
         "",
         "## User story",
-        "As a user with the right permission, I can get campaign.",
+        "As a marketer, I read one campaign with its targets and status.",
         "",
         "## Notes",
         "- Requires permission `notification-campaign:view`.",

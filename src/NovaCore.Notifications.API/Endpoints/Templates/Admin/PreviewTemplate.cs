@@ -13,11 +13,12 @@ public sealed class PreviewTemplateEndpoint : ICarterModule
         "# Preview Template API",
         "",
         "## User story",
-        "As a user with the right permission, I can preview template.",
+        "As a marketer, I see how a template renders with sample values.",
         "",
         "## Notes",
         "- Requires permission `notification-template:view`.",
         "- Route values: `id`.",
+        "- `language` picks the translation; `variables` fills the placeholders. Nothing is sent.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

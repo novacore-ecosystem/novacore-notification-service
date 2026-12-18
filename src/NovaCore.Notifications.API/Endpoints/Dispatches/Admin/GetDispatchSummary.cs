@@ -10,7 +10,7 @@ public sealed class GetDispatchSummaryEndpoint : ICarterModule
         "# Get Dispatch Summary API",
         "",
         "## User story",
-        "As a user with the right permission, I can get dispatch summary.",
+        "As an operator, I see dispatch counts by status.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:view`.",

@@ -8,7 +8,7 @@ public sealed class DeleteTemplateEndpoint : ICarterModule
         "# Delete Template API",
         "",
         "## User story",
-        "As a user with the right permission, I can delete template.",
+        "As a marketer, I delete a template.",
         "",
         "## Notes",
         "- Requires permission `notification-template:manage`.",

@@ -8,7 +8,7 @@ public sealed class PauseCampaignEndpoint : ICarterModule
         "# Pause Campaign API",
         "",
         "## User story",
-        "As a user with the right permission, I can pause campaign.",
+        "As a marketer, I pause a running campaign.",
         "",
         "## Notes",
         "- Requires permission `notification-campaign:manage`.",

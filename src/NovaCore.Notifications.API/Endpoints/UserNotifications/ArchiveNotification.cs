@@ -8,7 +8,7 @@ public sealed class ArchiveNotificationEndpoint : ICarterModule
         "# Archive Notification API",
         "",
         "## User story",
-        "As a user with the right permission, I can archive notification.",
+        "As a user, I archive one of my notifications.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

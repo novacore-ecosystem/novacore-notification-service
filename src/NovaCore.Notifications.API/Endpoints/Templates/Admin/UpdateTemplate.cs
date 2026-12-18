@@ -13,11 +13,12 @@ public sealed class UpdateTemplateEndpoint : ICarterModule
         "# Update Template API",
         "",
         "## User story",
-        "As a user with the right permission, I can update template.",
+        "As a marketer, I change a template's name and translations.",
         "",
         "## Notes",
         "- Requires permission `notification-template:manage`.",
         "- Route values: `id`.",
+        "- The code and channel cannot change. `translations` needs at least one language.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

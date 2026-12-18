@@ -9,10 +9,11 @@ public sealed class ListRuleEventsEndpoint : ICarterModule
         "# List Rule Events API",
         "",
         "## User story",
-        "As a user with the right permission, I can list rule events.",
+        "As an administrator, I list the events a rule can react to.",
         "",
         "## Notes",
         "- Requires permission `notification-rule:view`.",
+        "- Use these values for `eventType`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

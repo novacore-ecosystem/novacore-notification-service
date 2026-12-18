@@ -9,7 +9,7 @@ public sealed class ListRulesEndpoint : ICarterModule
         "# List Rules API",
         "",
         "## User story",
-        "As a user with the right permission, I can list rules.",
+        "As an administrator, I list the rules.",
         "",
         "## Notes",
         "- Requires permission `notification-rule:view`.",

@@ -9,10 +9,11 @@ public sealed class ListMyNotificationsEndpoint : ICarterModule
         "# List My Notifications API",
         "",
         "## User story",
-        "As a user with the right permission, I can list my notifications.",
+        "As a user, I read my notifications, newest first.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",
+        "- Paged with an opaque `cursor`: send the cursor from the previous response to get the next page.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

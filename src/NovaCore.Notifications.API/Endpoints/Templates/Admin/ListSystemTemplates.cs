@@ -9,7 +9,7 @@ public sealed class ListSystemTemplatesEndpoint : ICarterModule
         "# List System Templates API",
         "",
         "## User story",
-        "As a user with the right permission, I can list system templates.",
+        "As a marketer, I list the built-in templates the service provides.",
         "",
         "## Notes",
         "- Requires permission `notification-template:view`.",

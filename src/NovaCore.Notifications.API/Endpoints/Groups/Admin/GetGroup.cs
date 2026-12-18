@@ -9,7 +9,7 @@ public sealed class GetGroupEndpoint : ICarterModule
         "# Get Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can get group.",
+        "As a marketer, I read one audience group.",
         "",
         "## Notes",
         "- Requires permission `notification-group:view`.",

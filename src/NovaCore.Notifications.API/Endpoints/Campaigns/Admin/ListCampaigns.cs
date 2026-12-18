@@ -9,7 +9,7 @@ public sealed class ListCampaignsEndpoint : ICarterModule
         "# List Campaigns API",
         "",
         "## User story",
-        "As a user with the right permission, I can list campaigns.",
+        "As a marketer, I list the campaigns.",
         "",
         "## Notes",
         "- Requires permission `notification-campaign:view`.",

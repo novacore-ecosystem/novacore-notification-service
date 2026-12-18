@@ -8,7 +8,7 @@ public sealed class DisableRuleEndpoint : ICarterModule
         "# Disable Rule API",
         "",
         "## User story",
-        "As a user with the right permission, I can disable rule.",
+        "As an administrator, I turn a rule off.",
         "",
         "## Notes",
         "- Requires permission `notification-rule:manage`.",

@@ -8,7 +8,7 @@ public sealed class ActivateCampaignEndpoint : ICarterModule
         "# Activate Campaign API",
         "",
         "## User story",
-        "As a user with the right permission, I can activate campaign.",
+        "As a marketer, I start a campaign so it sends to its group on schedule.",
         "",
         "## Notes",
         "- Requires permission `notification-campaign:manage`.",

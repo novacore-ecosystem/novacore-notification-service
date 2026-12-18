@@ -8,7 +8,7 @@ public sealed class CountMyUnreadEndpoint : ICarterModule
         "# Count My Unread API",
         "",
         "## User story",
-        "As a user with the right permission, I can count my unread.",
+        "As a user, I see how many unread notifications I have.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

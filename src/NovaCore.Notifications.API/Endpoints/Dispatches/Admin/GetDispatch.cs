@@ -9,7 +9,7 @@ public sealed class GetDispatchEndpoint : ICarterModule
         "# Get Dispatch API",
         "",
         "## User story",
-        "As a user with the right permission, I can get dispatch.",
+        "As an operator, I read one dispatch with its attempts and result.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:view`.",

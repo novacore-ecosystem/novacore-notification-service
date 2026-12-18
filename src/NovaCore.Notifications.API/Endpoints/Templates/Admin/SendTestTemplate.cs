@@ -13,11 +13,12 @@ public sealed class SendTestTemplateEndpoint : ICarterModule
         "# Send Test Template API",
         "",
         "## User story",
-        "As a user with the right permission, I can send test template.",
+        "As a marketer, I send a template to one recipient to check it.",
         "",
         "## Notes",
         "- Requires permission `notification-template:manage`.",
         "- Route values: `id`.",
+        "- `recipient` is an address valid for the template's channel. `language` and `variables` work as in preview.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

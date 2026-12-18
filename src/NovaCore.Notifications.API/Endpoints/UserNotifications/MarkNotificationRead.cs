@@ -8,7 +8,7 @@ public sealed class MarkNotificationReadEndpoint : ICarterModule
         "# Mark Notification Read API",
         "",
         "## User story",
-        "As a user with the right permission, I can mark notification read.",
+        "As a user, I mark one notification as read.",
         "",
         "## Notes",
         "- Requires an authenticated caller.",

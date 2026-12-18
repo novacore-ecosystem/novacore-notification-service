@@ -16,7 +16,7 @@ public sealed class UpdateGroupEndpoint : ICarterModule
         "# Update Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can update group.",
+        "As a marketer, I change an audience group.",
         "",
         "## Notes",
         "- Requires permission `notification-group:manage`.",

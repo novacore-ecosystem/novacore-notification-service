@@ -8,7 +8,7 @@ public sealed class EnableTemplateEndpoint : ICarterModule
         "# Enable Template API",
         "",
         "## User story",
-        "As a user with the right permission, I can enable template.",
+        "As a marketer, I enable a template.",
         "",
         "## Notes",
         "- Requires permission `notification-template:manage`.",

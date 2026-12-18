@@ -13,10 +13,11 @@ public sealed class PauseDispatchesEndpoint : ICarterModule
         "# Pause Dispatches API",
         "",
         "## User story",
-        "As a user with the right permission, I can pause dispatches.",
+        "As an operator, I pause dispatches that match a filter, with a reason.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:manage`.",
+        "- `reason` is required. `filter` narrows which dispatches are paused.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

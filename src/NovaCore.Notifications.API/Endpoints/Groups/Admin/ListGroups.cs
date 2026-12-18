@@ -9,7 +9,7 @@ public sealed class ListGroupsEndpoint : ICarterModule
         "# List Groups API",
         "",
         "## User story",
-        "As a user with the right permission, I can list groups.",
+        "As a marketer, I list the audience groups.",
         "",
         "## Notes",
         "- Requires permission `notification-group:view`.",

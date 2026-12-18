@@ -8,7 +8,7 @@ public sealed class DisableChannelEndpoint : ICarterModule
         "# Disable Channel API",
         "",
         "## User story",
-        "As a user with the right permission, I can disable channel.",
+        "As an administrator, I stop sending through a channel.",
         "",
         "## Notes",
         "- Requires permission `notification-channel:manage`.",

@@ -9,7 +9,7 @@ public sealed class GetTemplateEndpoint : ICarterModule
         "# Get Template API",
         "",
         "## User story",
-        "As a user with the right permission, I can get template.",
+        "As a marketer, I read one template with its translations.",
         "",
         "## Notes",
         "- Requires permission `notification-template:view`.",

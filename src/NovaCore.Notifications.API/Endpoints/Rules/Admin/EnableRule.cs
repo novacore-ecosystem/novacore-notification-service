@@ -8,7 +8,7 @@ public sealed class EnableRuleEndpoint : ICarterModule
         "# Enable Rule API",
         "",
         "## User story",
-        "As a user with the right permission, I can enable rule.",
+        "As an administrator, I turn a rule on.",
         "",
         "## Notes",
         "- Requires permission `notification-rule:manage`.",

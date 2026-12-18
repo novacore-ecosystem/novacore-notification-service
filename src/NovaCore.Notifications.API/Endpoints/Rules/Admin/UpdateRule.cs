@@ -15,11 +15,12 @@ public sealed class UpdateRuleEndpoint : ICarterModule
         "# Update Rule API",
         "",
         "## User story",
-        "As a user with the right permission, I can update rule.",
+        "As an administrator, I change a rule's name, event or targets.",
         "",
         "## Notes",
         "- Requires permission `notification-rule:manage`.",
         "- Route values: `id`.",
+        "- `eventType` must be one of the values from the rule events endpoint.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

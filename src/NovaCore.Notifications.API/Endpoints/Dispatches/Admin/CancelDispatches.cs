@@ -11,10 +11,11 @@ public sealed class CancelDispatchesEndpoint : ICarterModule
         "# Cancel Dispatches API",
         "",
         "## User story",
-        "As a user with the right permission, I can cancel dispatches.",
+        "As an operator, I cancel pending dispatches that match a filter.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:manage`.",
+        "- The filter must narrow something (ids, tenant, app, channel, reference or time range); an empty filter is rejected.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

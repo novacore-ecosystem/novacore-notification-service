@@ -9,7 +9,7 @@ public sealed class ListChannelsEndpoint : ICarterModule
         "# List Channels API",
         "",
         "## User story",
-        "As a user with the right permission, I can list channels.",
+        "As an administrator, I list the delivery channels and whether each is enabled.",
         "",
         "## Notes",
         "- Requires permission `notification-channel:view`.",

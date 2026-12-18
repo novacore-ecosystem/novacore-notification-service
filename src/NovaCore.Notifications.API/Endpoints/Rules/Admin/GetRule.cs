@@ -9,7 +9,7 @@ public sealed class GetRuleEndpoint : ICarterModule
         "# Get Rule API",
         "",
         "## User story",
-        "As a user with the right permission, I can get rule.",
+        "As an administrator, I read one rule.",
         "",
         "## Notes",
         "- Requires permission `notification-rule:view`.",

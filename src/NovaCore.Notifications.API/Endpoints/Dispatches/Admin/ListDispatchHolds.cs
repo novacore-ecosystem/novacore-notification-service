@@ -9,7 +9,7 @@ public sealed class ListDispatchHoldsEndpoint : ICarterModule
         "# List Dispatch Holds API",
         "",
         "## User story",
-        "As a user with the right permission, I can list dispatch holds.",
+        "As an operator, I list the active dispatch holds.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:view`.",

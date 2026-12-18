@@ -8,7 +8,7 @@ public sealed class DisableGroupEndpoint : ICarterModule
         "# Disable Group API",
         "",
         "## User story",
-        "As a user with the right permission, I can disable group.",
+        "As a marketer, I disable an audience group.",
         "",
         "## Notes",
         "- Requires permission `notification-group:manage`.",

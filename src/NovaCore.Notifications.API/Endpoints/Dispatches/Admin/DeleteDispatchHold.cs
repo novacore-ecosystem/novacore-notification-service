@@ -8,7 +8,7 @@ public sealed class DeleteDispatchHoldEndpoint : ICarterModule
         "# Delete Dispatch Hold API",
         "",
         "## User story",
-        "As a user with the right permission, I can delete dispatch hold.",
+        "As an operator, I lift a dispatch hold.",
         "",
         "## Notes",
         "- Requires permission `notification-dispatch:manage`.",

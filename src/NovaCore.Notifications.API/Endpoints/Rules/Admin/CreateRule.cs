@@ -15,10 +15,11 @@ public sealed class CreateRuleEndpoint : ICarterModule
         "# Create Rule API",
         "",
         "## User story",
-        "As a user with the right permission, I can create rule.",
+        "As an administrator, I send notifications automatically when a system event happens.",
         "",
         "## Notes",
         "- Requires permission `notification-rule:manage`.",
+        "- `eventType` must be one of the values from the rule events endpoint. `targets` lists channel and template pairs.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

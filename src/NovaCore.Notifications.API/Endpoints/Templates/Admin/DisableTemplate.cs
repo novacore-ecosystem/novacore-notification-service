@@ -8,7 +8,7 @@ public sealed class DisableTemplateEndpoint : ICarterModule
         "# Disable Template API",
         "",
         "## User story",
-        "As a user with the right permission, I can disable template.",
+        "As a marketer, I disable a template so it is not used.",
         "",
         "## Notes",
         "- Requires permission `notification-template:manage`.",

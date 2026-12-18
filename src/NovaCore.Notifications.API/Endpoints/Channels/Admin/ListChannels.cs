@@ -5,23 +5,31 @@ namespace NovaCore.Notifications.API.Endpoints.Channels.Admin;
 
 public sealed class ListChannelsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Channels API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can list channels.",
+        "",
+        "## Notes",
+        "- Requires permission `notification-channel:view`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/channels",
-                async (
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new ListChannelsQuery();
-                    var response = await sender.Send(query, ct);
-                    return ApiResponse<ChannelDto[]>.Ok(response);
-                })
-            .WithTags("Channels (Admin)")
-            .RequirePermissions(NotificationsPermissions.Channel.View)
-            .WithSummary("Notifications_ListChannels")
-            .WithDisplayName("List Channels API")
-            .Produces<ApiResponse<ChannelDto[]>>();
+        app.MapGet("/admin/channels", async (
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new ListChannelsQuery();
+            var response = await sender.Send(query, ct);
+            return ApiResponse<ChannelDto[]>.Ok(response);
+        })
+        .WithTags("Channels (Admin)")
+        .RequirePermissions(NotificationsPermissions.Channel.View)
+        .WithSummary("Notifications_ListChannels")
+        .WithDisplayName("List Channels API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<ChannelDto[]>>();
     }
 }

@@ -8,30 +8,42 @@ public sealed record SaveChannelRequest(
 
 public sealed class SaveChannelEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Save Channel API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can save channel.",
+        "",
+        "## Notes",
+        "- Requires permission `notification-channel:manage`.",
+        "- Route values: `channelType`.",
+        "",
+        "## Values",
+        "- `channelType`: `InApp` | `Email` | `Telegram` | `Facebook` | `Zalo` | `Push` | `SignalR`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/channels/{channelType}",
-                async (
-                    [FromRoute] ChannelType channelType,
-                    [FromQuery] Guid? appId,
-                    [FromBody] SaveChannelRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SaveChannelCommand(
-                        channelType,
-                        appId,
-                        request.DisplayName,
-                        request.Settings);
-                    await sender.Send(command, ct);
-                    return ApiResponse<ChannelType>.Ok(channelType);
-                })
-            .WithTags("Channels (Admin)")
-            .RequirePermissions(NotificationsPermissions.Channel.Manage)
-            .WithSummary("Notifications_SaveChannel")
-            .WithDisplayName("Save Channel API")
-            .Produces<ApiResponse<ChannelType>>();
+        app.MapPut("/admin/channels/{channelType}", async (
+            [FromRoute] ChannelType channelType,
+            [FromQuery] Guid? appId,
+            [FromBody] SaveChannelRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SaveChannelCommand(
+                channelType,
+                appId,
+                request.DisplayName,
+                request.Settings);
+            await sender.Send(command, ct);
+            return ApiResponse<ChannelType>.Ok(channelType);
+        })
+        .WithTags("Channels (Admin)")
+        .RequirePermissions(NotificationsPermissions.Channel.Manage)
+        .WithSummary("Notifications_SaveChannel")
+        .WithDisplayName("Save Channel API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<ChannelType>>();
     }
 }

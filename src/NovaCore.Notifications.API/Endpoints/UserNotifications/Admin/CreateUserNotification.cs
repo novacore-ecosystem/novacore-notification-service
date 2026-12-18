@@ -13,31 +13,42 @@ public sealed record CreateUserNotificationRequest(
 
 public sealed class CreateUserNotificationEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create User Notification API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create user notification.",
+        "",
+        "## Notes",
+        "- Requires permission `user-notification:manage`.",
+        "",
+        "## Values",
+        "- `priority`: `Low` | `Normal` | `High` | `Urgent`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/user-notifications",
-                async (
-                    [FromBody] CreateUserNotificationRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateUserNotificationCommand(
-                        request.UserId,
-                        request.Category,
-                        request.Type,
-                        request.Title,
-                        request.Body,
-                        request.Priority);
-                    var id = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("UserNotifications (Admin)")
-            .RequirePermissions(
+        app.MapPost("/admin/user-notifications", async (
+            [FromBody] CreateUserNotificationRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateUserNotificationCommand(
+                request.UserId,
+                request.Category,
+                request.Type,
+                request.Title,
+                request.Body,
+                request.Priority);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("UserNotifications (Admin)")
+        .RequirePermissions(
                 NotificationsPermissions.UserNotification.Manage)
-            .WithSummary("Notifications_CreateUserNotification")
-            .WithDisplayName("Create User Notification API")
-            .Produces<ApiResponse<Guid>>();
+        .WithSummary("Notifications_CreateUserNotification")
+        .WithDisplayName("Create User Notification API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

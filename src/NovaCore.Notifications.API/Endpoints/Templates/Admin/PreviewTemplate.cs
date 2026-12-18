@@ -9,28 +9,37 @@ public sealed record PreviewTemplateRequest(
 
 public sealed class PreviewTemplateEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Preview Template API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can preview template.",
+        "",
+        "## Notes",
+        "- Requires permission `notification-template:view`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/templates/{id:guid}/preview",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] PreviewTemplateRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new PreviewTemplateQuery(
-                        id,
-                        request.Language,
-                        request.Variables);
-                    var response = await sender.Send(query, ct);
-                    return ApiResponse<TemplateText>.Ok(response);
-                })
-            .WithTags("Templates (Admin)")
-            .RequirePermissions(NotificationsPermissions.Template.View)
-            .WithSummary("Notifications_PreviewTemplate")
-            .WithDisplayName("Preview Template API")
-            .Produces<ApiResponse<TemplateText>>();
+        app.MapPost("/admin/templates/{id:guid}/preview", async (
+            [FromRoute] Guid id,
+            [FromBody] PreviewTemplateRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new PreviewTemplateQuery(
+                id,
+                request.Language,
+                request.Variables);
+            var response = await sender.Send(query, ct);
+            return ApiResponse<TemplateText>.Ok(response);
+        })
+        .WithTags("Templates (Admin)")
+        .RequirePermissions(NotificationsPermissions.Template.View)
+        .WithSummary("Notifications_PreviewTemplate")
+        .WithDisplayName("Preview Template API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<TemplateText>>();
     }
 }

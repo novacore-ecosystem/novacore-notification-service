@@ -7,25 +7,33 @@ public sealed record CancelDispatchesRequest(DispatchFilter? Filter);
 
 public sealed class CancelDispatchesEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Cancel Dispatches API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can cancel dispatches.",
+        "",
+        "## Notes",
+        "- Requires permission `notification-dispatch:manage`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/dispatches/cancel",
-                async (
-                    [FromBody] CancelDispatchesRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CancelDispatchesCommand(
-                        request.Filter ?? new());
-                    var count = await sender.Send(command, ct);
-                    return ApiResponse<long>.Ok(count);
-                })
-            .WithTags("Dispatches (Admin)")
-            .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
-            .WithSummary("Notifications_CancelDispatches")
-            .WithDisplayName("Cancel Dispatches API")
-            .Produces<ApiResponse<long>>();
+        app.MapPost("/admin/dispatches/cancel", async (
+            [FromBody] CancelDispatchesRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CancelDispatchesCommand(
+                request.Filter ?? new());
+            var count = await sender.Send(command, ct);
+            return ApiResponse<long>.Ok(count);
+        })
+        .WithTags("Dispatches (Admin)")
+        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .WithSummary("Notifications_CancelDispatches")
+        .WithDisplayName("Cancel Dispatches API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<long>>();
     }
 }

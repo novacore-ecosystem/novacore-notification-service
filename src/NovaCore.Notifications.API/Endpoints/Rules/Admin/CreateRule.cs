@@ -11,28 +11,36 @@ public sealed record CreateRuleRequest(
 
 public sealed class CreateRuleEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Rule API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create rule.",
+        "",
+        "## Notes",
+        "- Requires permission `notification-rule:manage`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/rules",
-                async (
-                    [FromBody] CreateRuleRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateRuleCommand(
-                        request.Name,
-                        request.Description,
-                        request.EventType,
-                        request.Targets);
-                    var id = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Rules (Admin)")
-            .RequirePermissions(NotificationsPermissions.Rule.Manage)
-            .WithSummary("Notifications_CreateRule")
-            .WithDisplayName("Create Rule API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPost("/admin/rules", async (
+            [FromBody] CreateRuleRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateRuleCommand(
+                request.Name,
+                request.Description,
+                request.EventType,
+                request.Targets);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Rules (Admin)")
+        .RequirePermissions(NotificationsPermissions.Rule.Manage)
+        .WithSummary("Notifications_CreateRule")
+        .WithDisplayName("Create Rule API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

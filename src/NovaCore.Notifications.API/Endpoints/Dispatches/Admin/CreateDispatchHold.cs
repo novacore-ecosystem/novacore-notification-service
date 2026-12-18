@@ -11,29 +11,40 @@ public sealed record CreateDispatchHoldRequest(
 
 public sealed class CreateDispatchHoldEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Create Dispatch Hold API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can create dispatch hold.",
+        "",
+        "## Notes",
+        "- Requires permission `notification-dispatch:manage`.",
+        "",
+        "## Values",
+        "- `channel`: `InApp` | `Email` | `Telegram` | `Facebook` | `Zalo` | `Push` | `SignalR`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/dispatch-holds",
-                async (
-                    [FromBody] CreateDispatchHoldRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new CreateDispatchHoldCommand(
-                        request.TenantId,
-                        request.AppId,
-                        request.Channel,
-                        request.ReferenceType,
-                        request.Reason);
-                    var id = await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Dispatches (Admin)")
-            .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
-            .WithSummary("Notifications_CreateDispatchHold")
-            .WithDisplayName("Create Dispatch Hold API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPost("/admin/dispatch-holds", async (
+            [FromBody] CreateDispatchHoldRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new CreateDispatchHoldCommand(
+                request.TenantId,
+                request.AppId,
+                request.Channel,
+                request.ReferenceType,
+                request.Reason);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Dispatches (Admin)")
+        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .WithSummary("Notifications_CreateDispatchHold")
+        .WithDisplayName("Create Dispatch Hold API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

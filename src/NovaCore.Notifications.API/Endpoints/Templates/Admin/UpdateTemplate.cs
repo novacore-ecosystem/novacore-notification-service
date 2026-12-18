@@ -9,28 +9,37 @@ public sealed record UpdateTemplateRequest(
 
 public sealed class UpdateTemplateEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Template API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can update template.",
+        "",
+        "## Notes",
+        "- Requires permission `notification-template:manage`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/templates/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromBody] UpdateTemplateRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new UpdateTemplateCommand(
-                        id,
-                        request.Name,
-                        request.Translations);
-                    await sender.Send(command, ct);
-                    return ApiResponse<Guid>.Ok(id);
-                })
-            .WithTags("Templates (Admin)")
-            .RequirePermissions(NotificationsPermissions.Template.Manage)
-            .WithSummary("Notifications_UpdateTemplate")
-            .WithDisplayName("Update Template API")
-            .Produces<ApiResponse<Guid>>();
+        app.MapPut("/admin/templates/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromBody] UpdateTemplateRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new UpdateTemplateCommand(
+                id,
+                request.Name,
+                request.Translations);
+            await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Templates (Admin)")
+        .RequirePermissions(NotificationsPermissions.Template.Manage)
+        .WithSummary("Notifications_UpdateTemplate")
+        .WithDisplayName("Update Template API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<Guid>>();
     }
 }

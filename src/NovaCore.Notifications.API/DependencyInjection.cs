@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 using NovaCore.Notifications.Infrastructure;
 using System.Text;
 
@@ -54,6 +56,8 @@ public static class DependencyInjection
             .AddSwaggerDocumentation(SwaggerOptions)
             .AddHttpAuditMetadataProvider(ServiceNames.Self)
             .AddCors(configuration)
+            .ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(
+                new JsonStringEnumConverter(allowIntegerValues: false)))
             .AddCarter(
                 new DependencyContextAssemblyCatalog(
                     typeof(DependencyInjection).Assembly))

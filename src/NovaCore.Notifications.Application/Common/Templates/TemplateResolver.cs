@@ -1,12 +1,12 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
-using NovaCore.Notifications.Domain.Templates.Definitions;
+using NovaCore.Notifications.Domain.Templates.Constants;
+using NovaCore.Notifications.Domain.Templates.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 
 /// <summary>
-/// Picks between a tenant's template and the built-in text.
+/// Picks between a tenant's template and the built-in text
 /// </summary>
 /// <remarks>
 /// A system message never depends on stored data: whatever is wrong with it, the built-in text is sent.
@@ -15,7 +15,7 @@ public sealed class TemplateResolver(
     INotificationTemplateReadService templateReadService,
     IAppLogger<TemplateResolver> logger) : ITemplateResolver
 {
-    /// <summary>Language used when the wanted one has no text.</summary>
+    /// <summary>Language used when the wanted one has no text</summary>
     public const string FallbackLanguage = "en";
 
     public async Task<TemplateText?> RenderAsync(
@@ -53,11 +53,16 @@ public sealed class TemplateResolver(
             var translation = await FindStoredAsync(query, ct);
             if (translation is null || definition.CanSend(translation)) return translation;
 
-            logger.Warning("Stored template {Code} is incomplete, the built-in text is sent", definition.Code);
+            logger.Warning(
+                "Stored template {Code} is incomplete, the built-in text is sent",
+                definition.Code);
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
-            logger.Error(error, "Stored template {Code} could not be read, the built-in text is sent", definition.Code);
+            logger.Error(
+                error,
+                "Stored template {Code} could not be read, the built-in text is sent",
+                definition.Code);
         }
 
         return null;

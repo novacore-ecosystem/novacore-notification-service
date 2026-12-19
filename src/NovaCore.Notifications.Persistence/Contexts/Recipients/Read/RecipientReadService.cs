@@ -1,7 +1,6 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Recipients;
 using NovaCore.Notifications.Application.Features.Recipients.DTOs;
 using NovaCore.Notifications.Domain.Groups.Enums;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Recipients.Read;
 
@@ -63,7 +62,7 @@ public sealed class RecipientReadService(NotificationDbContext context)
     }
 
     /// <summary>
-    /// Narrows recipients to a search text and a role; a blank one is ignored.
+    /// Narrows recipients to a search text and a role; a blank one is ignored
     /// </summary>
     /// <param name="query">Recipients</param>
     /// <param name="search">Part of the email or the name</param>
@@ -77,7 +76,9 @@ public sealed class RecipientReadService(NotificationDbContext context)
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim().ToLower();
-            query = query.Where(x => x.Email.ToLower().Contains(term) || x.DisplayName.ToLower().Contains(term));
+            query = query.Where(x => x.Email
+                .ToLower()
+                .Contains(term) || x.DisplayName.ToLower().Contains(term));
         }
 
         if (!string.IsNullOrWhiteSpace(role))
@@ -87,7 +88,7 @@ public sealed class RecipientReadService(NotificationDbContext context)
     }
 
     /// <summary>
-    /// Narrows recipients to the audience of a group.
+    /// Narrows recipients to the audience of a group
     /// </summary>
     /// <param name="query">Recipients</param>
     /// <param name="group">Group</param>

@@ -6,7 +6,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 public interface INotificationTemplateReadService
 {
     /// <summary>
-    /// Finds the enabled template of a code, preferring the app's own.
+    /// Finds the enabled template of a code, preferring the app's own
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="channel">Channel</param>
@@ -19,7 +19,7 @@ public interface INotificationTemplateReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Finds a template.
+    /// Finds a template
     /// </summary>
     /// <param name="id">Template id</param>
     /// <returns>The template, or null when absent</returns>
@@ -28,7 +28,7 @@ public interface INotificationTemplateReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Whether a template of the code, channel and app exists.
+    /// Whether a template of the code, channel and app exists
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="channel">Channel</param>
@@ -41,7 +41,7 @@ public interface INotificationTemplateReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists templates by code.
+    /// Lists templates by code
     /// </summary>
     /// <param name="channel">Channel filter</param>
     /// <param name="page">Page</param>

@@ -3,7 +3,7 @@ namespace NovaCore.Notifications.Application.Common.Templates;
 public interface ITemplateResolver
 {
     /// <summary>
-    /// Renders the text of a code: the stored template, else the built-in one.
+    /// Renders the text of a code: the stored template, else the built-in one
     /// </summary>
     /// <param name="query">Which template</param>
     /// <param name="variables">Values by name</param>

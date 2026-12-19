@@ -4,18 +4,18 @@ namespace NovaCore.Notifications.Domain.Channels;
 
 public sealed class NotificationChannel : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest display name.</summary>
+    /// <summary>Longest display name</summary>
     public const int MaxDisplayNameLength = 100;
 
-    /// <summary>Channel these settings belong to.</summary>
+    /// <summary>Channel these settings belong to</summary>
     public ChannelType ChannelType { get; private set; }
-    /// <summary>App it applies to, or null for the default of the tenant.</summary>
+    /// <summary>App it applies to, or null for the default of the tenant</summary>
     public Guid? AppId { get; private set; }
-    /// <summary>Name shown to operators.</summary>
+    /// <summary>Name shown to operators</summary>
     public string DisplayName { get; private set; } = string.Empty;
-    /// <summary>Whether messages may be sent through the channel.</summary>
+    /// <summary>Whether messages may be sent through the channel</summary>
     public bool IsEnabled { get; private set; }
-    /// <summary>Provider settings by key.</summary>
+    /// <summary>Provider settings by key</summary>
     [AuditIgnore]
     public Dictionary<string, string> Settings { get; private set; } = [];
 
@@ -25,10 +25,10 @@ public sealed class NotificationChannel : AggregateRoot<Guid>, IAuditable
 
     #region Settings
 
-    // Which channel is configured and with what.
+    // Which channel is configured and with what
 
     /// <summary>
-    /// Creates an enabled channel.
+    /// Creates an enabled channel
     /// </summary>
     /// <param name="channelType">Channel</param>
     /// <param name="appId">App, or null for the default</param>
@@ -57,7 +57,7 @@ public sealed class NotificationChannel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the name and settings.
+    /// Replaces the name and settings
     /// </summary>
     /// <param name="displayName">Display name</param>
     /// <param name="settings">Provider settings</param>
@@ -76,10 +76,10 @@ public sealed class NotificationChannel : AggregateRoot<Guid>, IAuditable
 
     #region Availability
 
-    // Switching the channel on and off.
+    // Switching the channel on and off
 
     /// <summary>
-    /// Allows sending.
+    /// Allows sending
     /// </summary>
     public void Enable()
     {
@@ -87,7 +87,7 @@ public sealed class NotificationChannel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops sending.
+    /// Stops sending
     /// </summary>
     public void Disable()
     {

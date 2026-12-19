@@ -16,7 +16,7 @@ public sealed record UserNotificationDto(
     DateTime? ReadAt)
 {
     /// <summary>
-    /// Maps an entry.
+    /// Maps an entry
     /// </summary>
     /// <param name="notification">Entry</param>
     /// <returns>The DTO</returns>

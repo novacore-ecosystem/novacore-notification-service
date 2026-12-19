@@ -9,7 +9,7 @@ public sealed record DispatchDetailDto(
     DateTime? ExpiresAt)
 {
     /// <summary>
-    /// Maps an entry, never exposing a sensitive body.
+    /// Maps an entry, never exposing a sensitive body
     /// </summary>
     /// <param name="dispatch">Entry</param>
     /// <returns>The DTO</returns>

@@ -1,8 +1,6 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
 using NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 using NovaCore.Notifications.Application.Features.Templates.Commands.DeleteTemplate;
-using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
 namespace NovaCore.Notifications.UnitTests.Application.Features;
 
@@ -20,11 +18,16 @@ public sealed class DeleteTemplateHandlerTests
             definition.Code,
             null,
             definition.Translations());
-        _templates.FindAsync(template.Id, Arg.Any<CancellationToken>()).Returns(template);
+        _templates
+            .FindAsync(template.Id, Arg.Any<CancellationToken>())
+            .Returns(template);
 
-        await Should.ThrowAsync<InvalidStateException>(() => Sut().Handle(new DeleteTemplateCommand(template.Id)));
+        await Should.ThrowAsync<InvalidStateException>(() => Sut()
+            .Handle(new DeleteTemplateCommand(template.Id)));
 
-        await _templateWrites.DidNotReceiveWithAnyArgs().DeleteAsync(default, default);
+        await _templateWrites
+            .DidNotReceiveWithAnyArgs()
+            .DeleteAsync(default, default);
     }
 
     private DeleteTemplateHandler Sut()

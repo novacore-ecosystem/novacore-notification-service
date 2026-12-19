@@ -1,13 +1,11 @@
 using Microsoft.Extensions.Hosting;
 
-using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Common.Delivery;
-using NovaCore.Notifications.Domain.Dispatches;
 
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 
 /// <summary>
-/// Picks up failed and abandoned dispatches and tries them again.
+/// Picks up failed and abandoned dispatches and tries them again
 /// </summary>
 public sealed class DispatchRetryWorker(
     IDispatchStore dispatchStore,
@@ -16,7 +14,7 @@ public sealed class DispatchRetryWorker(
     IAppLogger<DispatchRetryWorker> logger) : BackgroundService
 {
     /// <summary>
-    /// Polls until the service stops.
+    /// Polls until the service stops
     /// </summary>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -36,7 +34,7 @@ public sealed class DispatchRetryWorker(
     }
 
     /// <summary>
-    /// Claims one batch and processes it.
+    /// Claims one batch and processes it
     /// </summary>
     public async Task RunOnceAsync(CancellationToken ct = default)
     {

@@ -4,12 +4,12 @@ using NovaCore.Notifications.Application.Common.Notifications;
 using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Domain.UserNotifications;
-using NovaCore.Notifications.Domain.UserNotifications.Definitions;
+using NovaCore.Notifications.Domain.UserNotifications.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Common.Targets;
 
 /// <summary>
-/// Turns the targets of rules and campaigns into center entries and dispatches.
+/// Turns the targets of rules and campaigns into center entries and dispatches
 /// </summary>
 public sealed class TargetDelivery(
     INotificationTemplateReadService templateReadService,
@@ -27,10 +27,14 @@ public sealed class TargetDelivery(
 
         foreach (var target in targets)
         {
-            var template = await templateReadService.FindAsync(target.TemplateId, ct);
+            var template = await templateReadService.FindAsync(
+                target.TemplateId,
+                ct);
             if (template is not { IsEnabled: true })
             {
-                logger.Warning("Template {TemplateId} is missing or disabled, target skipped", target.TemplateId);
+                logger.Warning(
+                    "Template {TemplateId} is missing or disabled, target skipped",
+                    target.TemplateId);
                 continue;
             }
 
@@ -43,7 +47,7 @@ public sealed class TargetDelivery(
     }
 
     /// <summary>
-    /// Renders one template and hands it to its channel.
+    /// Renders one template and hands it to its channel
     /// </summary>
     /// <param name="delivery">Delivery</param>
     /// <param name="target">Target</param>
@@ -54,7 +58,9 @@ public sealed class TargetDelivery(
         NotificationTemplate template,
         CancellationToken ct)
     {
-        var translation = template.Translate(delivery.Language, TemplateResolver.FallbackLanguage);
+        var translation = template.Translate(
+            delivery.Language,
+            TemplateResolver.FallbackLanguage);
         var source = new TemplateText(translation.Subject, translation.Body);
         var text = TemplateRenderer.Render(
             source,
@@ -84,7 +90,9 @@ public sealed class TargetDelivery(
         var recipient = AddressFor(target.Channel, delivery);
         if (string.IsNullOrWhiteSpace(recipient))
         {
-            logger.Warning("No address for {Channel}, target skipped", target.Channel);
+            logger.Warning(
+                "No address for {Channel}, target skipped",
+                target.Channel);
             return;
         }
 
@@ -104,7 +112,7 @@ public sealed class TargetDelivery(
     }
 
     /// <summary>
-    /// Picks the address a channel uses.
+    /// Picks the address a channel uses
     /// </summary>
     /// <param name="channel">Channel</param>
     /// <param name="delivery">Delivery</param>

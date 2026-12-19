@@ -2,16 +2,16 @@ namespace NovaCore.Notifications.Domain.Recipients;
 
 public sealed class Recipient : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest email address.</summary>
+    /// <summary>Longest email address</summary>
     public const int MaxEmailLength = 320;
 
-    /// <summary>Email address.</summary>
+    /// <summary>Email address</summary>
     public string Email { get; private set; } = string.Empty;
-    /// <summary>Name used in messages.</summary>
+    /// <summary>Name used in messages</summary>
     public string DisplayName { get; private set; } = string.Empty;
-    /// <summary>Preferred language.</summary>
+    /// <summary>Preferred language</summary>
     public string? Language { get; private set; }
-    /// <summary>Roles the user holds.</summary>
+    /// <summary>Roles the user holds</summary>
     public List<string> Roles { get; private set; } = [];
 
     private Recipient()
@@ -20,10 +20,10 @@ public sealed class Recipient : AggregateRoot<Guid>, IAuditable
 
     #region Profile
 
-    // How to reach and address a user.
+    // How to reach and address a user
 
     /// <summary>
-    /// Creates the contact entry of a user.
+    /// Creates the contact entry of a user
     /// </summary>
     /// <param name="userId">User id</param>
     /// <param name="email">Email</param>
@@ -39,7 +39,10 @@ public sealed class Recipient : AggregateRoot<Guid>, IAuditable
         if (userId == Guid.Empty)
             throw ExceptionFactory.RequiredField("A recipient needs a user id.");
 
-        var recipient = new Recipient { Id = userId };
+        var recipient = new Recipient
+        {
+            Id = userId,
+        };
         recipient.Update(
             email,
             displayName,
@@ -49,7 +52,7 @@ public sealed class Recipient : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Replaces the contact data; a missing name or roles keep the current ones.
+    /// Replaces the contact data; a missing name or roles keep the current ones
     /// </summary>
     /// <param name="email">Email</param>
     /// <param name="displayName">Display name</param>

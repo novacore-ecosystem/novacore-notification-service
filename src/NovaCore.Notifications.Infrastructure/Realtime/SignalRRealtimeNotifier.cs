@@ -6,7 +6,7 @@ using NovaCore.Notifications.Application.Abstractions.Realtime;
 namespace NovaCore.Notifications.Infrastructure.Realtime;
 
 /// <summary>
-/// Pushes to the groups of the hub.
+/// Pushes to the groups of the hub
 /// </summary>
 /// <remarks>
 /// Reaches only connections of this instance until a backplane is added.
@@ -55,7 +55,7 @@ public sealed class SignalRRealtimeNotifier(
     }
 
     /// <summary>
-    /// Calls a client method on one group.
+    /// Calls a client method on one group
     /// </summary>
     /// <param name="group">Group</param>
     /// <param name="eventName">Client method</param>

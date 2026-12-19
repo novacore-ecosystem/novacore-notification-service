@@ -25,14 +25,23 @@ public sealed class ApplyRulesHandlerTests
             null,
             "OrderCreated",
             [target]);
-        _rules.FindByEventAsync("OrderCreated", Arg.Any<CancellationToken>()).Returns([rule]);
+        _rules
+            .FindByEventAsync("OrderCreated", Arg.Any<CancellationToken>())
+            .Returns([rule]);
         var handler = new ApplyRulesHandler(
             _rules,
             Substitute.For<IRecipientReadService>(),
             _delivery);
-        var variables = new Dictionary<string, string> { ["customerId"] = userId.ToString() };
+        var variables = new Dictionary<string, string>
+        {
+            ["customerId"] = userId.ToString(),
+        };
 
-        await handler.Handle(new ApplyRulesCommand("OrderCreated", variables, "e1"));
+        await handler.Handle(
+            new ApplyRulesCommand(
+                "OrderCreated",
+                variables,
+                "e1"));
 
         await _delivery.Received(1).DeliverAsync(
             Arg.Is<TargetedDelivery>(x => x!.UserId == userId && x.DedupPrefix == $"rule:{rule.Id}:e1"),

@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Campaigns;
 public interface INotificationCampaignWriteService
 {
     /// <summary>
-    /// Saves a new campaign.
+    /// Saves a new campaign
     /// </summary>
     /// <param name="campaign">Campaign</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface INotificationCampaignWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the definition.
+    /// Replaces the definition
     /// </summary>
     /// <param name="id">Campaign id</param>
     /// <param name="change">New definition</param>
@@ -23,7 +23,7 @@ public interface INotificationCampaignWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Starts or resumes a campaign.
+    /// Starts or resumes a campaign
     /// </summary>
     /// <param name="id">Campaign id</param>
     Task ActivateAsync(
@@ -31,7 +31,7 @@ public interface INotificationCampaignWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Pauses a campaign.
+    /// Pauses a campaign
     /// </summary>
     /// <param name="id">Campaign id</param>
     Task PauseAsync(
@@ -39,7 +39,7 @@ public interface INotificationCampaignWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Retires a campaign.
+    /// Retires a campaign
     /// </summary>
     /// <param name="id">Campaign id</param>
     Task DisableAsync(
@@ -47,7 +47,7 @@ public interface INotificationCampaignWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Records a run and the next one.
+    /// Records a run and the next one
     /// </summary>
     /// <param name="id">Campaign id</param>
     /// <param name="executedAt">Moment of the run</param>

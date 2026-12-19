@@ -16,7 +16,7 @@ public sealed record CampaignDto(
     DateTime? NextExecutionAt)
 {
     /// <summary>
-    /// Maps a campaign.
+    /// Maps a campaign
     /// </summary>
     /// <param name="campaign">Campaign</param>
     /// <returns>The DTO</returns>

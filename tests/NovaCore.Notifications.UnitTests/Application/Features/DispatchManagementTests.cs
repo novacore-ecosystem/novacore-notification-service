@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Options;
 using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Abstractions.Tenancy;
@@ -7,8 +6,6 @@ using NovaCore.Notifications.Application.Features.Dispatches.Commands.CancelDisp
 using NovaCore.Notifications.Application.Features.Dispatches.Commands.PauseDispatches;
 using NovaCore.Notifications.Application.Features.Dispatches.Commands.SendDispatchNow;
 using NovaCore.Notifications.Application.Features.Dispatches.DTOs;
-using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Domain.Dispatches.Definitions;
 
 namespace NovaCore.Notifications.UnitTests.Application.Features;
 
@@ -23,7 +20,10 @@ public sealed class DispatchManagementTests
     {
         var tenantId = Guid.CreateVersion7();
         _tenant.TenantId.Returns(tenantId);
-        var filter = new DispatchFilter { TenantId = Guid.CreateVersion7() };
+        var filter = new DispatchFilter
+        {
+            TenantId = Guid.CreateVersion7(),
+        };
         var handler = new PauseDispatchesHandler(_store, _tenant);
 
         await handler.Handle(new PauseDispatchesCommand(filter, "flood"));
@@ -39,31 +39,52 @@ public sealed class DispatchManagementTests
     {
         var command = new CancelDispatchesCommand(new DispatchFilter());
 
-        new CancelDispatchesValidator().Validate(command).IsValid.ShouldBeFalse();
+        new CancelDispatchesValidator().Validate(command)
+            .IsValid
+            .ShouldBeFalse();
     }
 
     [Fact]
     public async Task SendNow_EntryThatCannotBeClaimed_ThrowsConflict()
     {
         var dispatch = Dispatch();
-        _store.FindAsync(dispatch.Id, null, Arg.Any<CancellationToken>()).Returns(dispatch);
+        _store
+            .FindAsync(
+                dispatch.Id,
+                null,
+                Arg.Any<CancellationToken>())
+            .Returns(dispatch);
 
-        await Should.ThrowAsync<ConflictException>(() => SendNow().Handle(new SendDispatchNowCommand(dispatch.Id)));
-        await _executor.DidNotReceiveWithAnyArgs().ForceAsync(default!, default);
+        await Should.ThrowAsync<ConflictException>(() => SendNow()
+            .Handle(new SendDispatchNowCommand(dispatch.Id)));
+        await _executor
+            .DidNotReceiveWithAnyArgs()
+            .ForceAsync(default!, default);
     }
 
     [Fact]
     public async Task SendNow_ClaimedEntry_IsSentAtOnce()
     {
         var dispatch = Dispatch();
-        _store.FindAsync(dispatch.Id, null, Arg.Any<CancellationToken>()).Returns(dispatch);
         _store
-            .ClaimAsync(dispatch.Id, null, Arg.Any<TimeSpan>(), Arg.Any<CancellationToken>())
+            .FindAsync(
+                dispatch.Id,
+                null,
+                Arg.Any<CancellationToken>())
+            .Returns(dispatch);
+        _store
+            .ClaimAsync(
+                dispatch.Id,
+                null,
+                Arg.Any<TimeSpan>(),
+                Arg.Any<CancellationToken>())
             .Returns(dispatch);
 
         await SendNow().Handle(new SendDispatchNowCommand(dispatch.Id));
 
-        await _executor.Received(1).ForceAsync(dispatch, Arg.Any<CancellationToken>());
+        await _executor
+            .Received(1)
+            .ForceAsync(dispatch, Arg.Any<CancellationToken>());
     }
 
     private SendDispatchNowHandler SendNow()

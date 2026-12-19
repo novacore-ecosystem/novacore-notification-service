@@ -2,7 +2,8 @@ using NovaCore.BuildingBlock.Persistence.Ef.DbContext;
 
 namespace NovaCore.Notifications.Persistence.Engine;
 
-public sealed class NotificationDbContext(DbContextOptions<NotificationDbContext> options)
+public sealed class NotificationDbContext(
+    DbContextOptions<NotificationDbContext> options)
     : DbContextBase(options)
 {
     public DbSet<NotificationTemplate> Templates { get; set; } = null!;

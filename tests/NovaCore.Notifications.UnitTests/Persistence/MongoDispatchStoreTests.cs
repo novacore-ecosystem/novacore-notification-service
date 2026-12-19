@@ -2,7 +2,6 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
 using NovaCore.Notifications.Application.Features.Dispatches.DTOs;
-using NovaCore.Notifications.Domain.Dispatches;
 using NovaCore.Notifications.Persistence.Contexts.Dispatches;
 
 namespace NovaCore.Notifications.UnitTests.Persistence;
@@ -14,9 +13,16 @@ public sealed class MongoDispatchStoreTests
     public MongoDispatchStoreTests()
     {
         DispatchMapping.Register();
-        var update = new UpdateResult.Acknowledged(1, 1, null);
+        var update = new UpdateResult.Acknowledged(
+            1,
+            1,
+            null);
         _collection
-            .UpdateManyAsync(default!, default!, default, default)
+            .UpdateManyAsync(
+                default!,
+                default!,
+                default,
+                default)
             .ReturnsForAnyArgs(update);
     }
 
@@ -31,7 +37,8 @@ public sealed class MongoDispatchStoreTests
             "flood",
             DateTime.UtcNow);
 
-        var stored = BsonSerializer.Deserialize<DispatchHold>(hold.ToBsonDocument());
+        var stored = BsonSerializer.Deserialize<DispatchHold>(
+            hold.ToBsonDocument());
 
         stored.Id.ShouldBe(hold.Id);
         stored.TenantId.ShouldBeNull();
@@ -42,7 +49,10 @@ public sealed class MongoDispatchStoreTests
     [Fact]
     public async Task PauseAsync_OnlyTouchesWaitingEntriesThatMatch()
     {
-        var filter = new DispatchFilter { Channel = ChannelType.Email };
+        var filter = new DispatchFilter
+        {
+            Channel = ChannelType.Email,
+        };
 
         await Sut().PauseAsync(filter, "flood");
 
@@ -70,7 +80,9 @@ public sealed class MongoDispatchStoreTests
             .Single(x => x.GetMethodInfo().Name == nameof(IMongoCollection<NotificationDispatch>.UpdateManyAsync));
         var filter = (FilterDefinition<NotificationDispatch>)call.GetArguments()[0]!;
         var registry = BsonSerializer.SerializerRegistry;
-        var arguments = new RenderArgs<NotificationDispatch>(registry.GetSerializer<NotificationDispatch>(), registry);
+        var arguments = new RenderArgs<NotificationDispatch>(
+            registry.GetSerializer<NotificationDispatch>(),
+            registry);
 
         return filter.Render(arguments).ToJson();
     }

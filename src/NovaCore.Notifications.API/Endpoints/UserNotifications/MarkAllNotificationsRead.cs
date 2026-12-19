@@ -4,6 +4,16 @@ namespace NovaCore.Notifications.API.Endpoints.UserNotifications;
 
 public sealed class MarkAllNotificationsReadEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Mark All Notifications Read API",
+        "",
+        "## User story",
+        "As a user, I mark all my notifications as read.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapPost("/me/notifications/read-all", async (
@@ -18,6 +28,7 @@ public sealed class MarkAllNotificationsReadEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Notifications_MarkAllNotificationsRead")
         .WithDisplayName("Mark All Notifications Read API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

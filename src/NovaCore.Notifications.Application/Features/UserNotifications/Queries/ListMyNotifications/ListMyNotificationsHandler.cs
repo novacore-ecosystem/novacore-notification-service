@@ -37,6 +37,8 @@ public sealed class ListMyNotificationsHandler(
             ? items[^1].Id.ToString()
             : null;
 
-        return CursorPaginatedResult<UserNotificationDto>.Create(items, nextCursor);
+        return CursorPaginatedResult<UserNotificationDto>.Create(
+            items,
+            nextCursor);
     }
 }

@@ -8,26 +8,30 @@ public sealed class NotificationChannelConfig : IEntityTypeConfiguration<Notific
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.ChannelType)
-            .HasConversion<string>()
-            .HasMaxLength(30)
+        builder
+            .Property(x => x.ChannelType)
             .IsRequired();
 
-        builder.Property(x => x.DisplayName)
+        builder
+            .Property(x => x.DisplayName)
             .HasMaxLength(200)
             .IsRequired();
 
-        builder.Property(x => x.IsEnabled)
+        builder
+            .Property(x => x.IsEnabled)
             .IsRequired();
 
-        builder.Property(x => x.Settings)
+        builder
+            .Property(x => x.Settings)
             .HasJsonbConversion()
             .IsRequired();
 
-        builder.HasIndex(x => new { x.ChannelType, x.AppId })
+        builder
+            .HasIndex(x => new { x.ChannelType, x.AppId })
             .IsUnique()
             .AreNullsDistinct(false);
 

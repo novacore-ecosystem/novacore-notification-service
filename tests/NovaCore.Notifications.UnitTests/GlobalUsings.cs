@@ -1,10 +1,10 @@
+global using Microsoft.Extensions.Options;
 global using NSubstitute;
-
-global using Shouldly;
-
-global using Xunit;
-
 global using NovaCore.BuildingBlock.Application.Abstractions.Services;
-
-global using NovaCore.Notifications.Domain.Enums;
-global using NovaCore.Notifications.Domain.ValueObjects;
+global using NovaCore.BuildingBlock.Domain.Exceptions;
+global using NovaCore.Notifications.Domain.Dispatches;
+global using NovaCore.Notifications.Domain.Dispatches.ValueObjects;
+global using NovaCore.Notifications.Domain.Common;
+global using NovaCore.Notifications.Domain.Templates;
+global using Shouldly;
+global using Xunit;

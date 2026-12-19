@@ -20,9 +20,12 @@ public sealed class ConfigurationEngineTests
             .AddInMemoryCollection(settings)
             .Build();
 
-        await using var provider = ConfigurationEngine.BuildServices(configuration).BuildServiceProvider();
+        await using var provider = ConfigurationEngine.BuildServices(configuration)
+            .BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
 
-        scope.ServiceProvider.GetRequiredService<ISystemTemplateProvisioner>().ShouldNotBeNull();
+        scope.ServiceProvider
+            .GetRequiredService<ISystemTemplateProvisioner>()
+            .ShouldNotBeNull();
     }
 }

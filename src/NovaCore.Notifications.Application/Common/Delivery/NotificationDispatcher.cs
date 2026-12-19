@@ -3,12 +3,12 @@ using Microsoft.Extensions.Options;
 using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Abstractions.Tenancy;
 using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Domain.Dispatches.Definitions;
+using NovaCore.Notifications.Domain.Dispatches.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Common.Delivery;
 
 /// <summary>
-/// Journals before sending, so a message survives a failure or a stopped process.
+/// Journals before sending, so a message survives a failure or a stopped process
 /// </summary>
 public sealed class NotificationDispatcher(
     IDispatchStore dispatchStore,
@@ -43,13 +43,17 @@ public sealed class NotificationDispatcher(
         var isNew = await dispatchStore.TryAddAsync(dispatch, ct);
         if (!isNew)
         {
-            logger.Information("Skipped repeated dispatch {DedupKey}", request.DedupKey);
+            logger.Information(
+                "Skipped repeated dispatch {DedupKey}",
+                request.DedupKey);
             return;
         }
 
         if (isOverLimit)
         {
-            logger.Warning("Rejected dispatch {DispatchId}: recipient limit reached", dispatch.Id);
+            logger.Warning(
+                "Rejected dispatch {DispatchId}: recipient limit reached",
+                dispatch.Id);
             return;
         }
 
@@ -57,7 +61,7 @@ public sealed class NotificationDispatcher(
     }
 
     /// <summary>
-    /// Whether the recipient already got as many messages as the window allows.
+    /// Whether the recipient already got as many messages as the window allows
     /// </summary>
     /// <param name="request">Request</param>
     /// <param name="now">Current time</param>
@@ -81,7 +85,7 @@ public sealed class NotificationDispatcher(
     }
 
     /// <summary>
-    /// Builds the journal content of a request for the current tenant.
+    /// Builds the journal content of a request for the current tenant
     /// </summary>
     /// <param name="request">Request</param>
     /// <returns>The message</returns>

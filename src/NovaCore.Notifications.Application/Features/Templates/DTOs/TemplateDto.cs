@@ -13,7 +13,7 @@ public sealed record TemplateDto(
     TemplateTranslationDto[] Translations)
 {
     /// <summary>
-    /// Maps a template.
+    /// Maps a template
     /// </summary>
     /// <param name="template">Template</param>
     /// <returns>The DTO</returns>
@@ -34,11 +34,12 @@ public sealed record TemplateDto(
     }
 
     /// <summary>
-    /// Maps one translation.
+    /// Maps one translation
     /// </summary>
     /// <param name="translation">Translation</param>
     /// <returns>The DTO</returns>
-    private static TemplateTranslationDto ToDto(NotificationTemplateTranslation translation)
+    private static TemplateTranslationDto ToDto(
+        NotificationTemplateTranslation translation)
         => new(
             translation.LanguageCode,
             translation.Subject,

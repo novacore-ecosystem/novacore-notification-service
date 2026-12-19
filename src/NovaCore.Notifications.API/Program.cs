@@ -19,7 +19,7 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Personal settings win over the shared files; environment variables and then Vault still win over them
+// Personal secret files are added after environment variables and the command line, so they always win; only Vault is read later
 builder.Configuration
     .AddJsonFile(
         "appsettings.secret.json",
@@ -28,16 +28,26 @@ builder.Configuration
     .AddJsonFile(
         $"appsettings.{builder.Environment.EnvironmentName}.secret.json",
         optional: true,
-        reloadOnChange: false)
-    .AddEnvironmentVariables()
-    .AddCommandLine(args);
+        reloadOnChange: false);
 
-var vault = builder.Configuration.GetSection("Vault").Get<VaultOptions>() ?? new();
+var vault = builder.Configuration
+    .GetSection("Vault")
+    .Get<VaultOptions>() ?? new();
 await builder.Configuration.AddVaultSecretsAsync(vault);
 
 builder.Host.UseSerilog((context, config) => config
-    .ConfigureAppLogging("notification-api", context.Configuration.GetSection("Logging:App").Get<AppLoggingOptions>())
-    .WriteToSeq(context.Configuration.GetSection("Logging:Seq").Get<SeqLoggingOptions>() ?? new() { Enabled = false }));
+    .ConfigureAppLogging(
+        "notification-api",
+        context.Configuration
+            .GetSection("Logging:App")
+            .Get<AppLoggingOptions>())
+    .WriteToSeq(
+        context.Configuration
+            .GetSection("Logging:Seq")
+            .Get<SeqLoggingOptions>() ?? new()
+            {
+                Enabled = false,
+            }));
 
 // Tenancy comes first: the database context follows the current tenant
 builder.Services
@@ -48,7 +58,12 @@ builder.Services
     .AddPresentation(builder.Configuration)
     .AddOtlpTracing(
         "notification-api",
-        builder.Configuration.GetSection("Tracing").Get<TracingOptions>() ?? new() { Enabled = false },
+        builder.Configuration
+            .GetSection("Tracing")
+            .Get<TracingOptions>() ?? new()
+            {
+                Enabled = false,
+            },
         tracing => tracing
         .AddPersistenceTracing()
         .AddKafkaMessagingTracing()
@@ -57,7 +72,7 @@ builder.Services
 
 var app = builder.Build();
 
-// Migrations and seeding belong to the DbMigrator, which runs before this service starts
+// Migrations and seeding run separately, before this service starts
 app.UseApplication();
 
 app.Run();

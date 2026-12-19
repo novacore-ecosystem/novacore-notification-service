@@ -3,7 +3,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Realtime;
 public interface IRealtimeNotifier
 {
     /// <summary>
-    /// Pushes to the open connections of a user.
+    /// Pushes to the open connections of a user
     /// </summary>
     /// <param name="userId">User</param>
     /// <param name="eventName">Client method</param>
@@ -15,7 +15,7 @@ public interface IRealtimeNotifier
         CancellationToken ct = default);
 
     /// <summary>
-    /// Pushes to everyone of the current tenant holding a role.
+    /// Pushes to everyone of the current tenant holding a role
     /// </summary>
     /// <param name="role">Role</param>
     /// <param name="eventName">Client method</param>
@@ -27,7 +27,7 @@ public interface IRealtimeNotifier
         CancellationToken ct = default);
 
     /// <summary>
-    /// Pushes to everyone of a tenant.
+    /// Pushes to everyone of a tenant
     /// </summary>
     /// <param name="tenantId">Tenant</param>
     /// <param name="eventName">Client method</param>

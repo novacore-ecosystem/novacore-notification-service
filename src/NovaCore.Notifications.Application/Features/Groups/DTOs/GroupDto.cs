@@ -13,7 +13,7 @@ public sealed record GroupDto(
     string[] Roles)
 {
     /// <summary>
-    /// Maps a group.
+    /// Maps a group
     /// </summary>
     /// <param name="group">Group</param>
     /// <returns>The DTO</returns>

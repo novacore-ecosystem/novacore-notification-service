@@ -7,7 +7,7 @@ using NovaCore.Notifications.Domain.Dispatches;
 namespace NovaCore.Notifications.Application.Common.Delivery;
 
 /// <summary>
-/// The single place that talks to a channel and turns the result into the next state.
+/// The single place that talks to a channel and turns the result into the next state
 /// </summary>
 public sealed class DispatchProcessor(
     IEnumerable<IChannelSender> senders,
@@ -70,7 +70,9 @@ public sealed class DispatchProcessor(
                     dispatch,
                     channel?.Settings ?? [],
                     ct);
-                dispatch.MarkSent(timeProvider.GetUtcNow().UtcDateTime, settings.SentRetention);
+                dispatch.MarkSent(
+                    timeProvider.GetUtcNow().UtcDateTime,
+                    settings.SentRetention);
             }
         }
         catch (Exception error) when (error is not OperationCanceledException)

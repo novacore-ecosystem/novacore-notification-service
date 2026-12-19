@@ -1,5 +1,4 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Channels;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Channels.Read;
 
@@ -13,7 +12,9 @@ public sealed class ChannelReadService(NotificationDbContext context)
     {
         return await context.Channels
             .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.ChannelType == channelType && x.AppId == appId, ct);
+            .FirstOrDefaultAsync(
+                x => x.ChannelType == channelType && x.AppId == appId,
+                ct);
     }
 
     public async Task<NotificationChannel?> FindForSendingAsync(
@@ -29,7 +30,8 @@ public sealed class ChannelReadService(NotificationDbContext context)
             .FirstOrDefaultAsync(ct);
     }
 
-    public async Task<IReadOnlyList<NotificationChannel>> ListAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<NotificationChannel>> ListAsync(
+        CancellationToken ct = default)
     {
         return await context.Channels
             .AsNoTracking()

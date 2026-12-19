@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Channels;
 public interface INotificationChannelReadService
 {
     /// <summary>
-    /// Finds the settings saved for exactly one app, or for the tenant default.
+    /// Finds the settings saved for exactly one app, or for the tenant default
     /// </summary>
     /// <param name="channelType">Channel</param>
     /// <param name="appId">App, or null for the default</param>
@@ -16,7 +16,7 @@ public interface INotificationChannelReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Finds the settings to send with: those of the app, else the tenant default.
+    /// Finds the settings to send with: those of the app, else the tenant default
     /// </summary>
     /// <param name="channelType">Channel</param>
     /// <param name="appId">App the message belongs to</param>
@@ -27,8 +27,9 @@ public interface INotificationChannelReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists the configured channels.
+    /// Lists the configured channels
     /// </summary>
     /// <returns>A collection of channels</returns>
-    Task<IReadOnlyList<NotificationChannel>> ListAsync(CancellationToken ct = default);
+    Task<IReadOnlyList<NotificationChannel>> ListAsync(
+        CancellationToken ct = default);
 }

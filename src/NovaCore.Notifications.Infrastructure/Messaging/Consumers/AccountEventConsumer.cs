@@ -1,5 +1,3 @@
-using MediatR;
-
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
@@ -9,18 +7,20 @@ using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificati
 using NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationLink;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Processing;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 
 /// <summary>
-/// Sends account emails and keeps the recipient directory up to date.
+/// Sends account emails and keeps the recipient directory up to date
 /// </summary>
 public sealed class AccountEventConsumer(
     ITenantRunner tenantRunner,
     IOptions<MessagingSourceSettings> sources,
     IAppLogger<SourceEventConsumer> logger)
-    : SourceEventConsumer(tenantRunner, sources.Value.Account, logger)
+    : SourceEventConsumer(
+        tenantRunner,
+        sources.Value.Account,
+        logger)
 {
     protected override IReadOnlyList<string> EventTypes =>
     [
@@ -39,13 +39,17 @@ public sealed class AccountEventConsumer(
             nameof(EmailVerificationCodeRequestedIntegrationEvent) => PlanCode(message),
             nameof(EmailVerificationRequestedIntegrationEvent) => PlanLink(message),
             nameof(PasswordResetRequestedIntegrationEvent) => PlanReset(message),
-            nameof(UserRegisteredIntegrationEvent) => PlanRegistered(eventType, message),
-            nameof(UserProfileCreatedIntegrationEvent) => PlanProfile(eventType, message),
+            nameof(UserRegisteredIntegrationEvent) => PlanRegistered(
+                eventType,
+                message),
+            nameof(UserProfileCreatedIntegrationEvent) => PlanProfile(
+                eventType,
+                message),
             _ => null,
         };
 
     /// <summary>
-    /// Plans the verification code email.
+    /// Plans the verification code email
     /// </summary>
     /// <param name="message">Event json</param>
     /// <returns>The plan</returns>
@@ -63,7 +67,7 @@ public sealed class AccountEventConsumer(
     }
 
     /// <summary>
-    /// Plans the verification link email.
+    /// Plans the verification link email
     /// </summary>
     /// <param name="message">Event json</param>
     /// <returns>The plan</returns>
@@ -80,7 +84,7 @@ public sealed class AccountEventConsumer(
     }
 
     /// <summary>
-    /// Plans the password reset email.
+    /// Plans the password reset email
     /// </summary>
     /// <param name="message">Event json</param>
     /// <returns>The plan</returns>
@@ -98,7 +102,7 @@ public sealed class AccountEventConsumer(
     }
 
     /// <summary>
-    /// Plans remembering a registered account.
+    /// Plans remembering a registered account
     /// </summary>
     /// <param name="eventType">Event name</param>
     /// <param name="message">Event json</param>
@@ -128,7 +132,7 @@ public sealed class AccountEventConsumer(
     }
 
     /// <summary>
-    /// Plans welcoming a new profile.
+    /// Plans welcoming a new profile
     /// </summary>
     /// <param name="eventType">Event name</param>
     /// <param name="message">Event json</param>

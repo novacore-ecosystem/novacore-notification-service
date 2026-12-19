@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 
-using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.UnitTests.Persistence;

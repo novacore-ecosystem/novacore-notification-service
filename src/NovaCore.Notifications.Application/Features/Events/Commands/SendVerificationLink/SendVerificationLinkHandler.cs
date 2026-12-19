@@ -1,7 +1,7 @@
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
 namespace NovaCore.Notifications.Application.Features.Events.Commands.SendVerificationLink;
 
@@ -19,7 +19,10 @@ public sealed class SendVerificationLinkHandler(
             Channel = ChannelType.Email,
             AppId = request.AppId,
         };
-        var variables = new Dictionary<string, string> { ["verificationLink"] = request.VerificationLink };
+        var variables = new Dictionary<string, string>
+        {
+            ["verificationLink"] = request.VerificationLink,
+        };
         var text = await templateResolver.RenderAsync(
             query,
             variables,

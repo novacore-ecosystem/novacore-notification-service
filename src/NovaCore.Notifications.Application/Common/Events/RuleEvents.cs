@@ -6,13 +6,20 @@ using NovaCore.BuildingBlock.Contract.Users.Events;
 namespace NovaCore.Notifications.Application.Common.Events;
 
 /// <summary>
-/// Events a rule can react to, and the values each one offers to a template.
+/// Events a rule can react to, and the values each one offers to a template
 /// </summary>
 public static class RuleEvents
 {
-    private static readonly string[] _secretMarkers = ["password", "token", "secret", "code", "link"];
+    private static readonly string[] _secretMarkers =
+    [
+        "password",
+        "token",
+        "secret",
+        "code",
+        "link",
+    ];
 
-    /// <summary>Every event rules are applied to.</summary>
+    /// <summary>Every event rules are applied to</summary>
     public static IReadOnlyList<RuleEvent> All { get; } =
     [
         Describe(typeof(UserRegisteredIntegrationEvent)),
@@ -23,7 +30,7 @@ public static class RuleEvents
     ];
 
     /// <summary>
-    /// Whether rules are applied to the event.
+    /// Whether rules are applied to the event
     /// </summary>
     /// <param name="eventType">Event type</param>
     /// <returns>True when a rule for it can fire</returns>
@@ -31,12 +38,14 @@ public static class RuleEvents
         => All.Any(x => x.EventType == eventType);
 
     /// <summary>
-    /// Whether a value must never reach a template.
+    /// Whether a value must never reach a template
     /// </summary>
     /// <param name="name">Property name</param>
     /// <returns>True for a secret</returns>
     public static bool IsSecret(string name)
-        => _secretMarkers.Any(x => name.Contains(x, StringComparison.OrdinalIgnoreCase));
+        => _secretMarkers.Any(x => name.Contains(
+            x,
+            StringComparison.OrdinalIgnoreCase));
 
     private static RuleEvent Describe(Type contract)
     {

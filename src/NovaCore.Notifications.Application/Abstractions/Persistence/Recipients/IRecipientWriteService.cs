@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Recipients
 public interface IRecipientWriteService
 {
     /// <summary>
-    /// Saves a new recipient.
+    /// Saves a new recipient
     /// </summary>
     /// <param name="recipient">Recipient</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface IRecipientWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Replaces the contact data.
+    /// Replaces the contact data
     /// </summary>
     /// <param name="userId">User</param>
     /// <param name="email">Email</param>

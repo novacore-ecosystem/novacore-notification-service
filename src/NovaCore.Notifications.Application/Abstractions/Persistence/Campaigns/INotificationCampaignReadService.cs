@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Campaigns;
 public interface INotificationCampaignReadService
 {
     /// <summary>
-    /// Finds a campaign.
+    /// Finds a campaign
     /// </summary>
     /// <param name="id">Campaign id</param>
     /// <returns>The campaign, or null when absent</returns>
@@ -14,7 +14,7 @@ public interface INotificationCampaignReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Gets the active campaigns whose next run has come.
+    /// Gets the active campaigns whose next run has come
     /// </summary>
     /// <param name="now">Current time</param>
     /// <returns>A collection of ids</returns>
@@ -23,7 +23,7 @@ public interface INotificationCampaignReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists campaigns, newest first.
+    /// Lists campaigns, newest first
     /// </summary>
     /// <param name="page">Page</param>
     /// <param name="pageSize">Page size</param>

@@ -1,17 +1,17 @@
 using System.Net;
 
 using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.RegexPatterns;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 
 /// <summary>
-/// Fills {{name}} placeholders; an unknown one becomes empty.
+/// Fills {{name}} placeholders; an unknown one becomes empty
 /// </summary>
 public static class TemplateRenderer
 {
     /// <summary>
-    /// Renders a subject and body with variables, escaping the values of HTML channels.
+    /// Renders a subject and body with variables, escaping the values of HTML channels
     /// </summary>
     /// <param name="text">Template text</param>
     /// <param name="channel">Channel</param>
@@ -36,7 +36,7 @@ public static class TemplateRenderer
     }
 
     /// <summary>
-    /// Replaces every placeholder of one text.
+    /// Replaces every placeholder of one text
     /// </summary>
     /// <param name="text">Text</param>
     /// <param name="variables">Values by name</param>
@@ -46,12 +46,15 @@ public static class TemplateRenderer
         string text,
         IReadOnlyDictionary<string, string> variables,
         bool encode)
-        => TemplatePatterns.Placeholder().Replace(text, match =>
-        {
-            var value = variables.GetValueOrDefault(match.Groups[1].Value) ?? string.Empty;
+        => TemplatePatterns.Placeholder().Replace(
+            text,
+            match =>
+            {
+                var value = variables.GetValueOrDefault(
+                    match.Groups[1].Value) ?? string.Empty;
 
-            return encode
-                ? WebUtility.HtmlEncode(value)
-                : value;
-        });
+                return encode
+                    ? WebUtility.HtmlEncode(value)
+                    : value;
+            });
 }

@@ -15,7 +15,7 @@ internal static class DispatchJournalSetup
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
-    /// Registers the Mongo journal.
+    /// Registers the Mongo journal
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>

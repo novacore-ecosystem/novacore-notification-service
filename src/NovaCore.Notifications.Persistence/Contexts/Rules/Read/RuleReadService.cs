@@ -1,5 +1,4 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Rules;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.Rules.Read;
 

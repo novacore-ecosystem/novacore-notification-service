@@ -1,11 +1,7 @@
-using Microsoft.Extensions.Options;
-
 using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Abstractions.Persistence.Channels;
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Domain.Channels;
-using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Domain.Dispatches.Definitions;
 using NovaCore.Notifications.Domain.Dispatches.Enums;
 
 namespace NovaCore.Notifications.UnitTests.Application.Delivery;
@@ -30,13 +26,18 @@ public sealed class DispatchProcessorTests
         await Sut().ProcessAsync(dispatch);
 
         dispatch.Status.ShouldBe(DispatchStatus.Sent);
-        await _store.Received(1).UpdateAsync(dispatch, Arg.Any<CancellationToken>());
+        await _store
+            .Received(1)
+            .UpdateAsync(dispatch, Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task ProcessAsync_SenderThrows_SchedulesRetry()
     {
-        _sender.SendAsync(default!, default!, default).ReturnsForAnyArgs(Task.FromException(new InvalidOperationException("down")));
+        _sender
+            .SendAsync(default!, default!, default)
+            .ReturnsForAnyArgs(
+                Task.FromException(new InvalidOperationException("down")));
         var dispatch = Dispatch();
 
         await Sut().ProcessAsync(dispatch);
@@ -54,26 +55,41 @@ public sealed class DispatchProcessorTests
             "Email",
             new Dictionary<string, string>());
         channel.Disable();
-        _channels.FindForSendingAsync(ChannelType.Email, null, Arg.Any<CancellationToken>()).Returns(channel);
+        _channels
+            .FindForSendingAsync(
+                ChannelType.Email,
+                null,
+                Arg.Any<CancellationToken>())
+            .Returns(channel);
         var dispatch = Dispatch();
 
         await Sut().ProcessAsync(dispatch);
 
         dispatch.Status.ShouldBe(DispatchStatus.Rejected);
-        await _sender.DidNotReceiveWithAnyArgs().SendAsync(default!, default!, default);
+        await _sender
+            .DidNotReceiveWithAnyArgs()
+            .SendAsync(default!, default!, default);
     }
 
     [Fact]
     public async Task ProcessAsync_MessageOfAnApp_SendsWithThatAppsSettings()
     {
         var appId = Guid.CreateVersion7();
-        var settings = new Dictionary<string, string> { ["senderEmail"] = "shop@acme.test" };
+        var settings = new Dictionary<string, string>
+        {
+            ["senderEmail"] = "shop@acme.test",
+        };
         var channel = NotificationChannel.Create(
             ChannelType.Email,
             appId,
             "Shop",
             settings);
-        _channels.FindForSendingAsync(ChannelType.Email, appId, Arg.Any<CancellationToken>()).Returns(channel);
+        _channels
+            .FindForSendingAsync(
+                ChannelType.Email,
+                appId,
+                Arg.Any<CancellationToken>())
+            .Returns(channel);
         var dispatch = Dispatch(appId);
 
         await Sut().ProcessAsync(dispatch);
@@ -93,7 +109,9 @@ public sealed class DispatchProcessorTests
         await Sut().ProcessAsync(dispatch);
 
         dispatch.Status.ShouldBe(DispatchStatus.Paused);
-        await _sender.DidNotReceiveWithAnyArgs().SendAsync(default!, default!, default);
+        await _sender
+            .DidNotReceiveWithAnyArgs()
+            .SendAsync(default!, default!, default);
     }
 
     [Fact]

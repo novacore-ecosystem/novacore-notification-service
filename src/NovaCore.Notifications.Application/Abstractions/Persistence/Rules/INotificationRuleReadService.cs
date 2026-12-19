@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.Rules;
 public interface INotificationRuleReadService
 {
     /// <summary>
-    /// Finds a rule.
+    /// Finds a rule
     /// </summary>
     /// <param name="id">Rule id</param>
     /// <returns>The rule, or null when absent</returns>
@@ -14,7 +14,7 @@ public interface INotificationRuleReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Gets the enabled rules of an event.
+    /// Gets the enabled rules of an event
     /// </summary>
     /// <param name="eventType">Event type</param>
     /// <returns>A collection of rules</returns>
@@ -23,7 +23,7 @@ public interface INotificationRuleReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists rules by name.
+    /// Lists rules by name
     /// </summary>
     /// <param name="page">Page</param>
     /// <param name="pageSize">Page size</param>

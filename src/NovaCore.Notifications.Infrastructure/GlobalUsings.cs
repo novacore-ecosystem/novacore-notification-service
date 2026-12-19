@@ -1,7 +1,9 @@
+global using MediatR;
 global using Microsoft.Extensions.Configuration;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Options;
-
 global using NovaCore.BuildingBlock.Application.Abstractions.Services;
-
-global using NovaCore.Notifications.Domain.Enums;
+global using NovaCore.Notifications.Application.Abstractions.Delivery;
+global using NovaCore.Notifications.Domain.Dispatches;
+global using NovaCore.Notifications.Domain.Common;
+global using NovaCore.Notifications.Infrastructure.Tenancy;

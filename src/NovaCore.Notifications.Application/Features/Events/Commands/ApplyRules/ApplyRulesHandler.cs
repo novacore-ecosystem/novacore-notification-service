@@ -9,13 +9,20 @@ public sealed class ApplyRulesHandler(
     IRecipientReadService recipientReadService,
     ITargetDelivery targetDelivery) : ICommandHandler<ApplyRulesCommand>
 {
-    private static readonly string[] _userIdKeys = ["userId", "customerId", "accountId"];
+    private static readonly string[] _userIdKeys =
+    [
+        "userId",
+        "customerId",
+        "accountId",
+    ];
 
     public async Task Handle(
         ApplyRulesCommand request,
         CancellationToken ct = default)
     {
-        var rules = await ruleReadService.FindByEventAsync(request.EventType, ct);
+        var rules = await ruleReadService.FindByEventAsync(
+            request.EventType,
+            ct);
         if (rules.Count == 0) return;
 
         var userId = FindUserId(request.Variables);
@@ -41,11 +48,12 @@ public sealed class ApplyRulesHandler(
     }
 
     /// <summary>
-    /// Finds the user an event is about.
+    /// Finds the user an event is about
     /// </summary>
     /// <param name="variables">Event values</param>
     /// <returns>The user id, or null when the event names none</returns>
-    private static Guid? FindUserId(IReadOnlyDictionary<string, string> variables)
+    private static Guid? FindUserId(
+        IReadOnlyDictionary<string, string> variables)
         => _userIdKeys
             .Select(x => variables.GetValueOrDefault(x))
             .Where(x => Guid.TryParse(x, out _))

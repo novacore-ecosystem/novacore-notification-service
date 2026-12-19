@@ -3,9 +3,9 @@ using NovaCore.Notifications.Application.Common.Notifications;
 using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Domain.Recipients;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 using NovaCore.Notifications.Domain.UserNotifications;
-using NovaCore.Notifications.Domain.UserNotifications.Definitions;
+using NovaCore.Notifications.Domain.UserNotifications.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Features.Events.Commands.RegisterRecipient;
 
@@ -46,7 +46,10 @@ public sealed class RegisterRecipientHandler(
             Code = SystemTemplates.Welcome,
             Channel = ChannelType.InApp,
         };
-        var variables = new Dictionary<string, string> { ["displayName"] = request.DisplayName ?? request.Email };
+        var variables = new Dictionary<string, string>
+        {
+            ["displayName"] = request.DisplayName ?? request.Email,
+        };
         var text = await templateResolver.RenderAsync(
             query,
             variables,

@@ -27,3 +27,6 @@ dotnet ef migrations add Initial \
 ## Deploy
 
 See [deploy/k8s/README.md](deploy/k8s/README.md).
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.

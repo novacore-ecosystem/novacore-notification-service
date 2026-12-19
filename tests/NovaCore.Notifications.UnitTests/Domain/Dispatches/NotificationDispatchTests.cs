@@ -1,14 +1,18 @@
-using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Domain.Dispatches.Definitions;
 using NovaCore.Notifications.Domain.Dispatches.Enums;
-using NovaCore.Notifications.Domain.Dispatches.Policies;
-using NovaCore.Notifications.Domain.Enums;
+using NovaCore.Notifications.Domain.Dispatches.ValueObjects;
 
 namespace NovaCore.Notifications.UnitTests.Domain.Dispatches;
 
 public sealed class NotificationDispatchTests
 {
-    private static readonly DateTime _now = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _now = new(
+        2026,
+        1,
+        1,
+        0,
+        0,
+        0,
+        DateTimeKind.Utc);
     private static readonly DispatchRetryPolicy _policy = new(
         TimeSpan.FromSeconds(1),
         8,

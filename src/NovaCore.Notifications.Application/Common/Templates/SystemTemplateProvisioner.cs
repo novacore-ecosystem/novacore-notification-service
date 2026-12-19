@@ -1,18 +1,18 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 
 /// <summary>
-/// Stores the system templates a tenant does not have yet, so they can be listed and reworded.
+/// Stores the system templates a tenant does not have yet, so they can be listed and reworded
 /// </summary>
 public sealed class SystemTemplateProvisioner(
     INotificationTemplateReadService templateReadService,
     INotificationTemplateWriteService templateWriteService) : ISystemTemplateProvisioner
 {
     /// <summary>
-    /// Adds the missing tenant defaults of the current tenant.
+    /// Adds the missing tenant defaults of the current tenant
     /// </summary>
     public async Task EnsureDefaultsAsync(CancellationToken ct = default)
     {

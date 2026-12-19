@@ -5,7 +5,7 @@ namespace NovaCore.Notifications.Application.Abstractions.Persistence.UserNotifi
 public interface IUserNotificationReadService
 {
     /// <summary>
-    /// Finds an entry.
+    /// Finds an entry
     /// </summary>
     /// <param name="id">Entry id</param>
     /// <returns>The entry, or null when absent</returns>
@@ -14,7 +14,7 @@ public interface IUserNotificationReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Gets the entries of a user that are shown, newest first.
+    /// Gets the entries of a user that are shown, newest first
     /// </summary>
     /// <param name="userId">User</param>
     /// <param name="beforeId">Last id of the previous page</param>
@@ -27,7 +27,7 @@ public interface IUserNotificationReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Counts the unread entries of a user that are shown.
+    /// Counts the unread entries of a user that are shown
     /// </summary>
     /// <param name="userId">User</param>
     /// <returns>The count</returns>

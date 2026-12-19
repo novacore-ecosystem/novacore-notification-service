@@ -1,6 +1,5 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.UserNotifications;
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.UserNotifications.Read;
 
@@ -39,7 +38,7 @@ public sealed class UserNotificationReadService(
     }
 
     /// <summary>
-    /// Entries of a user that are neither archived nor expired.
+    /// Entries of a user that are neither archived nor expired
     /// </summary>
     /// <param name="userId">User</param>
     /// <returns>The query</returns>

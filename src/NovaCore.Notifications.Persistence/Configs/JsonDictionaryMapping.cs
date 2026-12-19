@@ -7,7 +7,7 @@ namespace NovaCore.Notifications.Persistence.Configs;
 internal static class JsonDictionaryMapping
 {
     /// <summary>
-    /// Stores a string dictionary as one jsonb column.
+    /// Stores a string dictionary as one jsonb column
     /// </summary>
     /// <param name="builder">Property builder</param>
     /// <returns>The same builder</returns>
@@ -30,7 +30,7 @@ internal static class JsonDictionaryMapping
     }
 
     /// <summary>
-    /// Writes a dictionary as json.
+    /// Writes a dictionary as json
     /// </summary>
     /// <param name="value">Dictionary</param>
     /// <returns>The json</returns>
@@ -38,7 +38,7 @@ internal static class JsonDictionaryMapping
         => JsonSerializer.Serialize(value);
 
     /// <summary>
-    /// Reads a dictionary from json.
+    /// Reads a dictionary from json
     /// </summary>
     /// <param name="text">Json</param>
     /// <returns>The dictionary</returns>

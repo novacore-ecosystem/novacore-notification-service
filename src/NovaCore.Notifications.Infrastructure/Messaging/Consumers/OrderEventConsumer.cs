@@ -4,21 +4,23 @@ using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyNewOrder;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyOrderStatus;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Processing;
-using NovaCore.Notifications.Infrastructure.Tenancy;
 
 namespace NovaCore.Notifications.Infrastructure.Messaging.Consumers;
 
 /// <summary>
-/// Tells administrators and customers about orders.
+/// Tells administrators and customers about orders
 /// </summary>
 public sealed class OrderEventConsumer(
     ITenantRunner tenantRunner,
     IOptions<MessagingSourceSettings> sources,
     IAppLogger<SourceEventConsumer> logger)
-    : SourceEventConsumer(tenantRunner, sources.Value.Order, logger)
+    : SourceEventConsumer(
+        tenantRunner,
+        sources.Value.Order,
+        logger)
 {
     protected override IReadOnlyList<string> EventTypes =>
     [
@@ -32,14 +34,20 @@ public sealed class OrderEventConsumer(
         string message)
         => eventType switch
         {
-            nameof(OrderCreatedIntegrationEvent) => PlanCreated(eventType, message),
-            nameof(OrderConfirmedIntegrationEvent) => PlanConfirmed(eventType, message),
-            nameof(OrderCancelledIntegrationEvent) => PlanCancelled(eventType, message),
+            nameof(OrderCreatedIntegrationEvent) => PlanCreated(
+                eventType,
+                message),
+            nameof(OrderConfirmedIntegrationEvent) => PlanConfirmed(
+                eventType,
+                message),
+            nameof(OrderCancelledIntegrationEvent) => PlanCancelled(
+                eventType,
+                message),
             _ => null,
         };
 
     /// <summary>
-    /// Plans the new order push.
+    /// Plans the new order push
     /// </summary>
     /// <param name="eventType">Event name</param>
     /// <param name="message">Event json</param>
@@ -65,7 +73,7 @@ public sealed class OrderEventConsumer(
     }
 
     /// <summary>
-    /// Plans telling the customer the order is confirmed.
+    /// Plans telling the customer the order is confirmed
     /// </summary>
     /// <param name="eventType">Event name</param>
     /// <param name="message">Event json</param>
@@ -94,7 +102,7 @@ public sealed class OrderEventConsumer(
     }
 
     /// <summary>
-    /// Plans telling the customer the order is cancelled.
+    /// Plans telling the customer the order is cancelled
     /// </summary>
     /// <param name="eventType">Event name</param>
     /// <param name="message">Event json</param>

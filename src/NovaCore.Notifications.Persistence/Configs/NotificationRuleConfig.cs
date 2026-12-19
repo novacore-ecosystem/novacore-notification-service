@@ -8,21 +8,26 @@ public sealed class NotificationRuleConfig : IEntityTypeConfiguration<Notificati
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(200)
             .IsRequired();
 
-        builder.Property(x => x.Description)
+        builder
+            .Property(x => x.Description)
             .HasMaxLength(1000);
 
-        builder.Property(x => x.EventType)
+        builder
+            .Property(x => x.EventType)
             .HasMaxLength(200)
             .IsRequired();
 
-        builder.Property(x => x.IsEnabled)
+        builder
+            .Property(x => x.IsEnabled)
             .IsRequired();
 
         builder.ComplexCollection(x => x.Targets, targets => targets.ToJson());

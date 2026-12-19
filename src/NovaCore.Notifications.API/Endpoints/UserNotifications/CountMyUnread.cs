@@ -4,6 +4,16 @@ namespace NovaCore.Notifications.API.Endpoints.UserNotifications;
 
 public sealed class CountMyUnreadEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Count My Unread API",
+        "",
+        "## User story",
+        "As a user, I see how many unread notifications I have.",
+        "",
+        "## Notes",
+        "- Requires an authenticated caller.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
         app.MapGet("/me/notifications/unread-count", async (
@@ -18,6 +28,7 @@ public sealed class CountMyUnreadEndpoint : ICarterModule
         .RequireAuthorization()
         .WithSummary("Notifications_CountMyUnread")
         .WithDisplayName("Count My Unread API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<int>>();
     }
 }

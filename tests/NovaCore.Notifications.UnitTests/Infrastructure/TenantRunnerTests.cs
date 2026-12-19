@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 
 using NovaCore.BuildingBlock.MultiTenancy.Context;
 using NovaCore.BuildingBlock.MultiTenancy.Stores;

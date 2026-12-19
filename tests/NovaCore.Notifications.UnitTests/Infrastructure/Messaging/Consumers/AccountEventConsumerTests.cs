@@ -1,6 +1,5 @@
 using System.Text.Json;
 
-using Microsoft.Extensions.Options;
 
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;
@@ -36,9 +35,13 @@ public sealed class AccountEventConsumerTests
             15);
         var message = JsonSerializer.Serialize(sent);
 
-        var plan = _consumer.Plan(nameof(EmailVerificationCodeRequestedIntegrationEvent), message);
+        var plan = _consumer.Plan(
+            nameof(EmailVerificationCodeRequestedIntegrationEvent),
+            message);
 
-        var command = plan!.Commands.ShouldHaveSingleItem().ShouldBeOfType<SendVerificationCodeCommand>();
+        var command = plan!.Commands
+            .ShouldHaveSingleItem()
+            .ShouldBeOfType<SendVerificationCodeCommand>();
         command.Code.ShouldBe("123456");
         command.RequestId.ShouldBe(sent.CorrelationId);
     }
@@ -56,10 +59,14 @@ public sealed class AccountEventConsumerTests
             AppId: appId);
         var message = JsonSerializer.Serialize(sent);
 
-        var plan = _consumer.Plan(nameof(EmailVerificationCodeRequestedIntegrationEvent), message);
+        var plan = _consumer.Plan(
+            nameof(EmailVerificationCodeRequestedIntegrationEvent),
+            message);
 
         plan.ShouldNotBeNull().TenantId.ShouldBe(tenantId);
-        var command = plan.Commands.ShouldHaveSingleItem().ShouldBeOfType<SendVerificationCodeCommand>();
+        var command = plan.Commands
+            .ShouldHaveSingleItem()
+            .ShouldBeOfType<SendVerificationCodeCommand>();
         command.AppId.ShouldBe(appId);
     }
 
@@ -77,10 +84,14 @@ public sealed class AccountEventConsumerTests
             AppId: appId);
         var message = JsonSerializer.Serialize(sent);
 
-        var plan = _consumer.Plan(nameof(PasswordResetRequestedIntegrationEvent), message);
+        var plan = _consumer.Plan(
+            nameof(PasswordResetRequestedIntegrationEvent),
+            message);
 
         plan.ShouldNotBeNull().TenantId.ShouldBe(tenantId);
-        var command = plan.Commands.ShouldHaveSingleItem().ShouldBeOfType<SendPasswordResetCommand>();
+        var command = plan.Commands
+            .ShouldHaveSingleItem()
+            .ShouldBeOfType<SendPasswordResetCommand>();
         command.AppId.ShouldBe(appId);
     }
 
@@ -98,10 +109,14 @@ public sealed class AccountEventConsumerTests
             TempPassword: "hunter2");
         var message = JsonSerializer.Serialize(sent);
 
-        var plan = _consumer.Plan(nameof(UserProfileCreatedIntegrationEvent), message);
+        var plan = _consumer.Plan(
+            nameof(UserProfileCreatedIntegrationEvent),
+            message);
 
         plan!.TenantId.ShouldBe(sent.TenantId);
-        var rules = plan.Commands.OfType<ApplyRulesCommand>().ShouldHaveSingleItem();
+        var rules = plan.Commands
+            .OfType<ApplyRulesCommand>()
+            .ShouldHaveSingleItem();
         rules.Variables["email"].ShouldBe("a@b.c");
         rules.Variables.Values.ShouldNotContain("hunter2");
     }

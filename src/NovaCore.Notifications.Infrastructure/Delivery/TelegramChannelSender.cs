@@ -1,19 +1,18 @@
 using System.Net.Http.Json;
 
-using NovaCore.Notifications.Application.Abstractions.Delivery;
-using NovaCore.Notifications.Domain.Dispatches;
 
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 
 /// <summary>
-/// Sends through the Telegram bot of the tenant.
+/// Sends through the Telegram bot of the tenant
 /// </summary>
 /// <remarks>
 /// The bot token is part of the URL, so neither requests nor errors may be logged with it.
 /// </remarks>
-public sealed class TelegramChannelSender(IHttpClientFactory httpClientFactory) : IChannelSender
+public sealed class TelegramChannelSender(
+    IHttpClientFactory httpClientFactory) : IChannelSender
 {
-    /// <summary>Name of the HTTP client.</summary>
+    /// <summary>Name of the HTTP client</summary>
     public const string ClientName = "telegram";
 
     public ChannelType Channel => ChannelType.Telegram;

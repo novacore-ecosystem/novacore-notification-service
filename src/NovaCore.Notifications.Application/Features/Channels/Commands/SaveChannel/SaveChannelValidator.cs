@@ -35,6 +35,8 @@ public sealed class SaveChannelValidator : AbstractValidator<SaveChannelCommand>
     {
         var sender = settings.GetValueOrDefault("senderEmail");
 
-        return string.IsNullOrWhiteSpace(sender) || MailAddress.TryCreate(sender, out _);
+        return string.IsNullOrWhiteSpace(sender) || MailAddress.TryCreate(
+            sender,
+            out _);
     }
 }

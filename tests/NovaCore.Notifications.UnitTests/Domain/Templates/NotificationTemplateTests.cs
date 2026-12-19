@@ -1,7 +1,3 @@
-using NovaCore.BuildingBlock.Domain.Exceptions;
-using NovaCore.Notifications.Domain.Enums;
-using NovaCore.Notifications.Domain.Templates;
-
 namespace NovaCore.Notifications.UnitTests.Domain.Templates;
 
 public sealed class NotificationTemplateTests
@@ -10,9 +6,13 @@ public sealed class NotificationTemplateTests
     [InlineData("vi", "Chào")]
     [InlineData("fr", "Hello")]
     [InlineData(null, "Hello")]
-    public void Translate_PicksWantedThenFallback(string? language, string subject)
+    public void Translate_PicksWantedThenFallback(
+        string? language,
+        string subject)
     {
-        var template = Create(Translation("en", "Hello"), Translation("vi", "Chào"));
+        var template = Create(
+            Translation("en", "Hello"),
+            Translation("vi", "Chào"));
 
         template.Translate(language, "en").Subject.ShouldBe(subject);
     }
@@ -20,10 +20,13 @@ public sealed class NotificationTemplateTests
     [Fact]
     public void Create_RepeatedLanguage_Throws()
     {
-        Should.Throw<BusinessRuleException>(() => Create(Translation("en", "A"), Translation("EN", "B")));
+        Should.Throw<BusinessRuleException>(() => Create(
+            Translation("en", "A"),
+            Translation("EN", "B")));
     }
 
-    private static NotificationTemplate Create(params NotificationTemplateTranslation[] translations)
+    private static NotificationTemplate Create(
+        params NotificationTemplateTranslation[] translations)
         => NotificationTemplate.Create(
             "Welcome",
             "Welcome",
@@ -31,7 +34,9 @@ public sealed class NotificationTemplateTests
             null,
             translations);
 
-    private static NotificationTemplateTranslation Translation(string language, string subject)
+    private static NotificationTemplateTranslation Translation(
+        string language,
+        string subject)
         => NotificationTemplateTranslation.Create(
             language,
             subject,

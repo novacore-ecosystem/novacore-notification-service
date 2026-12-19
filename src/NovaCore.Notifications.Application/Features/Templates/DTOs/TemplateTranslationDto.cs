@@ -8,7 +8,7 @@ public sealed record TemplateTranslationDto(
     string Body)
 {
     /// <summary>
-    /// Builds the domain translation.
+    /// Builds the domain translation
     /// </summary>
     /// <returns>The translation</returns>
     public NotificationTemplateTranslation ToTranslation()

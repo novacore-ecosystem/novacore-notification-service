@@ -1,7 +1,6 @@
 using NovaCore.Notifications.Application.Abstractions.Persistence.UserNotifications;
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
 using NovaCore.Notifications.Persistence.Contexts.UserNotifications.Repositories;
-using NovaCore.Notifications.Persistence.Engine;
 
 namespace NovaCore.Notifications.Persistence.Contexts.UserNotifications.Write;
 

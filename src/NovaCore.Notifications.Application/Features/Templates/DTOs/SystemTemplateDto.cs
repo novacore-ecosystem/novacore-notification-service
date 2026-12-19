@@ -1,5 +1,5 @@
 using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.Definitions;
+using NovaCore.Notifications.Domain.Templates.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Features.Templates.DTOs;
 

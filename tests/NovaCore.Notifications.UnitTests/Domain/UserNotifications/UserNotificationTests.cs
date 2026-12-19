@@ -1,5 +1,5 @@
 using NovaCore.Notifications.Domain.UserNotifications;
-using NovaCore.Notifications.Domain.UserNotifications.Definitions;
+using NovaCore.Notifications.Domain.UserNotifications.ValueObjects;
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
 
 namespace NovaCore.Notifications.UnitTests.Domain.UserNotifications;

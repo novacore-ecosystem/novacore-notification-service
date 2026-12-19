@@ -1,6 +1,6 @@
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
 
-namespace NovaCore.Notifications.Domain.UserNotifications.Definitions;
+namespace NovaCore.Notifications.Domain.UserNotifications.ValueObjects;
 
 public sealed record UserNotificationContent
 {

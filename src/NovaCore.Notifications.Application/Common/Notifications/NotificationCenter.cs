@@ -2,7 +2,7 @@ using NovaCore.Notifications.Application.Abstractions.Persistence.UserNotificati
 using NovaCore.Notifications.Application.Abstractions.Realtime;
 using NovaCore.Notifications.Application.Features.UserNotifications.DTOs;
 using NovaCore.Notifications.Domain.UserNotifications;
-using NovaCore.Notifications.Domain.UserNotifications.Definitions;
+using NovaCore.Notifications.Domain.UserNotifications.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Common.Notifications;
 

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace NovaCore.Notifications.Domain.Templates.RegexPatterns;
+namespace NovaCore.Notifications.Domain.Templates.Constants;
 
 public static partial class TemplatePatterns
 {

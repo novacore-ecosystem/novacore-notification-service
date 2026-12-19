@@ -1,6 +1,6 @@
-using NovaCore.Notifications.Domain.Templates.Definitions;
+using NovaCore.Notifications.Domain.Templates.ValueObjects;
 
-namespace NovaCore.Notifications.Domain.Templates.Catalogs;
+namespace NovaCore.Notifications.Domain.Templates.Constants;
 
 /// <summary>
 /// The templates the system sends on its own. Each belongs to exactly one event

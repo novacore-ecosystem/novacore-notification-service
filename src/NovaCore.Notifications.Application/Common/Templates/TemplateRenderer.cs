@@ -1,7 +1,7 @@
 using System.Net;
 
 using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.RegexPatterns;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
 namespace NovaCore.Notifications.Application.Common.Templates;
 

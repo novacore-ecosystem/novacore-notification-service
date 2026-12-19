@@ -3,7 +3,7 @@ using NovaCore.Notifications.Application.Abstractions.Persistence.Templates;
 using NovaCore.Notifications.Application.Common.Templates;
 using NovaCore.Notifications.Domain.Channels;
 using NovaCore.Notifications.Domain.Templates;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
 namespace NovaCore.Notifications.Application.Features.Events.Commands.InitializeTenantApp;
 

@@ -1,7 +1,7 @@
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Contract.Orders.Events;
 using NovaCore.BuildingBlock.Contract.Users.Events;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
 namespace NovaCore.Notifications.UnitTests.Domain.Templates.Catalogs;
 

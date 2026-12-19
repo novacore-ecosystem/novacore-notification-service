@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 using NovaCore.Notifications.Application.Abstractions.Delivery;
 using NovaCore.Notifications.Application.Abstractions.Tenancy;
 using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Domain.Dispatches.Definitions;
+using NovaCore.Notifications.Domain.Dispatches.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Common.Delivery;
 

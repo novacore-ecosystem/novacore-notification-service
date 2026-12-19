@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Templates.Definitions;
+namespace NovaCore.Notifications.Domain.Templates.ValueObjects;
 
 public sealed record SystemTemplateText(
     string LanguageCode,

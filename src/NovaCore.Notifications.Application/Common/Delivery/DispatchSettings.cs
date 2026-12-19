@@ -1,5 +1,5 @@
 using NovaCore.Notifications.Domain.Dispatches;
-using NovaCore.Notifications.Domain.Dispatches.Policies;
+using NovaCore.Notifications.Domain.Dispatches.ValueObjects;
 
 namespace NovaCore.Notifications.Application.Common.Delivery;
 

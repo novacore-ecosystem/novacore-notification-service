@@ -1,6 +1,5 @@
-using NovaCore.Notifications.Domain.Dispatches.Definitions;
+using NovaCore.Notifications.Domain.Dispatches.ValueObjects;
 using NovaCore.Notifications.Domain.Dispatches.Enums;
-using NovaCore.Notifications.Domain.Dispatches.Policies;
 
 namespace NovaCore.Notifications.Domain.Dispatches;
 

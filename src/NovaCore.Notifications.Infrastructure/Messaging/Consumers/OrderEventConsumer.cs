@@ -4,7 +4,7 @@ using NovaCore.Notifications.Domain.Templates;
 using NovaCore.Notifications.Application.Features.Events.Commands.ApplyRules;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyNewOrder;
 using NovaCore.Notifications.Application.Features.Events.Commands.NotifyOrderStatus;
-using NovaCore.Notifications.Domain.Templates.Catalogs;
+using NovaCore.Notifications.Domain.Templates.Constants;
 using NovaCore.Notifications.Infrastructure.Messaging.Configuration;
 using NovaCore.Notifications.Infrastructure.Messaging.Processing;
 

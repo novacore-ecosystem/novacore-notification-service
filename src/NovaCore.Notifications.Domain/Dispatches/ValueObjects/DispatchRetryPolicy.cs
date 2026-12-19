@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Dispatches.Policies;
+namespace NovaCore.Notifications.Domain.Dispatches.ValueObjects;
 
 /// <summary>
 /// Delays between delivery attempts, doubling until the attempts run out

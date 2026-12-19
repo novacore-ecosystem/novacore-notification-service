@@ -1,6 +1,6 @@
-using NovaCore.Notifications.Domain.Templates.RegexPatterns;
+using NovaCore.Notifications.Domain.Templates.Constants;
 
-namespace NovaCore.Notifications.Domain.Templates.Definitions;
+namespace NovaCore.Notifications.Domain.Templates.ValueObjects;
 
 /// <summary>
 /// Message the system itself sends: its event, the keys it fills and the built in wording

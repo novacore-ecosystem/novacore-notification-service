@@ -1,5 +1,5 @@
-using NovaCore.Notifications.Domain.Templates.Catalogs;
-using NovaCore.Notifications.Domain.Templates.Definitions;
+using NovaCore.Notifications.Domain.Templates.Constants;
+using NovaCore.Notifications.Domain.Templates.ValueObjects;
 
 namespace NovaCore.Notifications.Domain.Templates;
 

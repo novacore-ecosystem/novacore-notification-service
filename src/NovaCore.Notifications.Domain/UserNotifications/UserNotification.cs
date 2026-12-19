@@ -1,5 +1,5 @@
 using NovaCore.BuildingBlock.Domain.Attributes;
-using NovaCore.Notifications.Domain.UserNotifications.Definitions;
+using NovaCore.Notifications.Domain.UserNotifications.ValueObjects;
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
 
 namespace NovaCore.Notifications.Domain.UserNotifications;

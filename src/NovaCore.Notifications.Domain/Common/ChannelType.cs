@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.Domain.Enums;
+namespace NovaCore.Notifications.Domain.Common;
 
 /// <summary>
 /// Way a notification reaches its recipient

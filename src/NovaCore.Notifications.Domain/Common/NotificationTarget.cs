@@ -1,6 +1,6 @@
 using NovaCore.Notifications.Domain.UserNotifications.Enums;
 
-namespace NovaCore.Notifications.Domain.ValueObjects;
+namespace NovaCore.Notifications.Domain.Common;
 
 /// <summary>
 /// One channel and template a rule or campaign sends through

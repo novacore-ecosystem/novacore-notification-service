@@ -1,5 +1,5 @@
 using NovaCore.Notifications.Application.Features.Rules.Commands.UpdateRule;
-using NovaCore.Notifications.Domain.ValueObjects;
+using NovaCore.Notifications.Domain.Common;
 
 namespace NovaCore.Notifications.API.Endpoints.Rules.Admin;
 

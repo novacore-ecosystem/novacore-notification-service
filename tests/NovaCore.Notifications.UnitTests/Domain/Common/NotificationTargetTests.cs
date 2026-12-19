@@ -1,4 +1,4 @@
-namespace NovaCore.Notifications.UnitTests.Domain.ValueObjects;
+namespace NovaCore.Notifications.UnitTests.Domain.Common;
 
 public sealed class NotificationTargetTests
 {

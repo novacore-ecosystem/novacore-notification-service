@@ -7,7 +7,7 @@ global using NovaCore.BuildingBlock.Persistence.Ef.Configurations;
 global using NovaCore.BuildingBlock.Persistence.Repository;
 global using NovaCore.Notifications.Domain.Campaigns;
 global using NovaCore.Notifications.Domain.Channels;
-global using NovaCore.Notifications.Domain.Enums;
+global using NovaCore.Notifications.Domain.Common;
 global using NovaCore.Notifications.Domain.Groups;
 global using NovaCore.Notifications.Domain.Recipients;
 global using NovaCore.Notifications.Domain.Rules;

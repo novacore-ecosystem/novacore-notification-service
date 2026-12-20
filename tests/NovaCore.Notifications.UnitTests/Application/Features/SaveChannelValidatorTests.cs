@@ -8,12 +8,28 @@ public sealed class SaveChannelValidatorTests
 
     [Theory]
     [InlineData(ChannelType.InApp)]
-    [InlineData(ChannelType.Zalo)]
     public void Validate_ChannelWithoutSender_Fails(ChannelType channelType)
     {
         var command = Command(channelType, []);
 
         _validator.Validate(command).IsValid.ShouldBeFalse();
+    }
+
+    [Theory]
+    [InlineData("", false)]
+    [InlineData("token", true)]
+    public void Validate_Zalo_NeedsAnAccessToken(
+        string token,
+        bool isValid)
+    {
+        var command = Command(
+            ChannelType.Zalo,
+            new()
+            {
+                ["accessToken"] = token,
+            });
+
+        _validator.Validate(command).IsValid.ShouldBe(isValid);
     }
 
     [Fact]

@@ -69,6 +69,10 @@ public static class DependencyInjection
             .AddHttpClient(TelegramChannelSender.ClientName)
             .RemoveAllLoggers();
         services.AddScoped<IChannelSender, TelegramChannelSender>();
+        services
+            .AddHttpClient(ZaloChannelSender.ClientName)
+            .RemoveAllLoggers();
+        services.AddScoped<IChannelSender, ZaloChannelSender>();
         services.AddScoped<IChannelSender, SignalRChannelSender>();
         services.AddSingleton<IDispatchExecutor, DispatchExecutor>();
         services.AddHostedService<DispatchRetryWorker>();

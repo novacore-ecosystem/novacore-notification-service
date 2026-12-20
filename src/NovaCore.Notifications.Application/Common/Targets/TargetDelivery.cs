@@ -124,6 +124,7 @@ public sealed class TargetDelivery(
         {
             ChannelType.Email => delivery.Email,
             ChannelType.Telegram => delivery.Variables.GetValueOrDefault("telegramChatId"),
+            ChannelType.Zalo => delivery.Variables.GetValueOrDefault("zaloUserId"),
             _ => delivery.UserId?.ToString(),
         };
 }

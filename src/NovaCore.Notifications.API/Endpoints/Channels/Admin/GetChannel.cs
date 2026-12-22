@@ -12,7 +12,7 @@ public sealed class GetChannelEndpoint : ICarterModule
         "As an administrator, I read the configuration of one channel.",
         "",
         "## Notes",
-        "- Requires permission `notification-channel:view`.",
+        "- Requires permission `notification-service:channels:view`.",
         "- Route values: `channelType`.",
         "- Secret settings are returned masked as `********`.",
         "",

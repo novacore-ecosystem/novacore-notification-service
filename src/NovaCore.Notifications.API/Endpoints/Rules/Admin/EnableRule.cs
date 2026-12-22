@@ -11,7 +11,7 @@ public sealed class EnableRuleEndpoint : ICarterModule
         "As an administrator, I turn a rule on.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:manage`.",
+        "- Requires permission `notification-service:rules:manage`.",
         "- Route values: `id`.",
     ];
 

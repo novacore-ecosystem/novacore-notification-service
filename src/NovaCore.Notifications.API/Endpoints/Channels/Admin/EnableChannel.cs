@@ -11,7 +11,7 @@ public sealed class EnableChannelEndpoint : ICarterModule
         "As an administrator, I resume sending through a channel.",
         "",
         "## Notes",
-        "- Requires permission `notification-channel:manage`.",
+        "- Requires permission `notification-service:channels:manage`.",
         "- Route values: `channelType`.",
         "",
         "## Values",

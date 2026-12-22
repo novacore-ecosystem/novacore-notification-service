@@ -11,7 +11,7 @@ public sealed class EnableTemplateEndpoint : ICarterModule
         "As a marketer, I enable a template.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:manage`.",
+        "- Requires permission `notification-service:templates:manage`.",
         "- Route values: `id`.",
     ];
 

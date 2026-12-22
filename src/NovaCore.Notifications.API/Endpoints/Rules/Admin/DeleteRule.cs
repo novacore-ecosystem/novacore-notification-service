@@ -11,7 +11,7 @@ public sealed class DeleteRuleEndpoint : ICarterModule
         "As an administrator, I delete a notification rule.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:manage`.",
+        "- Requires permission `notification-service:rules:manage`.",
         "- Route values: `id`.",
     ];
 

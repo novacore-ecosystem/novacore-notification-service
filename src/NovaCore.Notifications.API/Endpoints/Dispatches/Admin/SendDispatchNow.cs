@@ -12,7 +12,7 @@ public sealed class SendDispatchNowEndpoint : ICarterModule
         "As an operator, I send a waiting dispatch immediately instead of waiting for its time.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:manage`.",
+        "- Requires permission `notification-service:dispatches:manage`.",
         "- Route values: `id`.",
         "- A dispatch whose status does not allow sending returns 409.",
     ];

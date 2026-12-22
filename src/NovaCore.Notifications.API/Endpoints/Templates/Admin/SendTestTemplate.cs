@@ -16,7 +16,7 @@ public sealed class SendTestTemplateEndpoint : ICarterModule
         "As a marketer, I send a template to one recipient to check it.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:manage`.",
+        "- Requires permission `notification-service:templates:manage`.",
         "- Route values: `id`.",
         "- `recipient` is an address valid for the template's channel. `language` and `variables` work as in preview.",
     ];

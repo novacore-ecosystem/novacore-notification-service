@@ -16,7 +16,7 @@ public sealed class PauseDispatchesEndpoint : ICarterModule
         "As an operator, I pause dispatches that match a filter, with a reason.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:manage`.",
+        "- Requires permission `notification-service:dispatches:manage`.",
         "- `reason` is required. `filter` narrows which dispatches are paused.",
     ];
 

@@ -11,7 +11,7 @@ public sealed class ActivateCampaignEndpoint : ICarterModule
         "As a marketer, I start a campaign so it sends to its group on schedule.",
         "",
         "## Notes",
-        "- Requires permission `notification-campaign:manage`.",
+        "- Requires permission `notification-service:campaigns:manage`.",
         "- Route values: `id`.",
     ];
 

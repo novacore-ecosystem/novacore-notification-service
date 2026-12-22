@@ -11,7 +11,7 @@ public sealed class DeleteTemplateEndpoint : ICarterModule
         "As a marketer, I delete a template.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:manage`.",
+        "- Requires permission `notification-service:templates:manage`.",
         "- Route values: `id`.",
     ];
 

@@ -12,7 +12,7 @@ public sealed class ListDispatchHoldsEndpoint : ICarterModule
         "As an operator, I list the active dispatch holds.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:view`.",
+        "- Requires permission `notification-service:dispatches:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -18,7 +18,7 @@ public sealed class CreateDispatchHoldEndpoint : ICarterModule
         "As an operator, I block dispatches for a tenant, app, channel or reference type.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:manage`.",
+        "- Requires permission `notification-service:dispatches:manage`.",
         "- `reason` is required. Leave a scope field empty to match everything for it.",
         "",
         "## Values",

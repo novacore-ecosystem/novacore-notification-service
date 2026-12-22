@@ -11,7 +11,7 @@ public sealed class RetryDispatchEndpoint : ICarterModule
         "As an operator, I retry a failed dispatch.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:retry`.",
+        "- Requires permission `notification-service:dispatches:retry`.",
         "- Route values: `id`.",
     ];
 

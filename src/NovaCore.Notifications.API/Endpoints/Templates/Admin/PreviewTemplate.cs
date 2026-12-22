@@ -16,7 +16,7 @@ public sealed class PreviewTemplateEndpoint : ICarterModule
         "As a marketer, I see how a template renders with sample values.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:view`.",
+        "- Requires permission `notification-service:templates:view`.",
         "- Route values: `id`.",
         "- `language` picks the translation; `variables` fills the placeholders. Nothing is sent.",
     ];

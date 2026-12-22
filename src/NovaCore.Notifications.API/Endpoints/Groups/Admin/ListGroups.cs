@@ -12,7 +12,7 @@ public sealed class ListGroupsEndpoint : ICarterModule
         "As a marketer, I list the audience groups.",
         "",
         "## Notes",
-        "- Requires permission `notification-group:view`.",
+        "- Requires permission `notification-service:groups:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

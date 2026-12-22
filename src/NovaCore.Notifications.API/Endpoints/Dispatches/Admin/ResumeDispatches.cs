@@ -14,7 +14,7 @@ public sealed class ResumeDispatchesEndpoint : ICarterModule
         "As an operator, I resume paused dispatches that match a filter.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:manage`.",
+        "- Requires permission `notification-service:dispatches:manage`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

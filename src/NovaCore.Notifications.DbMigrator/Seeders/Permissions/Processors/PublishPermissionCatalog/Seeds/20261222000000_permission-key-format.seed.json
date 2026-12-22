@@ -1,0 +1,36 @@
+{
+  "added": [
+    { "key": "notification-service:templates:view", "group": "notification-template", "providers": ["Role","User"] },
+    { "key": "notification-service:templates:manage", "group": "notification-template", "providers": ["Role","User"] },
+    { "key": "notification-service:channels:view", "group": "notification-channel", "providers": ["Role","User"] },
+    { "key": "notification-service:channels:manage", "group": "notification-channel", "providers": ["Role","User"] },
+    { "key": "notification-service:groups:view", "group": "notification-group", "providers": ["Role","User"] },
+    { "key": "notification-service:groups:manage", "group": "notification-group", "providers": ["Role","User"] },
+    { "key": "notification-service:rules:view", "group": "notification-rule", "providers": ["Role","User"] },
+    { "key": "notification-service:rules:manage", "group": "notification-rule", "providers": ["Role","User"] },
+    { "key": "notification-service:campaigns:view", "group": "notification-campaign", "providers": ["Role","User"] },
+    { "key": "notification-service:campaigns:manage", "group": "notification-campaign", "providers": ["Role","User"] },
+    { "key": "notification-service:dispatches:view", "group": "notification-dispatch", "providers": ["Role","User"] },
+    { "key": "notification-service:dispatches:retry", "group": "notification-dispatch", "providers": ["Role","User"] },
+    { "key": "notification-service:user-notifications:view", "group": "user-notification", "providers": ["Role","User"] },
+    { "key": "notification-service:user-notifications:manage", "group": "user-notification", "providers": ["Role","User"] },
+    { "key": "notification-service:dispatches:manage", "group": "notification-dispatch", "providers": ["Role","User"] }
+  ],
+  "removed": [
+    "notification-template:view",
+    "notification-template:manage",
+    "notification-channel:view",
+    "notification-channel:manage",
+    "notification-group:view",
+    "notification-group:manage",
+    "notification-rule:view",
+    "notification-rule:manage",
+    "notification-campaign:view",
+    "notification-campaign:manage",
+    "notification-dispatch:view",
+    "notification-dispatch:retry",
+    "user-notification:view",
+    "user-notification:manage",
+    "notification-dispatch:manage"
+  ]
+}

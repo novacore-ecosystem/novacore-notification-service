@@ -11,7 +11,7 @@ public sealed class PauseCampaignEndpoint : ICarterModule
         "As a marketer, I pause a running campaign.",
         "",
         "## Notes",
-        "- Requires permission `notification-campaign:manage`.",
+        "- Requires permission `notification-service:campaigns:manage`.",
         "- Route values: `id`.",
     ];
 

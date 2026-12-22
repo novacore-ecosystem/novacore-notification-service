@@ -12,7 +12,7 @@ public sealed class GetGroupEndpoint : ICarterModule
         "As a marketer, I read one audience group.",
         "",
         "## Notes",
-        "- Requires permission `notification-group:view`.",
+        "- Requires permission `notification-service:groups:view`.",
         "- Route values: `id`.",
     ];
 

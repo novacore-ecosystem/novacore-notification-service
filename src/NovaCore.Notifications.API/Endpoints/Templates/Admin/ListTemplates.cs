@@ -12,7 +12,7 @@ public sealed class ListTemplatesEndpoint : ICarterModule
         "As a marketer, I list templates by channel and app.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:view`.",
+        "- Requires permission `notification-service:templates:view`.",
         "- `page` starts at 1.",
         "",
         "## Values",

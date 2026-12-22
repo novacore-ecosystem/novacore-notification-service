@@ -11,7 +11,7 @@ public sealed class DisableRuleEndpoint : ICarterModule
         "As an administrator, I turn a rule off.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:manage`.",
+        "- Requires permission `notification-service:rules:manage`.",
         "- Route values: `id`.",
     ];
 

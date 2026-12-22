@@ -12,7 +12,7 @@ public sealed class ListCampaignsEndpoint : ICarterModule
         "As a marketer, I list the campaigns.",
         "",
         "## Notes",
-        "- Requires permission `notification-campaign:view`.",
+        "- Requires permission `notification-service:campaigns:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

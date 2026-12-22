@@ -19,7 +19,7 @@ public sealed class CreateGroupEndpoint : ICarterModule
         "As a marketer, I define an audience of users.",
         "",
         "## Notes",
-        "- Requires permission `notification-group:manage`.",
+        "- Requires permission `notification-service:groups:manage`.",
         "- `audienceType` `All` targets everyone, `Roles` uses `roles`, `SpecificUsers` uses `userIds`.",
         "",
         "## Values",

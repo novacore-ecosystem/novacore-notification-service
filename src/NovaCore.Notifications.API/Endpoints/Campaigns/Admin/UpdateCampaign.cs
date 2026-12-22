@@ -23,7 +23,7 @@ public sealed class UpdateCampaignEndpoint : ICarterModule
         "As a marketer, I change a campaign's group, schedule or targets.",
         "",
         "## Notes",
-        "- Requires permission `notification-campaign:manage`.",
+        "- Requires permission `notification-service:campaigns:manage`.",
         "- Route values: `id`.",
         "- Same rules as create: existing `groupId`, valid `cronExpression`, at least one target.",
         "",

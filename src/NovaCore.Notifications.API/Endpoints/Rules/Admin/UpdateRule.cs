@@ -18,7 +18,7 @@ public sealed class UpdateRuleEndpoint : ICarterModule
         "As an administrator, I change a rule's name, event or targets.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:manage`.",
+        "- Requires permission `notification-service:rules:manage`.",
         "- Route values: `id`.",
         "- `eventType` must be one of the values from the rule events endpoint.",
     ];

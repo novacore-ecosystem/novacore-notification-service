@@ -12,7 +12,7 @@ public sealed class ListRuleEventsEndpoint : ICarterModule
         "As an administrator, I list the events a rule can react to.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:view`.",
+        "- Requires permission `notification-service:rules:view`.",
         "- Use these values for `eventType`.",
     ];
 

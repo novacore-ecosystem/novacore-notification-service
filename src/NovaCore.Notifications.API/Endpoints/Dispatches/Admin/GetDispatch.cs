@@ -12,7 +12,7 @@ public sealed class GetDispatchEndpoint : ICarterModule
         "As an operator, I read one dispatch with its attempts and result.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:view`.",
+        "- Requires permission `notification-service:dispatches:view`.",
         "- Route values: `id`.",
     ];
 

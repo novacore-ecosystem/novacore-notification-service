@@ -15,7 +15,7 @@ public sealed class SaveChannelEndpoint : ICarterModule
         "As an administrator, I configure a delivery channel such as email or Telegram.",
         "",
         "## Notes",
-        "- Requires permission `notification-channel:manage`.",
+        "- Requires permission `notification-service:channels:manage`.",
         "- Route values: `channelType`.",
         "- Only channels that can be configured are accepted. `displayName` and `settings` are required.",
         "- Telegram needs a bot token; Email needs a valid sender.",

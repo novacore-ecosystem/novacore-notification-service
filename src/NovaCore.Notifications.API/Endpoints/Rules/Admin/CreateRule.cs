@@ -18,7 +18,7 @@ public sealed class CreateRuleEndpoint : ICarterModule
         "As an administrator, I send notifications automatically when a system event happens.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:manage`.",
+        "- Requires permission `notification-service:rules:manage`.",
         "- `eventType` must be one of the values from the rule events endpoint. `targets` lists channel and template pairs.",
     ];
 

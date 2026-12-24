@@ -16,7 +16,7 @@ public sealed class UpdateTemplateEndpoint : ICarterModule
         "As a marketer, I change a template's name and translations.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:manage`.",
+        "- Requires permission `notification-service:templates:manage`.",
         "- Route values: `id`.",
         "- The code and channel cannot change. `translations` needs at least one language.",
     ];

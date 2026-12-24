@@ -14,7 +14,7 @@ public sealed class CancelDispatchesEndpoint : ICarterModule
         "As an operator, I cancel pending dispatches that match a filter.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:manage`.",
+        "- Requires permission `notification-service:dispatches:manage`.",
         "- The filter must narrow something (ids, tenant, app, channel, reference or time range); an empty filter is rejected.",
     ];
 

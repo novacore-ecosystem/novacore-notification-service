@@ -12,7 +12,7 @@ public sealed class GetUserNotificationEndpoint : ICarterModule
         "As an administrator, I read one user notification.",
         "",
         "## Notes",
-        "- Requires permission `user-notification:view`.",
+        "- Requires permission `notification-service:user-notifications:view`.",
         "- Route values: `id`.",
     ];
 

@@ -13,7 +13,7 @@ public sealed class GetDispatchSummaryEndpoint : ICarterModule
         "As an operator, I see dispatch counts by status.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:view`.",
+        "- Requires permission `notification-service:dispatches:view`.",
         "",
         "## Values",
         "- `channel`: `InApp` | `Email` | `Telegram` | `Facebook` | `Zalo` | `Push` | `SignalR`",

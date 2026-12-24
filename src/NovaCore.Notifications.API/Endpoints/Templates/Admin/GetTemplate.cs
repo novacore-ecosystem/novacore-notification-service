@@ -12,7 +12,7 @@ public sealed class GetTemplateEndpoint : ICarterModule
         "As a marketer, I read one template with its translations.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:view`.",
+        "- Requires permission `notification-service:templates:view`.",
         "- Route values: `id`.",
     ];
 

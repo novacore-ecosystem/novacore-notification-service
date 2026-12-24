@@ -12,7 +12,7 @@ public sealed class GetRuleEndpoint : ICarterModule
         "As an administrator, I read one rule.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:view`.",
+        "- Requires permission `notification-service:rules:view`.",
         "- Route values: `id`.",
     ];
 

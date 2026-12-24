@@ -12,7 +12,7 @@ public sealed class ListSystemTemplatesEndpoint : ICarterModule
         "As a marketer, I list the built-in templates the service provides.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:view`.",
+        "- Requires permission `notification-service:templates:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

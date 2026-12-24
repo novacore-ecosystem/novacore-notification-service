@@ -11,7 +11,7 @@ public sealed class DisableTemplateEndpoint : ICarterModule
         "As a marketer, I disable a template so it is not used.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:manage`.",
+        "- Requires permission `notification-service:templates:manage`.",
         "- Route values: `id`.",
     ];
 

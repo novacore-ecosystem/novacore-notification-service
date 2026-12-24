@@ -1,6 +1,11 @@
 # novacore-notification-service
 
-Delivers NovaCore notifications: email, Telegram and live pushes, a notification center per user, templates, rules on integration events and scheduled campaigns.
+Delivers NovaCore notifications: email, Telegram, Zalo and live pushes, a notification center per user, templates, rules on integration events and scheduled campaigns.
+
+## Place in NovaCore
+**Serves:** every app's notification center and the delivery of email, Telegram, Zalo and live pushes; rules and campaigns for platform and tenant notifications.
+**Does not own:** who the users are (account service), chat messages (chat service).
+**Used by:** all frontends (bell and center), other services that raise events.
 
 ## Run locally
 

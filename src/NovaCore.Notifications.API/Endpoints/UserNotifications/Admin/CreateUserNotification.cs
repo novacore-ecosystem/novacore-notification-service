@@ -20,7 +20,7 @@ public sealed class CreateUserNotificationEndpoint : ICarterModule
         "As a backend service, I create an in-app notification for one user.",
         "",
         "## Notes",
-        "- Requires permission `user-notification:manage`.",
+        "- Requires permission `notification-service:user-notifications:manage`.",
         "- `priority` defaults to `Normal`. `category`, `type`, `title` and `body` are required.",
         "",
         "## Values",

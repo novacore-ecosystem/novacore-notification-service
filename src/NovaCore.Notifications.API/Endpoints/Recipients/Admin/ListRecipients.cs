@@ -12,7 +12,7 @@ public sealed class ListRecipientsEndpoint : ICarterModule
         "As a marketer, I look up users to pick as recipients.",
         "",
         "## Notes",
-        "- Requires permission `notification-group:view`.",
+        "- Requires permission `notification-service:groups:view`.",
         "- Filter with `search` and `role`. `page` starts at 1.",
     ];
 

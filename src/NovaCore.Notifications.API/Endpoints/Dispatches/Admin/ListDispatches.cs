@@ -13,7 +13,7 @@ public sealed class ListDispatchesEndpoint : ICarterModule
         "As an operator, I search dispatches by status, channel, tenant, app, recipient, reference and created time.",
         "",
         "## Notes",
-        "- Requires permission `notification-dispatch:view`.",
+        "- Requires permission `notification-service:dispatches:view`.",
         "- `createdFrom` and `createdTo` are UTC date-times. `page` starts at 1.",
         "",
         "## Values",

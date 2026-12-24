@@ -12,7 +12,7 @@ public sealed class GetCampaignEndpoint : ICarterModule
         "As a marketer, I read one campaign with its targets and status.",
         "",
         "## Notes",
-        "- Requires permission `notification-campaign:view`.",
+        "- Requires permission `notification-service:campaigns:view`.",
         "- Route values: `id`.",
     ];
 

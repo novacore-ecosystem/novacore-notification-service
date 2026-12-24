@@ -11,7 +11,7 @@ public sealed class DisableCampaignEndpoint : ICarterModule
         "As a marketer, I turn a campaign off.",
         "",
         "## Notes",
-        "- Requires permission `notification-campaign:manage`.",
+        "- Requires permission `notification-service:campaigns:manage`.",
         "- Route values: `id`.",
     ];
 

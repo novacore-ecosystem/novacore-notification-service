@@ -23,7 +23,7 @@ public sealed class CreateCampaignEndpoint : ICarterModule
         "As a marketer, I plan a notification campaign for a group of recipients.",
         "",
         "## Notes",
-        "- Requires permission `notification-campaign:manage`.",
+        "- Requires permission `notification-service:campaigns:manage`.",
         "- `groupId` must exist (404 otherwise). `targets` needs at least one item, each with a channel, a template and an optional priority.",
         "- `executionType` `Once` runs at `startAt`; `Recurring` follows `cronExpression`, which must be valid, until `endAt` when set. Times are UTC.",
         "",

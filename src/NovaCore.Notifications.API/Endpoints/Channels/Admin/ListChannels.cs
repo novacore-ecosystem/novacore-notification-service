@@ -12,7 +12,7 @@ public sealed class ListChannelsEndpoint : ICarterModule
         "As an administrator, I list the delivery channels and whether each is enabled.",
         "",
         "## Notes",
-        "- Requires permission `notification-channel:view`.",
+        "- Requires permission `notification-service:channels:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

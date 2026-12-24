@@ -19,7 +19,7 @@ public sealed class UpdateGroupEndpoint : ICarterModule
         "As a marketer, I change an audience group.",
         "",
         "## Notes",
-        "- Requires permission `notification-group:manage`.",
+        "- Requires permission `notification-service:groups:manage`.",
         "- Route values: `id`.",
         "",
         "## Values",

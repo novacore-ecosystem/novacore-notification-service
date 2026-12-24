@@ -12,7 +12,7 @@ public sealed class ListRulesEndpoint : ICarterModule
         "As an administrator, I list the rules.",
         "",
         "## Notes",
-        "- Requires permission `notification-rule:view`.",
+        "- Requires permission `notification-service:rules:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

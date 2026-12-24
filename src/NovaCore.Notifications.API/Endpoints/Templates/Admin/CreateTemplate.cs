@@ -19,7 +19,7 @@ public sealed class CreateTemplateEndpoint : ICarterModule
         "As a marketer, I create a message template for a channel.",
         "",
         "## Notes",
-        "- Requires permission `notification-template:manage`.",
+        "- Requires permission `notification-service:templates:manage`.",
         "- `code` is unique per channel (409 when used). `translations` needs at least one language. `appId` is optional.",
         "",
         "## Values",

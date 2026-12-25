@@ -5,6 +5,8 @@ using NovaCore.Notifications.Application.Abstractions.Realtime;
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Infrastructure.Campaigns;
 using NovaCore.Notifications.Infrastructure.Delivery;
+using NovaCore.Notifications.Infrastructure.ExternalApis.Telegram;
+using NovaCore.Notifications.Infrastructure.ExternalApis.Zalo;
 using NovaCore.Notifications.Infrastructure.Messaging;
 using NovaCore.Notifications.Infrastructure.Realtime;
 
@@ -65,14 +67,8 @@ public static class DependencyInjection
             .ValidateOnStart();
 
         services.AddEmailChannel(configuration);
-        services
-            .AddHttpClient(TelegramChannelSender.ClientName)
-            .RemoveAllLoggers();
-        services.AddScoped<IChannelSender, TelegramChannelSender>();
-        services
-            .AddHttpClient(ZaloChannelSender.ClientName)
-            .RemoveAllLoggers();
-        services.AddScoped<IChannelSender, ZaloChannelSender>();
+        services.AddTelegram();
+        services.AddZalo();
         services.AddScoped<IChannelSender, SignalRChannelSender>();
         services.AddSingleton<IDispatchExecutor, DispatchExecutor>();
         services.AddHostedService<DispatchRetryWorker>();

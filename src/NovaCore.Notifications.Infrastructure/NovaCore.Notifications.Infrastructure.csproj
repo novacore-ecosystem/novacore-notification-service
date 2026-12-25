@@ -22,6 +22,7 @@
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy" />
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Grpc" />
     <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="Refit.HttpClientFactory" />
   </ItemGroup>
 
 </Project>

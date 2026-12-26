@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+
 using NovaCore.BuildingBlock.Caching.Redis.Tracing;
 using NovaCore.BuildingBlock.Infrastructure.Observability;
 using NovaCore.BuildingBlock.Messaging.Kafka.Tracing;
@@ -50,6 +52,16 @@ builder.Host.UseSerilog((context, config) => config
             }));
 
 // Tenancy comes first: the database context follows the current tenant
+// The port comes from configuration so a local run can sit beside the gateway; containers keep 8080
+builder.WebHost.ConfigureKestrel(options =>
+{
+    var httpPort = int.Parse(
+        builder.Configuration["ASPNETCORE_HTTP_PORT"] ?? "8080");
+    options.ListenAnyIP(
+        httpPort,
+        listen => listen.Protocols = HttpProtocols.Http1);
+});
+
 builder.Services
     .AddTenancy(builder.Configuration)
     .AddPersistence(builder.Configuration)

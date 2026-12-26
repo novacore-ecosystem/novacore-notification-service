@@ -27,6 +27,9 @@ public static class DependencyInjection
     /// <summary>CORS policy of browser callers</summary>
     internal const string CorsPolicy = "browser";
 
+    /// <summary>Cookie that carries the access token of a browser session</summary>
+    private const string _tokenCookie = "AccessToken";
+
     internal static readonly SwaggerDocOptions SwaggerOptions = new()
     {
         ServiceTitle = "NovaCore Notification Service",
@@ -120,14 +123,20 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Takes the token of a hub connection from the query, as browsers cannot set its headers
+    /// Takes the token of a hub connection from the query or the session cookie, as browsers cannot set its headers
     /// </summary>
     /// <param name="context">Authentication context</param>
     /// <returns>A completed task</returns>
     private static Task ReadHubToken(MessageReceivedContext context)
     {
-        var token = context.Request.Query["access_token"];
-        if (!string.IsNullOrEmpty(token) && context.Request.Path.StartsWithSegments(NotificationHub.Path))
+        var isHubRequest = context.Request.Path.StartsWithSegments(NotificationHub.Path);
+        if (!isHubRequest) return Task.CompletedTask;
+
+        var token = context.Request.Query["access_token"].ToString();
+        if (string.IsNullOrEmpty(token))
+            token = context.Request.Cookies[_tokenCookie] ?? string.Empty;
+
+        if (!string.IsNullOrEmpty(token))
             context.Token = token;
 
         return Task.CompletedTask;

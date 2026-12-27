@@ -8,6 +8,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.BuildingBlock.MultiTenancy.Web;
+using NovaCore.BuildingBlock.MultiTenancy.Web.Configuration;
 using NovaCore.BuildingBlock.Web.Audit;
 using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.CurrentUser;
@@ -55,7 +56,7 @@ public static class DependencyInjection
             .AddCurrentUser()
             .AddTokenAuthentication(configuration)
             .AddBuildingBlockAuthorization()
-            .AddTenantResolution()
+            .AddTenantResolution(TenantResolution())
             .AddSwaggerDocumentation(SwaggerOptions)
             .AddHttpAuditMetadataProvider(ServiceNames.Self)
             .AddCors(configuration)
@@ -68,6 +69,18 @@ public static class DependencyInjection
             .AddDeadLetters();
 
         return services;
+    }
+
+    /// <summary>
+    /// Leaves the platform routes without a tenant, they work on the host database
+    /// </summary>
+    /// <returns>Tenant resolution settings</returns>
+    private static TenantResolutionOptions TenantResolution()
+    {
+        var options = new TenantResolutionOptions();
+        options.SkipPaths.Add("/admin/mail-settings");
+
+        return options;
     }
 
     /// <summary>

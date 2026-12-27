@@ -21,6 +21,14 @@ public static class NotificationsPermissions
         public const string Manage = "notification-service:channels:manage";
     }
 
+    public static class MailSettings
+    {
+        /// <summary>Read the mail delivery of the platform</summary>
+        public const string View = "notification-service:mail-settings:view";
+        /// <summary>Change the mail delivery of the platform</summary>
+        public const string Manage = "notification-service:mail-settings:manage";
+    }
+
     public static class Group
     {
         /// <summary>Read groups</summary>

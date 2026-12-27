@@ -1,0 +1,6 @@
+{
+  "added": [
+    { "key": "notification-service:mail-settings:view", "group": "notification-mail-settings", "providers": ["Role","User"] },
+    { "key": "notification-service:mail-settings:manage", "group": "notification-mail-settings", "providers": ["Role","User"] }
+  ]
+}

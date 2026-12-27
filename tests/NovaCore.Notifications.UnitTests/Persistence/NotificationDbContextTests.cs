@@ -18,7 +18,7 @@ public sealed class NotificationDbContextTests
 
         tables.ShouldContain("notification_templates");
         tables.ShouldContain("recipients");
-        tables.Count.ShouldBe(7);
+        tables.Count.ShouldBe(8);
     }
 
     [Fact]

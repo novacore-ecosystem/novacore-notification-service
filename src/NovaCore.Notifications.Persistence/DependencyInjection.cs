@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using NovaCore.BuildingBlock.Application.Extensions;
 using NovaCore.BuildingBlock.MultiTenancy.Ef;
 using NovaCore.BuildingBlock.MultiTenancy.Ef.Configuration;
+using NovaCore.Notifications.Domain.Mail;
 using NovaCore.BuildingBlock.Persistence.Audit;
 using NovaCore.Notifications.Persistence.Contexts.Dispatches;
 using NovaCore.Notifications.Persistence.Engine.UnitOfWork;
@@ -122,6 +123,7 @@ public static class DependencyInjection
             builder.Entity<NotificationCampaign>().IsRoot(x => x.Id);
             builder.Entity<UserNotification>().IsRoot(x => x.Id);
             builder.Entity<Recipient>().IsRoot(x => x.Id);
+            builder.Entity<PlatformMailSettings>().IsRoot(x => x.Id);
         });
 
         return services;

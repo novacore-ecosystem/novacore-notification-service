@@ -11,7 +11,7 @@ public sealed class DeleteRuleEndpoint : ICarterModule
         "As an administrator, I delete a notification rule.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:rules:manage`.",
+        "- Requires permission `notification-service:rules:delete`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DeleteRuleEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Rules (Admin)")
-        .RequirePermissions(NotificationsPermissions.Rule.Manage)
+        .RequirePermissions(NotificationsPermissions.Rule.Delete)
         .WithSummary("Notifications_DeleteRule")
         .WithDisplayName("Delete Rule API")
         .WithDescription(API_DESC.JoinToString("\n"))

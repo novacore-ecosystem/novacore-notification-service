@@ -14,7 +14,7 @@ public sealed class ResumeDispatchesEndpoint : ICarterModule
         "As an operator, I resume paused dispatches that match a filter.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:dispatches:manage`.",
+        "- Requires permission `notification-service:dispatches:pause`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
@@ -30,7 +30,7 @@ public sealed class ResumeDispatchesEndpoint : ICarterModule
             return ApiResponse<long>.Ok(count);
         })
         .WithTags("Dispatches (Admin)")
-        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .RequirePermissions(NotificationsPermissions.Dispatch.Pause)
         .WithSummary("Notifications_ResumeDispatches")
         .WithDisplayName("Resume Dispatches API")
         .WithDescription(API_DESC.JoinToString("\n"))

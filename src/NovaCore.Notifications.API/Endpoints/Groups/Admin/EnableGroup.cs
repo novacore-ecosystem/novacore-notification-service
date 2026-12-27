@@ -11,7 +11,7 @@ public sealed class EnableGroupEndpoint : ICarterModule
         "As a marketer, I enable an audience group.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:groups:manage`.",
+        "- Requires permission `notification-service:groups:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class EnableGroupEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Groups (Admin)")
-        .RequirePermissions(NotificationsPermissions.Group.Manage)
+        .RequirePermissions(NotificationsPermissions.Group.Update)
         .WithSummary("Notifications_EnableGroup")
         .WithDisplayName("Enable Group API")
         .WithDescription(API_DESC.JoinToString("\n"))

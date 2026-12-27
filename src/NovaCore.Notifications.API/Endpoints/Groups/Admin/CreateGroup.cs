@@ -19,7 +19,7 @@ public sealed class CreateGroupEndpoint : ICarterModule
         "As a marketer, I define an audience of users.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:groups:manage`.",
+        "- Requires permission `notification-service:groups:create`.",
         "- `audienceType` `All` targets everyone, `Roles` uses `roles`, `SpecificUsers` uses `userIds`.",
         "",
         "## Values",
@@ -43,7 +43,7 @@ public sealed class CreateGroupEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Groups (Admin)")
-        .RequirePermissions(NotificationsPermissions.Group.Manage)
+        .RequirePermissions(NotificationsPermissions.Group.Create)
         .WithSummary("Notifications_CreateGroup")
         .WithDisplayName("Create Group API")
         .WithDescription(API_DESC.JoinToString("\n"))

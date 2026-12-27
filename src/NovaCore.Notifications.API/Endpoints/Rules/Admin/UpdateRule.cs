@@ -18,7 +18,7 @@ public sealed class UpdateRuleEndpoint : ICarterModule
         "As an administrator, I change a rule's name, event or targets.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:rules:manage`.",
+        "- Requires permission `notification-service:rules:update`.",
         "- Route values: `id`.",
         "- `eventType` must be one of the values from the rule events endpoint.",
     ];
@@ -41,7 +41,7 @@ public sealed class UpdateRuleEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Rules (Admin)")
-        .RequirePermissions(NotificationsPermissions.Rule.Manage)
+        .RequirePermissions(NotificationsPermissions.Rule.Update)
         .WithSummary("Notifications_UpdateRule")
         .WithDisplayName("Update Rule API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -18,7 +18,7 @@ public sealed class CreateDispatchHoldEndpoint : ICarterModule
         "As an operator, I block dispatches for a tenant, app, channel or reference type.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:dispatches:manage`.",
+        "- Requires permission `notification-service:dispatches:pause`.",
         "- `reason` is required. Leave a scope field empty to match everything for it.",
         "",
         "## Values",
@@ -42,7 +42,7 @@ public sealed class CreateDispatchHoldEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Dispatches (Admin)")
-        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .RequirePermissions(NotificationsPermissions.Dispatch.Pause)
         .WithSummary("Notifications_CreateDispatchHold")
         .WithDisplayName("Create Dispatch Hold API")
         .WithDescription(API_DESC.JoinToString("\n"))

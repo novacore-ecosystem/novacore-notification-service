@@ -18,7 +18,7 @@ public sealed class CreateRuleEndpoint : ICarterModule
         "As an administrator, I send notifications automatically when a system event happens.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:rules:manage`.",
+        "- Requires permission `notification-service:rules:create`.",
         "- `eventType` must be one of the values from the rule events endpoint. `targets` lists channel and template pairs.",
     ];
 
@@ -38,7 +38,7 @@ public sealed class CreateRuleEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Rules (Admin)")
-        .RequirePermissions(NotificationsPermissions.Rule.Manage)
+        .RequirePermissions(NotificationsPermissions.Rule.Create)
         .WithSummary("Notifications_CreateRule")
         .WithDisplayName("Create Rule API")
         .WithDescription(API_DESC.JoinToString("\n"))

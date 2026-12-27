@@ -16,7 +16,7 @@ public sealed class PauseDispatchesEndpoint : ICarterModule
         "As an operator, I pause dispatches that match a filter, with a reason.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:dispatches:manage`.",
+        "- Requires permission `notification-service:dispatches:pause`.",
         "- `reason` is required. `filter` narrows which dispatches are paused.",
     ];
 
@@ -34,7 +34,7 @@ public sealed class PauseDispatchesEndpoint : ICarterModule
             return ApiResponse<long>.Ok(count);
         })
         .WithTags("Dispatches (Admin)")
-        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .RequirePermissions(NotificationsPermissions.Dispatch.Pause)
         .WithSummary("Notifications_PauseDispatches")
         .WithDisplayName("Pause Dispatches API")
         .WithDescription(API_DESC.JoinToString("\n"))

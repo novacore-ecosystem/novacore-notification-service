@@ -19,7 +19,7 @@ public sealed class SaveMailSettingsEndpoint : ICarterModule
         "As a platform operator, I set up how the platform sends email.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:mail-settings:manage` and a platform account.",
+        "- Requires permission `notification-service:mail-settings:update` and a platform account.",
         "- Send `apiKey` only to set or replace the key; leave it empty to keep the stored one.",
         "- Switching sending on needs a key and a sender address.",
         "- The change applies to the next mail, without a restart.",
@@ -41,7 +41,7 @@ public sealed class SaveMailSettingsEndpoint : ICarterModule
             return ApiResponse<object>.Ok();
         })
         .WithTags("Mail Settings (Platform)")
-        .RequirePermissions(NotificationsPermissions.MailSettings.Manage)
+        .RequirePermissions(NotificationsPermissions.MailSettings.Update)
         .AddEndpointFilter<HostOperatorFilter>()
         .WithSummary("Notifications_SaveMailSettings")
         .WithDisplayName("Save Mail Settings API")

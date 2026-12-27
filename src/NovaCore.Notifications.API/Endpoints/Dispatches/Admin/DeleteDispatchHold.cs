@@ -11,7 +11,7 @@ public sealed class DeleteDispatchHoldEndpoint : ICarterModule
         "As an operator, I lift a dispatch hold.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:dispatches:manage`.",
+        "- Requires permission `notification-service:dispatches:pause`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DeleteDispatchHoldEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Dispatches (Admin)")
-        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .RequirePermissions(NotificationsPermissions.Dispatch.Pause)
         .WithSummary("Notifications_DeleteDispatchHold")
         .WithDisplayName("Delete Dispatch Hold API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -15,7 +15,7 @@ public sealed class SaveChannelEndpoint : ICarterModule
         "As an administrator, I configure a delivery channel such as email or Telegram.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:channels:manage`.",
+        "- Requires permission `notification-service:channels:update`.",
         "- Route values: `channelType`.",
         "- Only channels that can be configured are accepted. `displayName` and `settings` are required.",
         "- Telegram needs a bot token; Email needs a valid sender.",
@@ -43,7 +43,7 @@ public sealed class SaveChannelEndpoint : ICarterModule
             return ApiResponse<ChannelType>.Ok(channelType);
         })
         .WithTags("Channels (Admin)")
-        .RequirePermissions(NotificationsPermissions.Channel.Manage)
+        .RequirePermissions(NotificationsPermissions.Channel.Update)
         .WithSummary("Notifications_SaveChannel")
         .WithDisplayName("Save Channel API")
         .WithDescription(API_DESC.JoinToString("\n"))

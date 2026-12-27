@@ -16,7 +16,7 @@ public sealed class UpdateTemplateEndpoint : ICarterModule
         "As a marketer, I change a template's name and translations.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:templates:manage`.",
+        "- Requires permission `notification-service:templates:update`.",
         "- Route values: `id`.",
         "- The code and channel cannot change. `translations` needs at least one language.",
     ];
@@ -37,7 +37,7 @@ public sealed class UpdateTemplateEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.Manage)
+        .RequirePermissions(NotificationsPermissions.Template.Update)
         .WithSummary("Notifications_UpdateTemplate")
         .WithDisplayName("Update Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

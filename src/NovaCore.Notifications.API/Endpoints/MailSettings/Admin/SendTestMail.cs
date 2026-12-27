@@ -15,7 +15,7 @@ public sealed class SendTestMailEndpoint : ICarterModule
         "As a platform operator, I check that the saved settings deliver mail.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:mail-settings:manage` and a platform account.",
+        "- Requires permission `notification-service:mail-settings:update` and a platform account.",
         "- Uses the saved settings, so save first.",
         "- The answer says whether it was sent, switched off, or refused with the provider message.",
     ];
@@ -32,7 +32,7 @@ public sealed class SendTestMailEndpoint : ICarterModule
             return ApiResponse<MailOutcome>.Ok(outcome);
         })
         .WithTags("Mail Settings (Platform)")
-        .RequirePermissions(NotificationsPermissions.MailSettings.Manage)
+        .RequirePermissions(NotificationsPermissions.MailSettings.Update)
         .AddEndpointFilter<HostOperatorFilter>()
         .WithSummary("Notifications_SendTestMail")
         .WithDisplayName("Send Test Mail API")

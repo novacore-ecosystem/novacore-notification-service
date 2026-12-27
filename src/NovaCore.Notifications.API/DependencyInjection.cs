@@ -188,7 +188,7 @@ public static class DependencyInjection
         var retry = new DeadLetterEndpoint
         {
             Protect = builder => builder.RequirePermissions(
-                NotificationsPermissions.Dispatch.Manage),
+                NotificationsPermissions.Dispatch.Retry),
         };
         var options = new DeadLetterEndpointOptions
         {

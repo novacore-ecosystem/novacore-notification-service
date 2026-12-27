@@ -11,7 +11,7 @@ public sealed class EnableTemplateEndpoint : ICarterModule
         "As a marketer, I enable a template.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:templates:manage`.",
+        "- Requires permission `notification-service:templates:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class EnableTemplateEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.Manage)
+        .RequirePermissions(NotificationsPermissions.Template.Update)
         .WithSummary("Notifications_EnableTemplate")
         .WithDisplayName("Enable Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

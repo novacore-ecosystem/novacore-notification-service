@@ -11,7 +11,7 @@ public sealed class DisableGroupEndpoint : ICarterModule
         "As a marketer, I disable an audience group.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:groups:manage`.",
+        "- Requires permission `notification-service:groups:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DisableGroupEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Groups (Admin)")
-        .RequirePermissions(NotificationsPermissions.Group.Manage)
+        .RequirePermissions(NotificationsPermissions.Group.Update)
         .WithSummary("Notifications_DisableGroup")
         .WithDisplayName("Disable Group API")
         .WithDescription(API_DESC.JoinToString("\n"))

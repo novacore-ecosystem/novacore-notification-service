@@ -11,7 +11,7 @@ public sealed class ActivateCampaignEndpoint : ICarterModule
         "As a marketer, I start a campaign so it sends to its group on schedule.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:campaigns:manage`.",
+        "- Requires permission `notification-service:campaigns:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class ActivateCampaignEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Campaigns (Admin)")
-        .RequirePermissions(NotificationsPermissions.Campaign.Manage)
+        .RequirePermissions(NotificationsPermissions.Campaign.Update)
         .WithSummary("Notifications_ActivateCampaign")
         .WithDisplayName("Activate Campaign API")
         .WithDescription(API_DESC.JoinToString("\n"))

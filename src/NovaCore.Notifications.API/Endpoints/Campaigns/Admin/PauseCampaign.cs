@@ -11,7 +11,7 @@ public sealed class PauseCampaignEndpoint : ICarterModule
         "As a marketer, I pause a running campaign.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:campaigns:manage`.",
+        "- Requires permission `notification-service:campaigns:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class PauseCampaignEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Campaigns (Admin)")
-        .RequirePermissions(NotificationsPermissions.Campaign.Manage)
+        .RequirePermissions(NotificationsPermissions.Campaign.Update)
         .WithSummary("Notifications_PauseCampaign")
         .WithDisplayName("Pause Campaign API")
         .WithDescription(API_DESC.JoinToString("\n"))

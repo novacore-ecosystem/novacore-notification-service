@@ -1,0 +1,31 @@
+{
+  "added": [
+    { "key": "notification-service:campaigns:create", "group": "notification-campaign", "providers": ["Role", "User"] },
+    { "key": "notification-service:campaigns:update", "group": "notification-campaign", "providers": ["Role", "User"] },
+    { "key": "notification-service:channels:update", "group": "notification-channel", "providers": ["Role", "User"] },
+    { "key": "notification-service:dispatches:cancel", "group": "notification-dispatch", "providers": ["Role", "User"] },
+    { "key": "notification-service:dispatches:pause", "group": "notification-dispatch", "providers": ["Role", "User"] },
+    { "key": "notification-service:dispatches:send", "group": "notification-dispatch", "providers": ["Role", "User"] },
+    { "key": "notification-service:groups:create", "group": "notification-group", "providers": ["Role", "User"] },
+    { "key": "notification-service:groups:update", "group": "notification-group", "providers": ["Role", "User"] },
+    { "key": "notification-service:mail-settings:update", "group": "notification-mail-settings", "providers": ["Role", "User"] },
+    { "key": "notification-service:rules:create", "group": "notification-rule", "providers": ["Role", "User"] },
+    { "key": "notification-service:rules:update", "group": "notification-rule", "providers": ["Role", "User"] },
+    { "key": "notification-service:rules:delete", "group": "notification-rule", "providers": ["Role", "User"] },
+    { "key": "notification-service:templates:create", "group": "notification-template", "providers": ["Role", "User"] },
+    { "key": "notification-service:templates:update", "group": "notification-template", "providers": ["Role", "User"] },
+    { "key": "notification-service:templates:delete", "group": "notification-template", "providers": ["Role", "User"] },
+    { "key": "notification-service:templates:send-test", "group": "notification-template", "providers": ["Role", "User"] },
+    { "key": "notification-service:user-notifications:create", "group": "user-notification", "providers": ["Role", "User"] }
+  ],
+  "removed": [
+    "notification-service:campaigns:manage",
+    "notification-service:channels:manage",
+    "notification-service:dispatches:manage",
+    "notification-service:groups:manage",
+    "notification-service:mail-settings:manage",
+    "notification-service:rules:manage",
+    "notification-service:templates:manage",
+    "notification-service:user-notifications:manage"
+  ]
+}

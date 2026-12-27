@@ -16,7 +16,7 @@ public sealed class SendTestTemplateEndpoint : ICarterModule
         "As a marketer, I send a template to one recipient to check it.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:templates:manage`.",
+        "- Requires permission `notification-service:templates:send-test`.",
         "- Route values: `id`.",
         "- `recipient` is an address valid for the template's channel. `language` and `variables` work as in preview.",
     ];
@@ -38,7 +38,7 @@ public sealed class SendTestTemplateEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.Manage)
+        .RequirePermissions(NotificationsPermissions.Template.SendTest)
         .WithSummary("Notifications_SendTestTemplate")
         .WithDisplayName("Send Test Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

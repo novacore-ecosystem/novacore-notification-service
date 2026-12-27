@@ -19,7 +19,7 @@ public sealed class UpdateGroupEndpoint : ICarterModule
         "As a marketer, I change an audience group.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:groups:manage`.",
+        "- Requires permission `notification-service:groups:update`.",
         "- Route values: `id`.",
         "",
         "## Values",
@@ -45,7 +45,7 @@ public sealed class UpdateGroupEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Groups (Admin)")
-        .RequirePermissions(NotificationsPermissions.Group.Manage)
+        .RequirePermissions(NotificationsPermissions.Group.Update)
         .WithSummary("Notifications_UpdateGroup")
         .WithDisplayName("Update Group API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -12,7 +12,7 @@ public sealed class SendDispatchNowEndpoint : ICarterModule
         "As an operator, I send a waiting dispatch immediately instead of waiting for its time.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:dispatches:manage`.",
+        "- Requires permission `notification-service:dispatches:send`.",
         "- Route values: `id`.",
         "- A dispatch whose status does not allow sending returns 409.",
     ];
@@ -29,7 +29,7 @@ public sealed class SendDispatchNowEndpoint : ICarterModule
             return ApiResponse<DispatchListItemDto>.Ok(response);
         })
         .WithTags("Dispatches (Admin)")
-        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .RequirePermissions(NotificationsPermissions.Dispatch.Send)
         .WithSummary("Notifications_SendDispatchNow")
         .WithDisplayName("Send Dispatch Now API")
         .WithDescription(API_DESC.JoinToString("\n"))

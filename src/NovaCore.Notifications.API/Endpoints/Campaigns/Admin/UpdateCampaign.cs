@@ -23,7 +23,7 @@ public sealed class UpdateCampaignEndpoint : ICarterModule
         "As a marketer, I change a campaign's group, schedule or targets.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:campaigns:manage`.",
+        "- Requires permission `notification-service:campaigns:update`.",
         "- Route values: `id`.",
         "- Same rules as create: existing `groupId`, valid `cronExpression`, at least one target.",
         "",
@@ -53,7 +53,7 @@ public sealed class UpdateCampaignEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Campaigns (Admin)")
-        .RequirePermissions(NotificationsPermissions.Campaign.Manage)
+        .RequirePermissions(NotificationsPermissions.Campaign.Update)
         .WithSummary("Notifications_UpdateCampaign")
         .WithDisplayName("Update Campaign API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -20,7 +20,7 @@ public sealed class CreateUserNotificationEndpoint : ICarterModule
         "As a backend service, I create an in-app notification for one user.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:user-notifications:manage`.",
+        "- Requires permission `notification-service:user-notifications:create`.",
         "- `priority` defaults to `Normal`. `category`, `type`, `title` and `body` are required.",
         "",
         "## Values",
@@ -46,7 +46,7 @@ public sealed class CreateUserNotificationEndpoint : ICarterModule
         })
         .WithTags("UserNotifications (Admin)")
         .RequirePermissions(
-                NotificationsPermissions.UserNotification.Manage)
+                NotificationsPermissions.UserNotification.Create)
         .WithSummary("Notifications_CreateUserNotification")
         .WithDisplayName("Create User Notification API")
         .WithDescription(API_DESC.JoinToString("\n"))

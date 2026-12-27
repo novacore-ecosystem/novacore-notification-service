@@ -14,7 +14,7 @@ public sealed class CancelDispatchesEndpoint : ICarterModule
         "As an operator, I cancel pending dispatches that match a filter.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:dispatches:manage`.",
+        "- Requires permission `notification-service:dispatches:cancel`.",
         "- The filter must narrow something (ids, tenant, app, channel, reference or time range); an empty filter is rejected.",
     ];
 
@@ -31,7 +31,7 @@ public sealed class CancelDispatchesEndpoint : ICarterModule
             return ApiResponse<long>.Ok(count);
         })
         .WithTags("Dispatches (Admin)")
-        .RequirePermissions(NotificationsPermissions.Dispatch.Manage)
+        .RequirePermissions(NotificationsPermissions.Dispatch.Cancel)
         .WithSummary("Notifications_CancelDispatches")
         .WithDisplayName("Cancel Dispatches API")
         .WithDescription(API_DESC.JoinToString("\n"))

@@ -11,7 +11,7 @@ public sealed class DeleteTemplateEndpoint : ICarterModule
         "As a marketer, I delete a template.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:templates:manage`.",
+        "- Requires permission `notification-service:templates:delete`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DeleteTemplateEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.Manage)
+        .RequirePermissions(NotificationsPermissions.Template.Delete)
         .WithSummary("Notifications_DeleteTemplate")
         .WithDisplayName("Delete Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

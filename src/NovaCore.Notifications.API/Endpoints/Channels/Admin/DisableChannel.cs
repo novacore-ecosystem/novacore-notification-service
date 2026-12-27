@@ -11,7 +11,7 @@ public sealed class DisableChannelEndpoint : ICarterModule
         "As an administrator, I stop sending through a channel.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:channels:manage`.",
+        "- Requires permission `notification-service:channels:update`.",
         "- Route values: `channelType`.",
         "",
         "## Values",
@@ -31,7 +31,7 @@ public sealed class DisableChannelEndpoint : ICarterModule
             return ApiResponse<ChannelType>.Ok(channelType);
         })
         .WithTags("Channels (Admin)")
-        .RequirePermissions(NotificationsPermissions.Channel.Manage)
+        .RequirePermissions(NotificationsPermissions.Channel.Update)
         .WithSummary("Notifications_DisableChannel")
         .WithDisplayName("Disable Channel API")
         .WithDescription(API_DESC.JoinToString("\n"))

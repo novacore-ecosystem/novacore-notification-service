@@ -11,7 +11,7 @@ public sealed class DisableRuleEndpoint : ICarterModule
         "As an administrator, I turn a rule off.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:rules:manage`.",
+        "- Requires permission `notification-service:rules:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DisableRuleEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Rules (Admin)")
-        .RequirePermissions(NotificationsPermissions.Rule.Manage)
+        .RequirePermissions(NotificationsPermissions.Rule.Update)
         .WithSummary("Notifications_DisableRule")
         .WithDisplayName("Disable Rule API")
         .WithDescription(API_DESC.JoinToString("\n"))

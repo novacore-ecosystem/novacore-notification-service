@@ -11,7 +11,7 @@ public sealed class DisableTemplateEndpoint : ICarterModule
         "As a marketer, I disable a template so it is not used.",
         "",
         "## Notes",
-        "- Requires permission `notification-service:templates:manage`.",
+        "- Requires permission `notification-service:templates:update`.",
         "- Route values: `id`.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class DisableTemplateEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Templates (Admin)")
-        .RequirePermissions(NotificationsPermissions.Template.Manage)
+        .RequirePermissions(NotificationsPermissions.Template.Update)
         .WithSummary("Notifications_DisableTemplate")
         .WithDisplayName("Disable Template API")
         .WithDescription(API_DESC.JoinToString("\n"))

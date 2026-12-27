@@ -1,6 +1,6 @@
 using NovaCore.BuildingBlock.Infrastructure.Extensions;
 using NovaCore.BuildingBlock.Infrastructure.Mail.Extensions;
-using NovaCore.BuildingBlock.Infrastructure.Mail.Options;
+using NovaCore.Notifications.Infrastructure.Security;
 using NovaCore.Notifications.Application.Abstractions.Realtime;
 using NovaCore.Notifications.Application.Common.Delivery;
 using NovaCore.Notifications.Infrastructure.Campaigns;
@@ -77,7 +77,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Registers the mail provider, or a stand-in that only logs while mail is off
+    /// Registers the email channel and the mailer behind it
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -85,19 +85,9 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        if (!configuration.GetValue("Mail:Enabled", false))
-        {
-            services.AddScoped<IChannelSender, LoggingEmailChannelSender>();
-            return;
-        }
-
-        var options = new ResendMailOptions
-        {
-            ApiKey = configuration["Mail:ApiKey"] ?? string.Empty,
-            SenderEmail = configuration["Mail:SenderEmail"] ?? string.Empty,
-            SenderName = configuration["Mail:SenderName"] ?? string.Empty,
-        };
-        services.AddInfrastructureMail(options);
+        services.AddSecretProtection(configuration);
+        services.AddInfrastructureMailFactory();
+        services.AddScoped<IPlatformMailer, PlatformMailer>();
         services.AddScoped<IChannelSender, EmailChannelSender>();
     }
 

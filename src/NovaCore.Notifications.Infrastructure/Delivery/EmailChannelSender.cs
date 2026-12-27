@@ -1,13 +1,11 @@
-using NovaCore.BuildingBlock.Infrastructure.Mail.Abstractions;
-using NovaCore.BuildingBlock.Infrastructure.Mail.Models;
-
 namespace NovaCore.Notifications.Infrastructure.Delivery;
 
 /// <summary>
-/// Sends email through the mail provider; a tenant may set its own sender address
+/// Sends email through the platform mailer; a tenant may set its own sender address
 /// </summary>
 public sealed class EmailChannelSender(
-    IEmailSender emailSender) : IChannelSender
+    IPlatformMailer mailer,
+    IAppLogger<EmailChannelSender> logger) : IChannelSender
 {
     public ChannelType Channel => ChannelType.Email;
 
@@ -16,34 +14,25 @@ public sealed class EmailChannelSender(
         IReadOnlyDictionary<string, string> settings,
         CancellationToken ct = default)
     {
-        var message = new EmailMessage
+        var mail = new OutgoingMail(
+            dispatch.Recipient,
+            dispatch.Subject,
+            dispatch.Body,
+            settings.GetValueOrDefault("senderEmail"),
+            settings.GetValueOrDefault("senderName"));
+
+        var outcome = await mailer.SendAsync(mail, ct);
+        if (outcome.IsDisabled)
         {
-            Subject = dispatch.Subject,
-            HtmlBody = dispatch.Body,
-            To = [new EmailAddress(dispatch.Recipient)],
-            From = ToSender(settings),
-        };
+            logger.Information(
+                "Mail is disabled, not sent: dispatch {DispatchId} to {Recipient}",
+                dispatch.Id,
+                dispatch.Recipient);
+            return;
+        }
 
-        var result = await emailSender.SendAsync(message, ct);
-        if (!result.IsSuccess)
+        if (!outcome.IsSent)
             throw new InvalidOperationException(
-                result.Error ?? "The mail provider refused the message.");
-    }
-
-    /// <summary>
-    /// Reads the tenant's sender address
-    /// </summary>
-    /// <param name="settings">Channel settings</param>
-    /// <returns>The address, or null to use the service default</returns>
-    private static EmailAddress? ToSender(
-        IReadOnlyDictionary<string, string> settings)
-    {
-        var address = settings.GetValueOrDefault("senderEmail");
-
-        return string.IsNullOrWhiteSpace(address)
-            ? null
-            : new EmailAddress(
-                address,
-                settings.GetValueOrDefault("senderName"));
+                outcome.Error ?? "The mail provider refused the message.");
     }
 }
